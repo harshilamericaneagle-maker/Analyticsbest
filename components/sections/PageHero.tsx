@@ -1,0 +1,34 @@
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+
+export function PageHero({
+  badge,
+  title,
+  description,
+  cta = true
+}: {
+  badge: string;
+  title: string;
+  description: string;
+  cta?: boolean;
+}) {
+  return (
+    <section className="bg-[radial-gradient(circle_at_20%_20%,rgba(34,242,255,0.14),transparent_34%),linear-gradient(180deg,#050816,#071129)] text-white">
+      <div className="container-px mx-auto max-w-7xl py-20 sm:py-24">
+        <div className="max-w-3xl">
+          <Badge>{badge}</Badge>
+          <h1 className="mt-6 text-balance text-4xl font-black leading-tight text-white sm:text-6xl">{title}</h1>
+          <p className="mt-6 text-pretty text-lg leading-8 text-white/62">{description}</p>
+          {cta ? (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href="/contact">Talk to payments team</Button>
+              <Button href="/resources" variant="secondary">
+                View resources
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
