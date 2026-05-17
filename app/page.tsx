@@ -40,11 +40,11 @@ function InfrastructureSection() {
     <section id="infrastructure" className="relative overflow-hidden bg-white py-24 text-[#190b35]">
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment infrastructure</p>
-          <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">Payment infrastructure built for serious programs.</h2>
+          <h2 className="text-balance text-4xl font-black sm:text-6xl">A true fintech with experience and agility.</h2>
           <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68]">
-            Unified rails for cards, wallets, donations, and reporting with compliance-aware controls and infrastructure
-            that scales as your payment programs expand.
+            A true fintech with experience and agility to get the job done, no matter how large or small. Backed by decades
+            of fintech experience, BEST Financial Technologies delivers and supports a diverse range of payment programs.
+            Explore what powers our platform.
           </p>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

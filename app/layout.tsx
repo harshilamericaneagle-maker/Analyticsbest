@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
 import { NewTabLinks } from "@/components/best/NewTabLinks";
 import { ScrollProgress } from "@/components/best/ScrollProgress";
 import { site } from "@/data/site";
@@ -40,8 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans antialiased">
         <ScrollProgress />
         <NewTabLinks />
-        <Navbar />
-        <main className="pt-20">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

@@ -61,17 +61,17 @@ export function AnimatedHero() {
             <BrandLogo size={44} showLabel labelClassName="pr-2 text-ink" />
           </Link>
           <div className="inline-flex rounded-full border border-violet/20 bg-white/70 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-violet shadow-[0_0_34px_rgba(124,58,237,0.18)] backdrop-blur">
-            Cyber-payment ecosystem
+            Modern payment ecosystem
           </div>
           <h1 className="mt-6 text-balance text-4xl font-black leading-[0.96] tracking-tight text-[#190b35] sm:text-5xl lg:text-6xl">
-            The Convergence of Modern Payment Solutions
+            The Convergence of Modern Payments Solutions
           </h1>
           <p className="mt-5 max-w-2xl text-pretty text-lg font-semibold leading-8 text-violet sm:text-xl">
             Built on Experience, Driven by Agility, Ready for Any Scale.
           </p>
           <p className="mt-3 max-w-2xl text-base font-medium leading-8 text-[#2a1a45]">
-            BEST Financial Technologies connects custom card programs, digital wallets, donation platforms, POS reporting,
-            and compliance-minded payment infrastructure into one future-ready experience.
+            A full suite of payment platforms, including custom card programs, donation platforms, custom POS systems,
+            gaming e-wallets, and compliance reporting tools under one roof.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <HeroButton href="/contact" variant="solid">
