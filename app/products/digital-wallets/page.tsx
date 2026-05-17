@@ -1,5 +1,17 @@
-import { BestPageShell } from "@/components/best/PageShell";
+import { ProductDetailLayout } from "@/components/products/ProductDetailLayout";
 
 export default function Page() {
-  return <BestPageShell eyebrow="Product" title="Digital Wallets" description="Wallet-ready interfaces for stored value, disbursement, card-linked experiences, and payment engagement." />;
+  return (
+    <ProductDetailLayout
+      title="Digital Wallets"
+      description="Wallet-ready stored value, disbursement, engagement, and payment interaction models."
+      variant="wallet"
+      highlights={[
+        "Stored value and wallet balance management",
+        "Disbursement and payout interaction models",
+        "Engagement-ready wallet user experiences",
+        "Program controls for scale and compliance"
+      ]}
+    />
+  );
 }

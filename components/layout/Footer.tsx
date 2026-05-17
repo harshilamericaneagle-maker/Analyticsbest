@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { navigation } from "@/data/navigation";
 import { site } from "@/data/site";
+import { footerCompanyLinks, footerProductLinks } from "@/data/footer";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
@@ -20,10 +20,9 @@ export function Footer() {
               {site.contactLabel}
             </Link>
           </div>
-          <div className="grid gap-8 sm:grid-cols-3">
-            <FooterGroup title="About" links={navigation.about} />
-            <FooterGroup title="Products" links={navigation.products} />
-            <FooterGroup title="Company" links={[{ title: "Contact", href: "/contact" }, { title: "News", href: "/news" }]} />
+          <div className="grid gap-8 sm:grid-cols-2">
+            <FooterGroup title="Company" links={footerCompanyLinks} />
+            <FooterGroup title="Products" links={footerProductLinks} />
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-violet/14 pt-6 text-xs text-[#3d3157]/[0.50] sm:flex-row sm:items-center sm:justify-between">
@@ -39,7 +38,7 @@ function FooterGroup({ title, links }: { title: string; links: { title: string; 
   return (
     <div>
       <p className="text-sm font-black text-[#190b35]">{title}</p>
-      <div className="mt-4 grid gap-3">
+            <div className="mt-4 grid gap-3">
         {links.map((link) => (
           <Link key={`${title}-${link.title}-${link.href}`} href={link.href} className="text-sm text-[#3d3157]/[0.62] transition hover:text-violet">
             {link.title}

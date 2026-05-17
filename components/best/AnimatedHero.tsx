@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -97,10 +97,10 @@ export function AnimatedHero() {
               <span className="text-sm font-black">BEST Financial Technologies</span>
             </div>
           </div>
-          <OrbitalCard className="left-2 top-28" icon={CreditCard} label="Card program" value="84K active cards" delay={0} />
-          <OrbitalCard className="right-4 top-0" icon={WalletCards} label="Wallet rail" value="$3.2M loaded" delay={0.4} />
-          <OrbitalCard className="bottom-8 left-24" icon={BadgeDollarSign} label="Donations" value="97.4% cleared" delay={0.8} />
-          <div className="absolute inset-x-12 bottom-0 rounded-[2rem] border border-white/60 bg-white/72 p-5 shadow-glow backdrop-blur-2xl">
+          <OrbitalCard className="-left-4 top-32" icon={CreditCard} label="Card program" value="84K active cards" delay={0} />
+          <OrbitalCard className="-right-2 top-8" icon={WalletCards} label="Wallet rail" value="$3.2M loaded" delay={0.4} />
+          <OrbitalCard className="bottom-24 left-2" icon={BadgeDollarSign} label="Donations" value="97.4% cleared" delay={0.8} />
+          <div className="absolute inset-x-14 bottom-4 rounded-[2rem] border border-white/60 bg-white/72 p-5 shadow-glow backdrop-blur-2xl">
             <div className="rounded-[1.5rem] border border-violet/10 bg-white/80 p-5 text-ink">
               <div className="flex items-center justify-between">
                 <div>
@@ -181,9 +181,9 @@ function OrbitalCard({
 }) {
   return (
     <motion.div
-      animate={{ y: [0, -14, 0], rotate: [0, 1.5, 0] }}
-      transition={{ repeat: Infinity, duration: 4.6, delay, ease: "easeInOut" }}
-      className={`absolute z-10 w-56 rounded-[1.25rem] border border-white/70 bg-white/74 p-4 text-ink shadow-glow backdrop-blur-xl ${className}`}
+      animate={{ y: [0, -6, 0], rotate: [0, 0.5, 0] }}
+      transition={{ repeat: Infinity, duration: 7.5, delay, ease: "easeInOut" }}
+      className={`absolute z-20 w-48 rounded-[1.25rem] border border-white/75 bg-white/82 p-4 text-ink shadow-glow backdrop-blur-xl sm:w-52 ${className}`}
     >
       <Icon className="h-5 w-5 text-violet" />
       <p className="mt-4 text-xs font-black uppercase tracking-[0.14em] text-violet/60">{label}</p>

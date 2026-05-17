@@ -1,58 +1,30 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BarChart3, LockKeyhole, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, BarChart3, LockKeyhole, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { AnimatedHero } from "@/components/best/AnimatedHero";
 import { GatewayCards } from "@/components/best/GatewayCards";
 import { MovingDivider } from "@/components/best/MovingDivider";
 import { ProductPanels } from "@/components/best/ProductPanels";
 import { Timeline } from "@/components/best/Timeline";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-
-const proof = [
-  "Custom card program strategy",
-  "Digital wallet concepts",
-  "Donation platform flows",
-  "POS and reporting systems",
-  "Compliance-aware payment infrastructure"
-];
+import { AboutBestSection } from "@/components/home/AboutBestSection";
+import { CredibilitySection } from "@/components/home/CredibilitySection";
+import { ContactEcosystemSection } from "@/components/home/ContactEcosystemSection";
 
 export default function HomePage() {
   return (
     <>
       <AnimatedHero />
       <MovingDivider />
+      <AboutBestSection />
       <GatewayCards />
       <Timeline />
-      <TrustSection />
+      <CredibilitySection />
       <ProductPanels />
       <InfrastructureSection />
       <InsightsPreview />
+      <ContactEcosystemSection compact />
       <FinalCta />
     </>
-  );
-}
-
-function TrustSection() {
-  return (
-    <section className="relative overflow-hidden bg-white py-20 text-[#190b35]">
-      <div className="container-px mx-auto max-w-7xl">
-        <ScrollReveal className="relative rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust layer</p>
-              <h2 className="mt-4 text-3xl font-black sm:text-5xl">Experience-led technology for payment programs.</h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {proof.map((item) => (
-                <div key={item} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 shadow-none">
-                  <BadgeCheck className="h-5 w-5 text-violet" />
-                  <span className="text-sm font-bold text-[#3d3157]/[0.78]">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
   );
 }
 
@@ -60,7 +32,7 @@ function InfrastructureSection() {
   const items = [
     { title: "Compliance posture", icon: ShieldCheck, copy: "CAMS-aware positioning, payment controls, and risk-conscious program design." },
     { title: "Payment intelligence", icon: BarChart3, copy: "Reporting concepts that make transaction activity easier to understand and present." },
-    { title: "Secure infrastructure", icon: LockKeyhole, copy: "Modern UI patterns for payment programs that need credibility and trust." },
+    { title: "Secure infrastructure", icon: LockKeyhole, copy: "Program infrastructure designed for trust, uptime, and operational confidence." },
     { title: "Program scalability", icon: Zap, copy: "Flexible payment infrastructure designed to adapt as programs grow." }
   ];
 
@@ -69,10 +41,10 @@ function InfrastructureSection() {
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment infrastructure</p>
-          <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">A futuristic interface for serious financial technology.</h2>
+          <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">Payment infrastructure built for serious programs.</h2>
           <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68]">
-            The experience is designed around movement: glowing data layers, responsive product panels, animated proof
-            points, and premium page transitions without backend complexity.
+            Unified rails for cards, wallets, donations, and reporting with compliance-aware controls and infrastructure
+            that scales as your payment programs expand.
           </p>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -156,8 +128,13 @@ function FinalCta() {
     <section className="bg-white px-5 py-24 text-[#190b35]">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none sm:p-12">
         <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Ready for any scale</p>
-        <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-6xl">Build payment infrastructure that is ready for any scale.</h2>
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-5xl">Built for modern payment ecosystems.</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-[#3d3157]/[0.68]">
+              Scalable infrastructure for card programs, donation platforms, reporting systems, and digital payment experiences.
+            </p>
+          </div>
           <Link href="/contact" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-violet px-6 text-sm font-black text-white shadow-glow transition hover:bg-[#6d28d9]">
             Contact BEST
           </Link>
@@ -166,3 +143,5 @@ function FinalCta() {
     </section>
   );
 }
+
+

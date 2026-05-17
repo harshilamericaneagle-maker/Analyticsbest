@@ -65,7 +65,7 @@ export function ProductPanels() {
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Product panels</p>
           <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">Payment products that react like a live system.</h2>
         </div>
-        <div className="mt-12 flex flex-col gap-4 lg:h-[480px] lg:flex-row">
+        <div className="mt-12 flex flex-col gap-4 lg:min-h-[420px] lg:flex-row">
           {panels.map((panel, index) => {
             const Icon = panel.icon;
             const isActive = active === index;

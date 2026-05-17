@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { site } from "@/data/site";
@@ -15,13 +15,15 @@ export default function ContactPage() {
     <>
       <PageHero
         badge="Contact"
-        title="Talk with a payment infrastructure specialist."
+        title="Discuss your payment ecosystem"
         description="Share your payment acceptance, payout, billing, or issuing goals and we will help map the right implementation path."
         cta={false}
       />
       <section className="container-px mx-auto grid max-w-7xl gap-8 bg-white py-20 lg:grid-cols-[1fr_0.8fr]">
         <div className="grid gap-8">
-          <ContactForm />
+          <div id="contact-form" className="scroll-mt-28">
+            <ContactForm />
+          </div>
           <div className="rounded-[2rem] border border-dashed border-violet/28 bg-[#fbf8ff] p-8 text-[#190b35]">
             <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Client intake form</p>
             <h2 className="mt-3 text-2xl font-black">Bob&apos;s contact survey</h2>
@@ -34,7 +36,7 @@ export default function ContactPage() {
               aria-label="Survey embed placeholder"
             >
               <p className="max-w-md text-sm font-semibold leading-7 text-[#3d3157]/[0.55]">
-                Survey embed placeholder — replace with Bob&apos;s form widget when ready.
+                Survey embed placeholder ? replace with Bob&apos;s form widget when ready.
               </p>
             </div>
           </div>
@@ -46,6 +48,12 @@ export default function ContactPage() {
             timeline so you leave with a clear next step.
           </p>
           <div className="mt-8 grid gap-4">
+            <Link
+              href="#contact-form"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-violet px-5 text-sm font-black text-white shadow-[0_12px_40px_rgba(124,58,237,0.35)] transition hover:bg-[#6d28d9]"
+            >
+              Open Contact Form <ArrowRight className="h-4 w-4" />
+            </Link>
             <Link
               href={site.contactHref}
               className="inline-flex text-base font-black text-violet transition hover:text-[#6d28d9]"
@@ -68,3 +76,4 @@ function ContactLine({ icon: Icon, text }: { icon: typeof MapPin; text: string }
     </div>
   );
 }
+

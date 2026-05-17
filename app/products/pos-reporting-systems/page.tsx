@@ -1,5 +1,17 @@
-import { BestPageShell } from "@/components/best/PageShell";
+import { ProductDetailLayout } from "@/components/products/ProductDetailLayout";
 
 export default function Page() {
-  return <BestPageShell eyebrow="Product" title="POS & Reporting Systems" description="Point-of-sale and reporting concepts that connect payment activity with operational intelligence." />;
+  return (
+    <ProductDetailLayout
+      title="POS & Reporting Systems"
+      description="Operational dashboards that connect transactions, program reporting, compliance views, and performance."
+      variant="reporting"
+      highlights={[
+        "Transaction and settlement reporting views",
+        "POS activity connected to program intelligence",
+        "Compliance-minded operational dashboards",
+        "Exportable reporting for finance and operations"
+      ]}
+    />
+  );
 }
