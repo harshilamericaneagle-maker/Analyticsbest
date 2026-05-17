@@ -2,9 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, LockKeyhole, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { AnimatedHero } from "@/components/best/AnimatedHero";
 import { GatewayCards } from "@/components/best/GatewayCards";
-import { MovingDivider } from "@/components/best/MovingDivider";
 import { ProductPanels } from "@/components/best/ProductPanels";
-import { Timeline } from "@/components/best/Timeline";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { AboutBestSection } from "@/components/home/AboutBestSection";
 import { CredibilitySection } from "@/components/home/CredibilitySection";
@@ -14,12 +12,10 @@ export default function HomePage() {
   return (
     <>
       <AnimatedHero />
-      <MovingDivider />
       <AboutBestSection />
       <GatewayCards />
-      <Timeline />
-      <CredibilitySection />
       <ProductPanels />
+      <CredibilitySection />
       <InfrastructureSection />
       <InsightsPreview />
       <ContactEcosystemSection compact />

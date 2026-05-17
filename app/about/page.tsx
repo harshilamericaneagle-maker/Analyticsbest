@@ -3,6 +3,7 @@ import { Globe2, ShieldCheck, Users } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { Timeline } from "@/components/best/Timeline";
 import { TestimonialSection } from "@/components/sections/TestimonialSection";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function AboutPage() {
         title="Payment infrastructure shaped around real operating teams."
         description="We help platforms and organizations unify acceptance, payouts, billing, merchant workflows, and support into payment experiences that feel reliable from day one."
       />
+      <Timeline />
       <FeatureGrid
         eyebrow="Operating principles"
         title="Built for product, finance, risk, and customer teams."

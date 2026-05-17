@@ -7,7 +7,7 @@ import { AnimatedSectionBg } from "@/components/ui/AnimatedSectionBg";
 const pillars = [
   {
     icon: Building2,
-    title: "40+ years of fintech experience",
+    title: "4 decades of fintech experience",
     copy: "Decades of payment program knowledge across cards, cash handling, and digital rails."
   },
   {
@@ -18,12 +18,12 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: "Compliance-driven systems",
-    copy: "CAMS-aware program design with controls, visibility, and risk-conscious infrastructure."
+    copy: "Compliance focused program design with controls, visibility, and risk conscious infrastructure in mind."
   },
   {
     icon: Waypoints,
     title: "Modern payment infrastructure",
-    copy: "Unified foundations for card programs, donations, wallets, and reporting at scale."
+    copy: "Card Programs, Donation Platforms, E-wallets: custom and scalable."
   }
 ];
 
@@ -33,11 +33,12 @@ export function AboutBestSection() {
       <AnimatedSectionBg />
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">About BEST</p>
-          <h2 className="mt-4 text-balance text-4xl font-black sm:text-5xl">Built on payment experience. Ready for what comes next.</h2>
-          <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68]">
-            BEST Financial Technologies brings together long-running payment expertise, compliance-minded program design, and
-            infrastructure built for card, wallet, donation, and reporting ecosystems.
+          <h2 className="text-balance text-4xl font-black sm:text-5xl lg:text-6xl">
+            Built on Experience, Driven by Agility, Ready for Any Scale.
+          </h2>
+          <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68] sm:text-xl">
+            A full suite of payment platforms, including custom card programs, donation platforms, custom POS systems,
+            gaming e-wallets, and compliance reporting tools under one roof.
           </p>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
