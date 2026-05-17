@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const links = [
   { title: "Home", href: "/" },
@@ -21,11 +22,7 @@ export function Navbar() {
     <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#020617]/58 text-white shadow-[0_18px_70px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
       <nav className="container-px mx-auto flex h-20 max-w-7xl items-center justify-between">
         <Link href="/" className="focus-ring flex items-center gap-3 rounded-full">
-          <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border border-white/25 bg-white/10 text-sm font-black text-white shadow-glow backdrop-blur-xl">
-            <span className="absolute inset-0 bg-gradient-to-br from-white/20 via-violet/35 to-plasma/20" />
-            <span className="relative">BT</span>
-          </span>
-          <span className="text-lg font-black tracking-tight text-white drop-shadow">BEST Financial Technologies</span>
+          <BrandLogo size={44} showLabel labelClassName="text-lg font-black tracking-tight text-white drop-shadow" />
         </Link>
         <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
@@ -44,7 +41,7 @@ export function Navbar() {
             className="focus-ring group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full bg-white px-5 text-sm font-black text-ink shadow-glow transition hover:bg-brand-100"
           >
             <span className="absolute inset-y-0 left-[-45%] w-1/3 rotate-12 bg-gradient-to-r from-transparent via-aqua/40 to-transparent blur-sm transition duration-700 group-hover:left-[120%]" />
-            <span className="relative">Schedule a Demo</span>
+            <span className="relative">Contact BEST</span>
           </Link>
         </div>
         <button
@@ -81,7 +78,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-ink"
               >
-                Schedule a Demo
+                Contact BEST
               </Link>
             </div>
           </motion.div>

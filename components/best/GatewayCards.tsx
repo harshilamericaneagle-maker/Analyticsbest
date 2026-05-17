@@ -26,7 +26,7 @@ const cards = [
     href: "/contact",
     icon: Contact,
     copy: "Start a focused conversation and connect the right payment program path.",
-    items: ["Schedule a discovery call", "Share project goals", "Connect with BEST"],
+    items: ["Schedule a discovery call", "Share program goals", "Connect with BEST"],
     mode: "contact"
   }
 ] as const;
@@ -230,7 +230,7 @@ function AnimatedCardBackdrop({ mode }: { mode: "about" | "products" | "contact"
         animate={{ y: [0, 12, 0], opacity: [0.6, 0.9, 0.6] }}
         transition={{ duration: 4.7, repeat: Infinity, ease: "easeInOut" }}
       >
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-white/82">Project brief</p>
+        <p className="text-xs font-black uppercase tracking-[0.14em] text-white/82">Program overview</p>
         <div className="mt-3 h-2 w-36 rounded-full bg-white/26" />
       </motion.div>
       <motion.div

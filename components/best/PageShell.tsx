@@ -21,7 +21,7 @@ export function BestPageShell({
           <h1 className="mt-5 max-w-4xl text-balance text-5xl font-black leading-tight sm:text-6xl">{title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-[#3d3157]/[0.70]">{description}</p>
           <Link href="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-violet px-5 py-3 text-sm font-black text-white">
-            Start a project <ArrowRight className="h-4 w-4" />
+            Contact BEST <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

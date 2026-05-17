@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BarChart3, CreditCard, HeartHandshake, WalletCards } from "lucide-react";
 
 const panels = [
@@ -11,6 +11,7 @@ const panels = [
     href: "/products/custom-card-programs",
     icon: CreditCard,
     accent: "from-aqua to-brand-700",
+    glow: "rgba(37,99,235,0.42)",
     copy: "Launch branded card ecosystems for loyalty, benefits, incentives, and custom payment experiences.",
     visual: "cards"
   },
@@ -19,6 +20,7 @@ const panels = [
     href: "/products/donation-platforms",
     icon: HeartHandshake,
     accent: "from-plasma to-violet",
+    glow: "rgba(124,58,237,0.45)",
     copy: "Create digital giving journeys with strong conversion, transparent reporting, and donor trust signals.",
     visual: "donations"
   },
@@ -27,6 +29,7 @@ const panels = [
     href: "/products/digital-wallets",
     icon: WalletCards,
     accent: "from-violet to-aqua",
+    glow: "rgba(15,159,154,0.4)",
     copy: "Power wallet-ready stored value, disbursement, engagement, and payment interaction models.",
     visual: "wallet"
   },
@@ -35,6 +38,7 @@ const panels = [
     href: "/products/pos-reporting-systems",
     icon: BarChart3,
     accent: "from-brand-700 to-plasma",
+    glow: "rgba(109,40,217,0.44)",
     copy: "Connect payment activity, program reporting, compliance views, and operational intelligence.",
     visual: "reporting"
   }
@@ -71,15 +75,25 @@ export function ProductPanels() {
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
-                animate={{ flex: isActive ? 2.2 : 0.92 }}
-                transition={{ type: "spring", stiffness: 180, damping: 24 }}
-                className="group relative min-h-[360px] overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-none"
+                animate={{ flex: isActive ? 2.35 : 0.88, y: isActive ? -10 : 0, scale: isActive ? 1.02 : 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 26 }}
+                className={`group relative min-h-[380px] cursor-pointer overflow-hidden rounded-[2rem] border bg-white p-6 transition-shadow duration-500 ${
+                  isActive ? "border-violet/40 shadow-[0_28px_80px_rgba(124,58,237,0.22)]" : "border-violet/14 shadow-none"
+                }`}
               >
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.72)),radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.14),transparent_30%)]" />
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${panel.accent}`} />
+                <motion.div
+                  className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full blur-3xl"
+                  animate={{ opacity: isActive ? 0.9 : 0.2, scale: isActive ? 1.2 : 0.85 }}
+                  style={{ background: panel.glow }}
+                  transition={{ duration: 0.45 }}
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(255,255,255,0.72)),radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.18),transparent_32%)]" />
+                <motion.div className={`absolute inset-x-0 top-0 bg-gradient-to-r ${panel.accent}`} animate={{ height: isActive ? 4 : 2 }} transition={{ duration: 0.35 }} />
                 <AnimatedPanelArt visual={panel.visual} active={isActive} />
-                <Icon className="relative h-10 w-10 text-violet" />
-                <div className="absolute bottom-6 left-6 right-6">
+                <motion.div animate={{ scale: isActive ? 1.08 : 1 }} transition={{ duration: 0.35 }}>
+                  <Icon className="relative h-10 w-10 text-violet drop-shadow-[0_0_18px_rgba(124,58,237,0.35)]" />
+                </motion.div>
+                <motion.div className="absolute bottom-6 left-6 right-6" animate={{ y: isActive ? -4 : 0 }} transition={{ duration: 0.35 }}>
                   <h3 className="max-w-xs text-3xl font-black">{panel.title}</h3>
                   <motion.p
                     animate={{ opacity: isActive ? 1 : 0.58, height: isActive ? "auto" : 48 }}
@@ -87,10 +101,23 @@ export function ProductPanels() {
                   >
                     {panel.copy}
                   </motion.p>
-                  <Link href={panel.href} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-violet">
-                    Open product <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                  <AnimatePresence>
+                    {isActive ? (
+                      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.28 }}>
+                        <Link
+                          href={panel.href}
+                          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-violet px-5 text-sm font-black text-white shadow-[0_12px_40px_rgba(124,58,237,0.35)] transition hover:bg-[#6d28d9]"
+                        >
+                          Explore product <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                        </Link>
+                      </motion.div>
+                    ) : (
+                      <motion.span initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} className="mt-6 inline-flex items-center gap-2 text-sm font-black text-violet/70">
+                        Hover to explore <ArrowRight className="h-4 w-4" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               </motion.div>
             );
           })}

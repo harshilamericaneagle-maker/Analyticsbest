@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navigation } from "@/data/navigation";
 import { site } from "@/data/site";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
@@ -8,15 +9,16 @@ export function Footer() {
       <div className="container-px mx-auto max-w-7xl py-14">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet/30 bg-violet text-sm font-black text-white">
-                BT
-              </span>
-              <span className="text-lg font-black">BEST Financial Technologies</span>
+            <Link href="/">
+              <BrandLogo size={40} showLabel labelClassName="text-lg font-black text-[#190b35]" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">{site.description}</p>
-            <p className="mt-5 text-sm text-[#3d3157]/[0.72]">{site.phone}</p>
-            <p className="mt-1 text-sm text-[#3d3157]/[0.72]">{site.email}</p>
+            <Link
+              href={site.contactHref}
+              className="mt-5 inline-flex text-sm font-black text-violet transition hover:text-[#6d28d9]"
+            >
+              {site.contactLabel}
+            </Link>
           </div>
           <div className="grid gap-8 sm:grid-cols-3">
             <FooterGroup title="About" links={navigation.about} />

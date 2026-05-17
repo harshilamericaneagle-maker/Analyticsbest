@@ -61,7 +61,7 @@ function InfrastructureSection() {
     { title: "Compliance posture", icon: ShieldCheck, copy: "CAMS-aware positioning, payment controls, and risk-conscious program design." },
     { title: "Payment intelligence", icon: BarChart3, copy: "Reporting concepts that make transaction activity easier to understand and present." },
     { title: "Secure infrastructure", icon: LockKeyhole, copy: "Modern UI patterns for payment programs that need credibility and trust." },
-    { title: "Fast iteration", icon: Zap, copy: "Frontend architecture ready for client content, assets, and rapid design revision cycles." }
+    { title: "Program scalability", icon: Zap, copy: "Flexible payment infrastructure designed to adapt as programs grow." }
   ];
 
   return (
@@ -157,7 +157,7 @@ function FinalCta() {
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none sm:p-12">
         <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Ready for any scale</p>
         <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-6xl">Create a payment website that feels as advanced as the platform behind it.</h2>
+          <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-6xl">Build payment infrastructure that is ready for any scale.</h2>
           <Link href="/contact" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-violet px-6 text-sm font-black text-white shadow-glow transition hover:bg-[#6d28d9]">
             Contact BEST
           </Link>

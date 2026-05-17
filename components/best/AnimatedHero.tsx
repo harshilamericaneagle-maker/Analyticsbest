@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ArrowRight, BadgeDollarSign, CreditCard, WalletCards } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function AnimatedHero() {
   const sweepRef = useRef<HTMLDivElement>(null);
@@ -57,17 +58,13 @@ export function AnimatedHero() {
       <div className="container-px relative z-10 mx-auto grid min-h-[70svh] max-w-7xl items-center gap-8 pb-28 pt-8 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <Link href="/" className="mb-7 inline-flex items-center gap-3 rounded-full border border-violet/20 bg-white/78 px-3 py-2 text-ink shadow-glow backdrop-blur-xl">
-            <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-violet text-sm font-black text-white">
-              <span className="absolute inset-0 bg-gradient-to-br from-white/20 via-violet to-plasma/35" />
-              <span className="relative">BT</span>
-            </span>
-            <span className="pr-2 text-sm font-black tracking-tight sm:text-base">BEST Financial Technologies</span>
+            <BrandLogo size={44} showLabel labelClassName="pr-2 text-ink" />
           </Link>
           <div className="inline-flex rounded-full border border-violet/20 bg-white/70 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-violet shadow-[0_0_34px_rgba(124,58,237,0.18)] backdrop-blur">
             Cyber-payment ecosystem
           </div>
           <h1 className="mt-6 text-balance text-4xl font-black leading-[0.96] tracking-tight text-[#190b35] sm:text-5xl lg:text-6xl">
-            Where Payment Solutions Converge
+            The Convergence of Modern Payment Solutions
           </h1>
           <p className="mt-5 max-w-2xl text-pretty text-lg font-semibold leading-8 text-violet sm:text-xl">
             Built on Experience, Driven by Agility, Ready for Any Scale.
@@ -78,7 +75,7 @@ export function AnimatedHero() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <HeroButton href="/contact" variant="solid">
-              Start a project
+              Contact BEST
             </HeroButton>
             <HeroButton href="#gateway" variant="glass">
               Explore products
@@ -96,7 +93,7 @@ export function AnimatedHero() {
             <Image src="/images/best/products-card.jpeg" alt="" width={900} height={540} priority className="h-[340px] w-full object-cover opacity-80" />
             <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.82),rgba(124,58,237,0.22)),radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.5),transparent_30%)]" />
             <div className="absolute left-6 top-6 flex items-center gap-3 rounded-full border border-violet/20 bg-white/78 px-4 py-2 text-ink shadow-soft backdrop-blur-xl">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet text-xs font-black text-white">BT</span>
+              <BrandLogo size={36} />
               <span className="text-sm font-black">BEST Financial Technologies</span>
             </div>
           </div>

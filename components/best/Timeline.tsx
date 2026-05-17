@@ -134,7 +134,10 @@ export function Timeline() {
 
         <div className="relative mt-16">
           <div className="absolute left-0 right-0 top-[4.65rem] hidden h-px bg-violet/16 lg:block" />
-          <div ref={progressRef} className="absolute left-0 right-0 top-[4.6rem] hidden h-[3px] rounded-full bg-gradient-to-r from-violet via-[#2563eb] to-violet lg:block" />
+          <div
+            ref={progressRef}
+            className="absolute left-0 right-0 top-[4.55rem] hidden h-[4px] rounded-full bg-gradient-to-r from-violet via-[#2563eb] via-[#13a87c] to-violet shadow-[0_0_28px_rgba(124,58,237,0.55)] lg:block"
+          />
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
             {journey.map((item, index) => {
@@ -144,15 +147,30 @@ export function Timeline() {
                 <motion.article
                   key={item.year}
                   className={`journey-card relative rounded-[1.5rem] border bg-white p-5 transition duration-300 xl:min-h-[440px] ${
-                    isActive ? "border-violet/28" : "border-violet/12"
+                    isActive ? "border-violet/32 shadow-[0_20px_60px_rgba(124,58,237,0.14)]" : "border-violet/12"
                   }`}
-                  animate={{ y: isActive ? -4 : 0 }}
-                  whileHover={{ y: -8, scale: 1.015 }}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: isActive ? -6 : 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.5, delay: index * 0.06 }}
+                  whileHover={{ y: -10, scale: 1.02 }}
                 >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="timeline-glow"
+                      className="pointer-events-none absolute inset-x-6 top-0 h-24 rounded-full bg-violet/10 blur-2xl"
+                      transition={{ duration: 0.4 }}
+                    />
+                  ) : null}
                   <motion.div
-                    animate={{ scale: isActive ? [1, 1.08, 1] : 1 }}
+                    animate={{
+                      scale: isActive ? [1, 1.1, 1] : 1,
+                      boxShadow: isActive
+                        ? ["0 0 0 rgba(124,58,237,0)", "0 0 32px rgba(124,58,237,0.45)", "0 0 0 rgba(124,58,237,0)"]
+                        : "0 0 0 rgba(124,58,237,0)"
+                    }}
                     transition={{ duration: 1.8, repeat: isActive ? Infinity : 0, ease: "easeInOut" }}
-                    className={`mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br ${item.tone} text-white`}
+                    className={`relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br ${item.tone} text-white ring-4 ring-white`}
                   >
                     <Icon className="h-9 w-9" />
                   </motion.div>

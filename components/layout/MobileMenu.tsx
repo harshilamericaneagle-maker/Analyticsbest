@@ -38,7 +38,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   Contact
                 </Link>
                 <Link href="/contact" onClick={onClose} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-ink">
-                  Start a project
+                  Contact BEST
                 </Link>
               </div>
             </div>
