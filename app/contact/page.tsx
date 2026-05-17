@@ -18,11 +18,11 @@ export default function ContactPage() {
         description="Share your payment acceptance, payout, billing, or issuing goals and we will help map the right implementation path."
         cta={false}
       />
-      <section className="container-px mx-auto grid max-w-7xl gap-8 py-20 lg:grid-cols-[1fr_0.8fr]">
+      <section className="container-px mx-auto grid max-w-7xl gap-8 bg-white py-20 lg:grid-cols-[1fr_0.8fr]">
         <ContactForm />
-        <aside className="rounded-[2rem] border border-white/12 bg-ink p-8 text-white shadow-glow">
+        <aside className="rounded-[2rem] border border-violet/14 bg-[#fbf8ff] p-8 text-[#190b35] shadow-none">
           <h2 className="text-3xl font-black">A focused first conversation.</h2>
-          <p className="mt-4 text-sm leading-6 text-white/70">
+          <p className="mt-4 text-sm leading-6 text-[#3d3157]/[0.70]">
             We will review your payment flows, compliance constraints, user experience goals, integration model, and launch
             timeline so you leave with a clear next step.
           </p>
@@ -40,8 +40,8 @@ export default function ContactPage() {
 function ContactLine({ icon: Icon, text }: { icon: typeof Phone; text: string }) {
   return (
     <div className="flex gap-3">
-      <Icon className="mt-0.5 h-5 w-5 text-aqua" />
-      <p className="text-sm leading-6 text-white/75">{text}</p>
+      <Icon className="mt-0.5 h-5 w-5 text-violet" />
+      <p className="text-sm leading-6 text-[#3d3157]/[0.75]">{text}</p>
     </div>
   );
 }

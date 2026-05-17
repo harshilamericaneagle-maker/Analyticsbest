@@ -3,8 +3,8 @@ export const site = {
   url: "https://www.bestcardsolutions.com",
   description:
     "Futuristic fintech infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and compliant payment ecosystems.",
-  phone: "+1 (888) 410-2378",
-  email: "connect@bestfinancial.tech",
+  phone: "+1 773-541-1711",
+  email: "himaniwork489@gmail.com",
   address: "Payment technology teams across card, wallet, donation, and reporting programs"
 };
 

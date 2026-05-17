@@ -1,46 +1,29 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { motion } from "framer-motion";
 
 export function MovingDivider() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!trackRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.to(".divider-chip", {
-        xPercent: -50,
-        duration: 18,
-        repeat: -1,
-        ease: "none"
-      });
-      gsap.to(".divider-glow", {
-        xPercent: 120,
-        duration: 5,
-        repeat: -1,
-        ease: "power2.inOut"
-      });
-    }, trackRef);
-    return () => ctx.revert();
-  }, []);
-
-  const labels = ["CUSTOM CARDS", "DIGITAL WALLETS", "DONATION FLOWS", "POS REPORTING", "COMPLIANCE", "PAYMENT INFRASTRUCTURE"];
-
   return (
-    <section ref={trackRef} className="relative overflow-hidden border-y border-white/10 bg-white py-5 text-ink">
-      <div className="divider-glow absolute left-[-30%] top-0 h-full w-1/3 bg-gradient-to-r from-transparent via-violet/30 to-transparent blur-md" />
-      <div className="flex whitespace-nowrap">
-        {[0, 1].map((set) => (
-          <div key={set} className="divider-chip flex min-w-full items-center justify-around gap-8 px-4">
-            {labels.map((label) => (
-              <span key={`${set}-${label}`} className="inline-flex items-center gap-3 text-sm font-black tracking-[0.18em]">
-                <span className="h-2 w-2 rounded-full bg-violet shadow-[0_0_18px_rgba(155,92,255,0.8)]" />
-                {label}
-              </span>
-            ))}
-          </div>
-        ))}
+    <section className="relative overflow-hidden bg-white pt-12 text-[#190b35] sm:pt-16">
+      <div className="container-px relative mx-auto max-w-7xl pb-14 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7 }}
+          className="text-sm font-black uppercase tracking-[0.2em] text-violet"
+        >
+          Modern payment ecosystem
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.75, delay: 0.08 }}
+          className="mx-auto mt-4 max-w-4xl text-balance text-4xl font-black leading-tight sm:text-5xl lg:text-6xl"
+        >
+          The Convergence of Modern Payments Solutions
+        </motion.h2>
       </div>
     </section>
   );

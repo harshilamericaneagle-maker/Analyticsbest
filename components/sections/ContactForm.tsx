@@ -25,7 +25,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[2rem] border border-line bg-white p-6 shadow-soft sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-[2rem] border border-violet/14 bg-white p-6 shadow-none sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="First name" name="firstName" />
         <Field label="Last name" name="lastName" />
@@ -38,13 +38,13 @@ export function ContactForm() {
           name="message"
           rows={6}
           required
-          className="focus-ring mt-2 w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink shadow-sm"
+          className="focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
           placeholder="Tell us about payment acceptance, payouts, billing, issuing, or platform goals."
         />
       </label>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <Button type="submit">{status === "sending" ? "Sending..." : "Request demo"}</Button>
-        {status === "sent" ? <p className="text-sm font-semibold text-brand-700">Thanks. We will follow up shortly.</p> : null}
+        {status === "sent" ? <p className="text-sm font-semibold text-violet">Thanks. We will follow up shortly.</p> : null}
         {status === "error" ? <p className="text-sm font-semibold text-red-700">Please check your details and try again.</p> : null}
       </div>
     </form>
@@ -59,7 +59,7 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
         name={name}
         type={type}
         required
-        className="focus-ring mt-2 w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink shadow-sm"
+        className="focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
       />
     </label>
   );

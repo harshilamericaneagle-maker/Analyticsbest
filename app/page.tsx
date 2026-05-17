@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BarChart3, LockKeyhole, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { AnimatedHero } from "@/components/best/AnimatedHero";
-import { CurvedDivider } from "@/components/best/CurvedDivider";
 import { GatewayCards } from "@/components/best/GatewayCards";
-import { LivelyBackground } from "@/components/best/LivelyBackground";
 import { MovingDivider } from "@/components/best/MovingDivider";
 import { ProductPanels } from "@/components/best/ProductPanels";
 import { Timeline } from "@/components/best/Timeline";
@@ -23,17 +21,11 @@ export default function HomePage() {
       <AnimatedHero />
       <MovingDivider />
       <GatewayCards />
-      <CurvedDivider from="bg-[#fbf8ff]" to="white" />
-      <TrustSection />
-      <CurvedDivider from="bg-white" to="ink" />
-      <ProductPanels />
-      <CurvedDivider from="bg-ink" to="soft" />
-      <InfrastructureSection />
-      <CurvedDivider from="bg-[#fbf8ff]" to="deep" />
       <Timeline />
-      <CurvedDivider from="bg-[#070b1d]" to="deep" light />
+      <TrustSection />
+      <ProductPanels />
+      <InfrastructureSection />
       <InsightsPreview />
-      <CurvedDivider from="bg-[#070b1d]" to="ink" light />
       <FinalCta />
     </>
   );
@@ -41,11 +33,9 @@ export default function HomePage() {
 
 function TrustSection() {
   return (
-    <section className="relative overflow-hidden bg-white py-20 text-ink">
-      <LivelyBackground light />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_20%,rgba(155,92,255,0.14),transparent_34%),linear-gradient(180deg,#ffffff,#fbf8ff)]" />
+    <section className="relative overflow-hidden bg-white py-20 text-[#190b35]">
       <div className="container-px mx-auto max-w-7xl">
-        <ScrollReveal className="relative rounded-[2rem] border border-violet/15 bg-white/75 p-8 shadow-soft backdrop-blur-xl">
+        <ScrollReveal className="relative rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust layer</p>
@@ -53,9 +43,9 @@ function TrustSection() {
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {proof.map((item) => (
-                <div key={item} className="flex items-center gap-3 rounded-2xl border border-violet/15 bg-white p-4">
+                <div key={item} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 shadow-none">
                   <BadgeCheck className="h-5 w-5 text-violet" />
-                  <span className="text-sm font-bold text-ink/78">{item}</span>
+                  <span className="text-sm font-bold text-[#3d3157]/[0.78]">{item}</span>
                 </div>
               ))}
             </div>
@@ -75,14 +65,12 @@ function InfrastructureSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#fbf8ff] py-24 text-ink">
-      <LivelyBackground light />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(155,92,255,0.18),transparent_30%),radial-gradient(circle_at_78%_35%,rgba(255,255,255,0.95),transparent_32%)]" />
+    <section id="infrastructure" className="relative overflow-hidden bg-white py-24 text-[#190b35]">
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment infrastructure</p>
           <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">A futuristic interface for serious financial technology.</h2>
-          <p className="mt-5 text-lg leading-8 text-muted">
+          <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68]">
             The experience is designed around movement: glowing data layers, responsive product panels, animated proof
             points, and premium page transitions without backend complexity.
           </p>
@@ -92,10 +80,10 @@ function InfrastructureSection() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.title}>
-                <div className="h-full rounded-[1.5rem] border border-violet/15 bg-white p-6 shadow-soft backdrop-blur">
+                <div className="h-full rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-none transition hover:-translate-y-1 hover:border-violet/40">
                   <Icon className="h-8 w-8 text-violet" />
                   <h3 className="mt-5 text-xl font-black">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">{item.copy}</p>
+                  <p className="mt-3 text-sm leading-7 text-[#3d3157]/[0.68]">{item.copy}</p>
                 </div>
               </ScrollReveal>
             );
@@ -114,42 +102,63 @@ function InsightsPreview() {
   ];
 
   return (
-    <section className="bg-[#070b1d] py-24 text-white">
+    <section className="relative overflow-hidden bg-[#fbf8ff] pb-36 pt-36 text-[#190b35]">
+      <svg
+        className="absolute left-0 top-[-1px] h-24 w-full rotate-180 text-white sm:h-32"
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
+        />
+      </svg>
       <div className="relative">
-        <LivelyBackground />
       <div className="container-px mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <ScrollReveal>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-aqua">Insights</p>
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Insights</p>
             <h2 className="mt-4 text-4xl font-black sm:text-5xl">Thinking for payment operators.</h2>
           </ScrollReveal>
-          <Link href="/insights" className="inline-flex items-center gap-2 font-black text-aqua">
+          <Link href="/insights" className="inline-flex items-center gap-2 font-black text-violet">
             View insights <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {cards.map(([title, copy]) => (
-            <Link key={title} href="/insights" className="rounded-[1.5rem] border border-white/12 bg-white/[0.05] p-7 shadow-soft transition hover:border-aqua/40">
-              <Sparkles className="h-7 w-7 text-aqua" />
+            <Link key={title} href="/insights" className="rounded-[1.5rem] border border-violet/14 bg-white p-7 shadow-none transition hover:-translate-y-1 hover:border-violet/40">
+              <Sparkles className="h-7 w-7 text-violet" />
               <h3 className="mt-5 text-2xl font-black">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-white/58">{copy}</p>
+              <p className="mt-3 text-sm leading-7 text-[#3d3157]/[0.68]">{copy}</p>
             </Link>
           ))}
         </div>
       </div>
       </div>
+      <svg
+        className="absolute bottom-[-1px] left-0 h-28 w-full text-white sm:h-36"
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
+        />
+      </svg>
     </section>
   );
 }
 
 function FinalCta() {
   return (
-    <section className="bg-ink px-5 py-24 text-white">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/12 bg-[radial-gradient(circle_at_20%_20%,rgba(34,242,255,0.18),transparent_30%),linear-gradient(135deg,rgba(255,255,255,0.1),rgba(255,255,255,0.04))] p-8 shadow-glow backdrop-blur sm:p-12">
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-aqua">Ready for any scale</p>
+    <section className="bg-white px-5 py-24 text-[#190b35]">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none sm:p-12">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Ready for any scale</p>
         <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-6xl">Create a payment website that feels as advanced as the platform behind it.</h2>
-          <Link href="/contact" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-black text-ink shadow-glow transition hover:bg-brand-100">
+          <Link href="/contact" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-violet px-6 text-sm font-black text-white shadow-glow transition hover:bg-[#6d28d9]">
             Contact BEST
           </Link>
         </div>
