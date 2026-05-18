@@ -14,8 +14,8 @@ export default function InsightArticlePage({ params }: { params: { slug: string 
 
   return (
     <BestPageShell eyebrow="Insight" title={title} description="Article content can be managed through simple files now and moved into a CMS later if the client wants editorial control.">
-      <article className="bg-[#070b1d] py-24 text-white">
-        <div className="container-px mx-auto max-w-3xl space-y-6 text-lg leading-8 text-white/64">
+      <article className="bg-soft py-24 text-[#190b35]">
+        <div className="container-px mx-auto max-w-3xl space-y-6 rounded-[2rem] border border-violet/14 bg-white p-8 text-lg leading-8 text-muted-theme shadow-none sm:p-10">
           <p>
             This template is structured for SEO-ready payment technology content with a clear title, summary, and readable
             article body.

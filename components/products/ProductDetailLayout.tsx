@@ -13,7 +13,7 @@ export function ProductDetailLayout({ title, description, variant, imageSrc, hig
   return (
     <>
       <BestPageShell eyebrow="Product" title={title} description={description} />
-      <section className="bg-white py-16 text-[#190b35] sm:py-20">
+      <section className="bg-soft py-16 text-[#190b35] sm:py-20">
         <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <ProductMockup variant={variant} imageSrc={imageSrc} />
           <div>

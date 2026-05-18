@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased">
+      <body className="bg-soft font-sans text-[#190b35] antialiased">
         <ScrollProgress />
         <NewTabLinks />
         <main>{children}</main>

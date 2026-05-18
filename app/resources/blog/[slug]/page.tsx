@@ -23,9 +23,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <PageHero badge={post.category} title={post.title} description={post.excerpt} cta={false} />
-      <article className="container-px mx-auto max-w-3xl py-20">
-        <p className="text-sm font-bold text-muted">{post.readTime}</p>
-        <div className="mt-8 space-y-6 text-lg leading-8 text-muted">
+      <article className="container-px mx-auto max-w-3xl bg-soft py-20">
+        <p className="text-sm font-bold text-muted-theme">{post.readTime}</p>
+        <div className="mt-8 space-y-6 rounded-[2rem] border border-violet/14 bg-white p-8 text-lg leading-8 text-muted-theme sm:p-10">
           <p>
             Payment infrastructure decisions shape product adoption, operational cost, and customer trust. The strongest
             programs start by defining the customer moment, the internal team that owns exceptions, and the business model

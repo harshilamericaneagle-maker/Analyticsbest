@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --background: #050816;
-  --foreground: #f8fbff;
+  color-scheme: light;
+  --background: #ebe6f6;
+  --foreground: #190b35;
   --soft: #ebe6f6;
+  --muted: #3d3157;
 }
 
 * {
@@ -25,12 +26,12 @@ body {
 }
 
 ::selection {
-  background: #18d7ff;
+  background: #7c3aed;
   color: #ffffff;
 }
 
 .focus-ring {
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet;
 }
 
 .container-px {
@@ -43,4 +44,30 @@ body {
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+@layer components {
+  .page-surface {
+    @apply bg-soft text-[#190b35];
+  }
+
+  .surface-card {
+    @apply rounded-[1.5rem] border bg-white shadow-none;
+    border-color: rgba(124, 58, 237, 0.14);
+  }
+
+  .eyebrow-violet {
+    @apply text-sm font-black uppercase tracking-[0.18em] text-violet;
+  }
+
+  .text-muted-theme {
+    @apply text-[#3d3157]/[0.68];
+  }
+
+  .violet-panel {
+    @apply rounded-[2rem] border text-white;
+    border-color: rgba(124, 58, 237, 0.2);
+    background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+    box-shadow: 0 20px 60px rgba(91, 33, 182, 0.28);
+  }
 }

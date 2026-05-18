@@ -16,13 +16,13 @@ export default function OurStoryPage() {
         title="Built from payment experience, shaped for the next ecosystem."
         description="BEST Financial Technologies brings together card program knowledge, digital payment thinking, donation platform concepts, and compliance-aware execution."
       />
-      <section className="bg-[#070b1d] py-24 text-white">
+      <section className="bg-soft py-24 text-[#190b35]">
         <div className="container-px mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-[2rem] border border-white/12 bg-white/[0.05] p-8 shadow-soft">
-            <UserRoundCheck className="h-10 w-10 text-aqua" />
+          <div className="surface-card p-8">
+            <UserRoundCheck className="h-10 w-10 text-violet" />
             <h2 className="mt-6 text-3xl font-black">Bob Frimet</h2>
-            <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-aqua">Leadership / CAMS credential positioning</p>
-            <p className="mt-5 text-base leading-8 text-white/62">
+            <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-violet">Leadership / CAMS credential positioning</p>
+            <p className="mt-5 text-base leading-8 text-muted-theme">
               Leadership content and photography can be inserted here when supplied by the client. This section is structured
               for a premium executive bio with compliance credibility and payment industry context.
             </p>
@@ -32,10 +32,10 @@ export default function OurStoryPage() {
               ["Mission", "Help organizations converge card, wallet, donation, and reporting programs into clear payment systems.", Sparkles],
               ["Compliance mindset", "Position payment programs with risk awareness, control visibility, and trust signals.", ShieldCheck]
             ].map(([title, copy, Icon]) => (
-              <div key={title as string} className="rounded-[2rem] border border-white/12 bg-white/[0.05] p-8">
-                <Icon className="h-9 w-9 text-aqua" />
+              <div key={title as string} className="surface-card p-8">
+                <Icon className="h-9 w-9 text-violet" />
                 <h3 className="mt-5 text-2xl font-black">{title as string}</h3>
-                <p className="mt-3 text-sm leading-7 text-white/58">{copy as string}</p>
+                <p className="mt-3 text-sm leading-7 text-muted-theme">{copy as string}</p>
               </div>
             ))}
           </div>

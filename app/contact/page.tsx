@@ -21,7 +21,7 @@ export default function ContactPage() {
         cta={false}
       />
       <ContactEcosystemSection />
-      <section className="container-px mx-auto grid max-w-7xl gap-8 bg-white py-20 lg:grid-cols-[1fr_0.8fr]">
+      <section className="container-px mx-auto grid max-w-7xl gap-8 bg-soft py-20 lg:grid-cols-[1fr_0.8fr]">
         <div id="contact-form" className="scroll-mt-28">
           <ContactForm />
         </div>

@@ -14,8 +14,7 @@ export function BestPageShell({
 }) {
   return (
     <>
-      <section className="relative overflow-hidden bg-white py-24 text-[#190b35]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(124,58,237,0.10),transparent_34%),linear-gradient(180deg,#ffffff,#ebe6f6)]" />
+      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_18%_20%,rgba(124,58,237,0.10),transparent_34%),linear-gradient(180deg,#ffffff,#ebe6f6)] py-24 text-[#190b35]">
         <div className="container-px relative mx-auto max-w-7xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">{eyebrow}</p>
           <h1 className="mt-5 max-w-4xl text-balance text-5xl font-black leading-tight sm:text-6xl">{title}</h1>
@@ -25,7 +24,7 @@ export function BestPageShell({
           </Link>
         </div>
       </section>
-      {children}
+      <div className="page-surface">{children}</div>
     </>
   );
 }

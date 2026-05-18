@@ -16,13 +16,17 @@ const posts = [
 export default function InsightsPage() {
   return (
     <BestPageShell eyebrow="Insights" title="Payment thinking for modern operators." description="A content-ready insights hub for BEST articles, thought leadership, and client education.">
-      <section className="bg-[#070b1d] py-24 text-white">
+      <section className="bg-soft py-24 text-[#190b35]">
         <div className="container-px mx-auto grid max-w-7xl gap-5 lg:grid-cols-3">
           {posts.map(([slug, title, excerpt]) => (
-            <Link key={slug} href={`/insights/${slug}`} className="rounded-[1.5rem] border border-white/12 bg-white/[0.05] p-7 shadow-soft transition hover:border-aqua/40">
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-aqua">Insight</p>
+            <Link
+              key={slug}
+              href={`/insights/${slug}`}
+              className="surface-card p-7 transition hover:-translate-y-1 hover:border-violet/35 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]"
+            >
+              <p className="eyebrow-violet">Insight</p>
               <h2 className="mt-5 text-2xl font-black">{title}</h2>
-              <p className="mt-3 text-sm leading-7 text-white/58">{excerpt}</p>
+              <p className="mt-3 text-sm leading-7 text-muted-theme">{excerpt}</p>
             </Link>
           ))}
         </div>
