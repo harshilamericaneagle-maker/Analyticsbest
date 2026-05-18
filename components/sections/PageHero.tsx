@@ -13,7 +13,7 @@ export function PageHero({
   cta?: boolean;
 }) {
   return (
-    <section className="bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.10),transparent_34%),linear-gradient(180deg,#ffffff,#fbf8ff)] text-[#190b35]">
+    <section className="bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.10),transparent_34%),linear-gradient(180deg,#ffffff,#ebe6f6)] text-[#190b35]">
       <div className="container-px mx-auto max-w-7xl py-20 sm:py-24">
         <div className="max-w-3xl">
           <Badge>{badge}</Badge>

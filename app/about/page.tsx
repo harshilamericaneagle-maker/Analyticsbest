@@ -5,6 +5,7 @@ import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Timeline } from "@/components/best/Timeline";
 import { TestimonialSection } from "@/components/sections/TestimonialSection";
+import { InsightsPreview } from "@/components/sections/InsightsPreview";
 
 export const metadata: Metadata = {
   title: "About",
@@ -32,6 +33,7 @@ export default function AboutPage() {
       />
       <ProcessSteps />
       <TestimonialSection />
+      <InsightsPreview />
     </>
   );
 }

@@ -111,7 +111,7 @@ export function Timeline() {
   }, []);
 
   return (
-    <section ref={rootRef} className="relative overflow-hidden bg-[#fbf8ff] pb-36 pt-24 text-[#190b35]">
+    <section ref={rootRef} className="relative overflow-hidden bg-[#ebe6f6] pb-36 pt-24 text-[#190b35]">
       <div className="container-px relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-black uppercase tracking-[0.22em] text-violet">The Journey</p>

@@ -29,7 +29,7 @@ const pillars = [
 
 export function AboutBestSection() {
   return (
-    <section id="about-best" className="relative overflow-hidden bg-white py-24 text-[#190b35]">
+    <section id="about-best" className="relative -mt-px overflow-hidden bg-white pb-24 pt-16 text-[#190b35] sm:pt-20">
       <AnimatedSectionBg />
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">

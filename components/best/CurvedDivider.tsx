@@ -95,6 +95,6 @@ const accentLines = {
 const targetColorClass = {
   white: "text-white",
   ink: "text-ink",
-  soft: "text-[#fbf8ff]",
+  soft: "text-[#ebe6f6]",
   deep: "text-[#070b1d]"
 };

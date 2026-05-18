@@ -23,7 +23,8 @@ const config: Config = {
         },
         aqua: "#22f2ff",
         violet: "#9b5cff",
-        plasma: "#ff4fd8"
+        plasma: "#ff4fd8",
+        soft: "#ebe6f6"
       },
       boxShadow: {
         soft: "0 22px 80px rgba(0, 0, 0, 0.28)",

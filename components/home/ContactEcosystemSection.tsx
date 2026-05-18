@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 export function ContactEcosystemSection({ compact = false }: { compact?: boolean }) {
   return (
-    <section className={`relative overflow-hidden bg-[#fbf8ff] text-[#190b35] ${compact ? "py-16" : "py-24"}`}>
+    <section className={`relative overflow-hidden bg-[#ebe6f6] text-[#190b35] ${compact ? "py-16" : "py-24"}`}>
       <div className="container-px mx-auto max-w-7xl">
         <ScrollReveal>
           <div className="overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-[0_24px_70px_rgba(124,58,237,0.10)] sm:p-10 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10">
@@ -24,7 +24,7 @@ export function ContactEcosystemSection({ compact = false }: { compact?: boolean
                 Open Contact Form <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-8 rounded-[1.5rem] border border-dashed border-violet/28 bg-[#fbf8ff] p-6 lg:mt-0">
+            <div className="mt-8 rounded-[1.5rem] border border-dashed border-violet/28 bg-[#ebe6f6] p-6 lg:mt-0">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-violet">Client intake</p>
               <h3 className="mt-2 text-lg font-black">Survey embed placeholder</h3>
               <p className="mt-2 text-sm leading-6 text-[#3d3157]/[0.60]">

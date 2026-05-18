@@ -15,7 +15,7 @@ type ButtonProps = {
 
 const variants = {
   primary: "bg-violet text-white shadow-none hover:bg-[#6d28d9]",
-  secondary: "border border-violet/18 bg-white text-violet shadow-none hover:border-violet/35 hover:bg-[#fbf8ff]",
+  secondary: "border border-violet/18 bg-white text-violet shadow-none hover:border-violet/35 hover:bg-[#ebe6f6]",
   ghost: "text-violet hover:bg-violet/10"
 };
 

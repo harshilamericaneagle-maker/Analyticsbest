@@ -28,7 +28,7 @@ const cards = [
 
 export function CredibilitySection() {
   return (
-    <section className="relative overflow-hidden bg-[#fbf8ff] py-24 text-[#190b35]">
+    <section className="relative -mt-px overflow-hidden bg-[#ebe6f6] pb-28 pt-16 text-[#190b35] sm:pb-32 sm:pt-20">
       <div className="container-px mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & credibility</p>
@@ -51,6 +51,17 @@ export function CredibilitySection() {
           })}
         </div>
       </div>
+      <svg
+        className="pointer-events-none absolute bottom-[-1px] left-0 z-10 h-24 w-full text-white sm:h-32"
+        viewBox="0 0 1440 180"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
+        />
+      </svg>
     </section>
   );
 }

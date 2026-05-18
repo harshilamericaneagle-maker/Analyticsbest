@@ -22,7 +22,7 @@ export function ProductDetailLayout({ title, description, variant, imageSrc, hig
               {highlights.map((item) => (
                 <li
                   key={item}
-                  className="rounded-2xl border border-violet/14 bg-[#fbf8ff] px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]"
+                  className="rounded-2xl border border-violet/14 bg-[#ebe6f6] px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]"
                 >
                   {item}
                 </li>

@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, LockKeyhole, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { BarChart3, LockKeyhole, ShieldCheck, Zap } from "lucide-react";
 import { AnimatedHero } from "@/components/best/AnimatedHero";
 import { GatewayCards } from "@/components/best/GatewayCards";
 import { ProductPanels } from "@/components/best/ProductPanels";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { AboutBestSection } from "@/components/home/AboutBestSection";
 import { CredibilitySection } from "@/components/home/CredibilitySection";
-import { ContactEcosystemSection } from "@/components/home/ContactEcosystemSection";
-
 export default function HomePage() {
   return (
     <>
@@ -17,8 +15,6 @@ export default function HomePage() {
       <ProductPanels />
       <CredibilitySection />
       <InfrastructureSection />
-      <InsightsPreview />
-      <ContactEcosystemSection compact />
       <FinalCta />
     </>
   );
@@ -33,7 +29,7 @@ function InfrastructureSection() {
   ];
 
   return (
-    <section id="infrastructure" className="relative overflow-hidden bg-white py-24 text-[#190b35]">
+    <section id="infrastructure" className="relative -mt-px overflow-hidden bg-white pb-24 pt-16 text-[#190b35] sm:pt-20">
       <div className="container-px relative mx-auto max-w-7xl">
         <ScrollReveal className="max-w-3xl">
           <h2 className="text-balance text-4xl font-black sm:text-6xl">A true fintech with experience and agility.</h2>
@@ -62,63 +58,6 @@ function InfrastructureSection() {
   );
 }
 
-function InsightsPreview() {
-  const cards = [
-    ["Card programs", "How custom card ecosystems can become brand, loyalty, and distribution channels."],
-    ["Wallet strategy", "What modern wallet experiences need to feel useful instead of ornamental."],
-    ["Donation platforms", "Designing giving flows around speed, trust, reporting, and donor confidence."]
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-[#fbf8ff] pb-36 pt-36 text-[#190b35]">
-      <svg
-        className="absolute left-0 top-[-1px] h-24 w-full rotate-180 text-white sm:h-32"
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
-        />
-      </svg>
-      <div className="relative">
-      <div className="container-px mx-auto max-w-7xl">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <ScrollReveal>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Insights</p>
-            <h2 className="mt-4 text-4xl font-black sm:text-5xl">Thinking for payment operators.</h2>
-          </ScrollReveal>
-          <Link href="/insights" className="inline-flex items-center gap-2 font-black text-violet">
-            View insights <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {cards.map(([title, copy]) => (
-            <Link key={title} href="/insights" className="rounded-[1.5rem] border border-violet/14 bg-white p-7 shadow-none transition hover:-translate-y-1 hover:border-violet/40">
-              <Sparkles className="h-7 w-7 text-violet" />
-              <h3 className="mt-5 text-2xl font-black">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-[#3d3157]/[0.68]">{copy}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-      </div>
-      <svg
-        className="absolute bottom-[-1px] left-0 h-28 w-full text-white sm:h-36"
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
-        />
-      </svg>
-    </section>
-  );
-}
-
 function FinalCta() {
   return (
     <section className="bg-white px-5 py-24 text-[#190b35]">
@@ -139,5 +78,3 @@ function FinalCta() {
     </section>
   );
 }
-
-
