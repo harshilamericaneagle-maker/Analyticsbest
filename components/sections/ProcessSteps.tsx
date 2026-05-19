@@ -10,7 +10,7 @@ export function ProcessSteps() {
     <section className="container-px mx-auto max-w-7xl bg-soft py-20 sm:py-24">
       <div className="max-w-2xl">
         <p className="eyebrow-violet">Implementation</p>
-        <h2 className="mt-3 text-3xl font-black text-[#190b35] sm:text-5xl">A launch path built for real payment operations.</h2>
+        <h2 className="mt-3 heading-section text-balance">A launch path built for real payment operations.</h2>
       </div>
       <div className="mt-10 grid gap-4 lg:grid-cols-4">
         {steps.map(([title, description], index) => (

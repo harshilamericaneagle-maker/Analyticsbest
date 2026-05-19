@@ -19,7 +19,7 @@ export function SolutionDetailPage({ slug }: { slug: string }) {
           <h2 className="mt-6 text-3xl font-black text-[#190b35]">What you can configure</h2>
           <div className="mt-6 grid gap-4">
             {solution.features.map((feature) => (
-              <div key={feature} className="flex gap-3 rounded-2xl bg-[#ebe6f6] p-4">
+              <div key={feature} className="flex gap-3 rounded-2xl bg-soft p-4">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-violet" />
                 <p className="text-sm font-semibold text-[#190b35]">{feature}</p>
               </div>

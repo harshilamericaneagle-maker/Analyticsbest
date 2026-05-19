@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-violet/14 bg-[#ebe6f6] text-[#190b35]">
+    <footer className="border-t border-violet/14 bg-soft-muted text-[#190b35]">
       <div className="container-px mx-auto max-w-7xl py-14">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div>

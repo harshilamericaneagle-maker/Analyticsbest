@@ -4,6 +4,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { navigation } from "@/data/navigation";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -37,7 +39,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 <Link href="/contact" onClick={onClose} className="text-base font-bold text-white">
                   Contact
                 </Link>
-                <Link href="/contact" onClick={onClose} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-ink">
+                <Link href="/contact" onClick={onClose} className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-2 w-full")}>
                   Contact BEST
                 </Link>
               </div>

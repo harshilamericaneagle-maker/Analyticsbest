@@ -1,6 +1,8 @@
 "use client";
 
 import { BarChart3, Layers3, ShieldCheck, Workflow } from "lucide-react";
+import { SectionWave } from "@/components/best/SectionWave";
+import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const cards = [
@@ -28,11 +30,11 @@ const cards = [
 
 export function CredibilitySection() {
   return (
-    <section className="relative -mt-px overflow-hidden bg-[#ebe6f6] pb-28 pt-16 text-[#190b35] sm:pb-32 sm:pt-20">
-      <div className="container-px mx-auto max-w-7xl">
+    <section className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
+      <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & credibility</p>
-          <h2 className="mt-4 text-balance text-4xl font-black sm:text-5xl">Payment programs backed by experience and control.</h2>
+          <h2 className="mt-4 heading-section text-balance">Payment programs backed by experience and control.</h2>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card, index) => {
@@ -51,17 +53,7 @@ export function CredibilitySection() {
           })}
         </div>
       </div>
-      <svg
-        className="pointer-events-none absolute bottom-[-1px] left-0 z-10 h-24 w-full text-white sm:h-32"
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
-        />
-      </svg>
+      <SectionWave tone="band-pink" />
     </section>
   );
 }

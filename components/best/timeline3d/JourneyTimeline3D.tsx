@@ -14,7 +14,7 @@ const TimelineCanvas = dynamic(() => import("./TimelineCanvas").then((mod) => mo
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="flex h-full w-full items-center justify-center bg-[#ebe6f6] text-sm font-semibold text-[#3d3157]/60"
+      className="flex h-full w-full items-center justify-center bg-soft text-sm font-semibold text-[#3d3157]/60"
     >
       Loading 3D timeline…
     </motion.div>
@@ -117,7 +117,7 @@ export function JourneyTimeline3D() {
   }, []);
 
   return (
-    <section className="relative bg-[#ebe6f6]">
+    <section className="relative bg-soft">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +125,7 @@ export function JourneyTimeline3D() {
         transition={{ duration: 0.5 }}
         className="container-px relative z-10 mx-auto max-w-7xl pt-24 text-center"
       >
-        <h2 className="text-balance text-4xl font-black text-[#190b35] sm:text-6xl">Decades of innovation</h2>
+        <h2 className="heading-section text-balance text-[#190b35]">Decades of innovation</h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#3d3157]/70">
           Scroll to travel through our story — each milestone marks a chapter in how BEST evolved.
         </p>
@@ -156,7 +156,7 @@ export function JourneyTimeline3D() {
           </motion.div>
 
           <motion.div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,transparent_0%,#ebe6f6_68%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,transparent_0%,#dcd3ef_68%)]"
             aria-hidden
           />
 

@@ -10,7 +10,7 @@ export function IndustriesSection() {
     <SectionWrapper className="bg-soft">
       <ScrollReveal>
         <p className="eyebrow-violet">Industries</p>
-        <h2 className="mt-3 max-w-3xl text-balance text-3xl font-black text-[#190b35] sm:text-5xl">
+        <h2 className="mt-3 max-w-3xl heading-section text-balance">
           Payment workflows for regulated, high-volume, and relationship-driven markets.
         </h2>
       </ScrollReveal>

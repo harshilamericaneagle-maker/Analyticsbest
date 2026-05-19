@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-
+import { SectionWave } from "@/components/best/SectionWave";
+import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 const cards = [
   {
     title: "Who we are",
@@ -22,8 +23,8 @@ const cards = [
 
 export function GatewayCards() {
   return (
-    <section id="gateway" className="relative overflow-hidden bg-[#ebe6f6] pb-0 pt-0 text-[#190b35]">
-      <motion.div className="container-px mx-auto max-w-7xl overflow-visible pb-20 sm:pb-24">
+    <section id="gateway" className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
+      <motion.div className={`${bandContentWrap} ${bandContentPad} overflow-visible`}>
         <motion.div className="grid overflow-visible gap-8 px-1 py-8 lg:grid-cols-2 lg:px-3">
           {cards.map((card, index) => (
             <motion.div
@@ -72,17 +73,7 @@ export function GatewayCards() {
           ))}
         </motion.div>
       </motion.div>
-      <svg
-        className="pointer-events-none absolute bottom-[-1px] left-0 z-10 h-24 w-full text-[#ebe6f6] sm:h-32"
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0,44 C130,74 270,106 418,124 C548,140 642,126 780,112 C966,92 1116,70 1280,58 C1358,52 1408,48 1440,44 L1440,180 L0,180 Z"
-        />
-      </svg>
+      <SectionWave tone="band-pink" />
     </section>
   );
 }

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ProductSceneViewport } from "./ProductSceneViewport";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 
 export function ProductsPageHero() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_18%_20%,rgba(124,58,237,0.12),transparent_38%),linear-gradient(180deg,#ffffff,#ebe6f6)] py-16 text-[#190b35] sm:py-20 lg:py-24">
+    <section className="hero-surface relative overflow-hidden py-16 text-[#190b35] sm:py-20 lg:py-24">
       <motion.div className="container-px relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
@@ -15,16 +17,13 @@ export function ProductsPageHero() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Products</p>
-          <h1 className="mt-5 max-w-xl text-balance text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-xl heading-hero text-balance">
             A connected payment ecosystem for modern operators.
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-[#3d3157]/70">
+          <p className="mt-6 max-w-lg text-body">
             Floating card processing, programmable wallets, donation flows, POS intelligence, and compliance-ready controls — all in one platform.
           </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-violet px-5 py-3 text-sm font-black text-white shadow-[0_12px_40px_rgba(124,58,237,0.35)] transition hover:bg-[#6d28d9]"
-          >
+          <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8")}>
             Contact BEST <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>

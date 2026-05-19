@@ -24,14 +24,21 @@ const config: Config = {
         aqua: "#22f2ff",
         violet: "#9b5cff",
         plasma: "#ff4fd8",
-        soft: "#ebe6f6"
+        soft: "#dcd3ef",
+        "soft-light": "#ece6f8",
+        "soft-muted": "#cfc4e6",
+        "soft-hover": "#e4dcf5",
+        surface: "#f5f2fb",
+        "band-pink": "#f6e8f4",
+        "band-purple": "#dfc2e8"
       },
       boxShadow: {
         soft: "0 22px 80px rgba(0, 0, 0, 0.28)",
         glow: "0 24px 90px rgba(24, 215, 255, 0.28)"
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui"]
+        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-manrope)", "Manrope", "ui-sans-serif", "system-ui", "sans-serif"]
       },
       backgroundImage: {
         "grid-fade":

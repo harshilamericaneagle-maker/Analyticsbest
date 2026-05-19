@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SectionWave } from "@/components/best/SectionWave";
+import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const panels = [
   {
@@ -29,11 +31,11 @@ const panels = [
 
 export function ProductPanels() {
   return (
-    <section id="service-offerings" className="relative -mt-px overflow-hidden bg-[#ebe6f6] pb-24 pt-0 text-[#190b35] sm:pb-28">
-      <div className="container-px relative z-10 mx-auto max-w-7xl pt-20 sm:pt-24">
+    <section id="service-offerings" className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
+      <div className={`${bandContentWrap} ${bandContentPad}`}>
         <div className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Service Offerings</p>
-          <h2 className="mt-4 text-balance text-4xl font-black sm:text-6xl">Payment products that react like a live system.</h2>
+          <h2 className="mt-4 heading-section text-balance">Payment products that react like a live system.</h2>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {panels.map((panel) => (
@@ -52,6 +54,7 @@ export function ProductPanels() {
           ))}
         </div>
       </div>
+      <SectionWave tone="band-purple" />
     </section>
   );
 }

@@ -6,6 +6,18 @@ import { ProductPanels } from "@/components/best/ProductPanels";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { AboutBestSection } from "@/components/home/AboutBestSection";
 import { CredibilitySection } from "@/components/home/CredibilitySection";
+import { SectionWave } from "@/components/best/SectionWave";
+import {
+  bandContentPad,
+  bandContentWrap,
+  bandDark,
+  bandLight,
+  bandSectionBase,
+  bandTopPad
+} from "@/components/best/section-band";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
+
 export default function HomePage() {
   return (
     <>
@@ -29,11 +41,11 @@ function InfrastructureSection() {
   ];
 
   return (
-    <section id="infrastructure" className="relative -mt-px overflow-hidden bg-white pb-24 pt-16 text-[#190b35] sm:pt-20">
-      <div className="container-px relative mx-auto max-w-7xl">
+    <section id="infrastructure" className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
+      <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
-          <h2 className="text-balance text-4xl font-black sm:text-6xl">A true fintech with experience and agility.</h2>
-          <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68]">
+          <h2 className="heading-section text-balance">A true fintech with experience and agility.</h2>
+          <p className="mt-5 text-body">
             A true fintech with experience and agility to get the job done, no matter how large or small. Backed by decades
             of fintech experience, BEST Financial Technologies delivers and supports a diverse range of payment programs.
             Explore what powers our platform.
@@ -44,7 +56,7 @@ function InfrastructureSection() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.title}>
-                <div className="h-full rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-none transition hover:-translate-y-1 hover:border-violet/40">
+                <div className="h-full rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
                   <Icon className="h-8 w-8 text-violet" />
                   <h3 className="mt-5 text-xl font-black">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-[#3d3157]/[0.68]">{item.copy}</p>
@@ -54,23 +66,24 @@ function InfrastructureSection() {
           })}
         </div>
       </div>
+      <SectionWave tone="band-purple" />
     </section>
   );
 }
 
 function FinalCta() {
   return (
-    <section className="bg-white px-5 py-24 text-[#190b35]">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-none sm:p-12">
+    <section className={`${bandSectionBase} ${bandDark} px-5 pb-24 pt-16 sm:pt-20`}>
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-[0_20px_60px_rgba(124,58,237,0.12)] sm:p-12">
         <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Ready for any scale</p>
         <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h2 className="max-w-3xl text-balance text-4xl font-black sm:text-5xl">Built for modern payment ecosystems.</h2>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-[#3d3157]/[0.68]">
+            <h2 className="max-w-3xl heading-section text-balance">Built for modern payment ecosystems.</h2>
+            <p className="mt-4 max-w-2xl text-body">
               Scalable infrastructure for card programs, donation platforms, reporting systems, and digital payment experiences.
             </p>
           </div>
-          <Link href="/contact" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-violet px-6 text-sm font-black text-white shadow-glow transition hover:bg-[#6d28d9]">
+          <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
             Contact BEST
           </Link>
         </div>

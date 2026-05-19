@@ -11,10 +11,10 @@ export function Hero() {
       <div className="container-px mx-auto grid max-w-7xl items-center gap-12 py-20 sm:py-24 lg:grid-cols-[0.92fr_1.08fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <Badge>Payment infrastructure for modern platforms</Badge>
-          <h1 className="mt-6 max-w-4xl text-balance text-5xl font-black leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-4xl heading-hero text-balance text-ink">
             Build payment products that move money with confidence.
           </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted">
+          <p className="mt-6 max-w-2xl text-pretty text-body">
             BEST unifies embedded payments, ACH, card processing, merchant onboarding, payouts, issuing, and bill
             presentment so teams can launch polished financial workflows faster.
           </p>

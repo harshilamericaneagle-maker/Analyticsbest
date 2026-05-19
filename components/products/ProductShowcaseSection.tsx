@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ProductSceneViewport } from "./ProductSceneViewport";
 import type { ProductSection } from "@/data/product-sections";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 
 export function ProductShowcaseSection({ section, reversed = false }: { section: ProductSection; reversed?: boolean }) {
   return (
@@ -19,12 +21,9 @@ export function ProductShowcaseSection({ section, reversed = false }: { section:
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">{section.eyebrow}</p>
-            <h2 className="mt-4 text-balance text-3xl font-black leading-tight sm:text-4xl">{section.title}</h2>
-            <p className="mt-5 max-w-lg text-base leading-7 text-[#3d3157]/72">{section.description}</p>
-            <Link
-              href={section.href}
-              className="mt-7 inline-flex items-center gap-2 rounded-full border border-violet/20 bg-white px-5 py-3 text-sm font-black text-violet shadow-sm transition hover:border-violet/40 hover:bg-[#f4efff]"
-            >
+            <h2 className="mt-4 heading-section text-balance">{section.title}</h2>
+            <p className="mt-5 max-w-lg text-body">{section.description}</p>
+            <Link href={section.href} className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-7")}>
               {section.cta} <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>

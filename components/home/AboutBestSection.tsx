@@ -1,6 +1,8 @@
 "use client";
 
 import { Building2, RefreshCw, ShieldCheck, Waypoints } from "lucide-react";
+import { SectionWave } from "@/components/best/SectionWave";
+import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { AnimatedSectionBg } from "@/components/ui/AnimatedSectionBg";
 
@@ -29,14 +31,14 @@ const pillars = [
 
 export function AboutBestSection() {
   return (
-    <section id="about-best" className="relative -mt-px overflow-hidden bg-white pb-24 pt-16 text-[#190b35] sm:pt-20">
+    <section id="about-best" className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
       <AnimatedSectionBg />
-      <div className="container-px relative mx-auto max-w-7xl">
+      <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
-          <h2 className="text-balance text-4xl font-black sm:text-5xl lg:text-6xl">
+          <h2 className="heading-section text-balance lg:text-6xl">
             Built on Experience, Driven by Agility, Ready for Any Scale.
           </h2>
-          <p className="mt-5 text-lg leading-8 text-[#3d3157]/[0.68] sm:text-xl">
+          <p className="mt-5 text-body sm:text-xl">
             A full suite of payment platforms, including custom card programs, donation platforms, custom POS systems,
             gaming e-wallets, and compliance reporting tools under one roof.
           </p>
@@ -46,7 +48,7 @@ export function AboutBestSection() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.title} delay={index * 0.08}>
-                <div className="h-full rounded-[1.5rem] border border-violet/14 bg-white/90 p-6 shadow-[0_12px_40px_rgba(124,58,237,0.06)] backdrop-blur-sm transition hover:-translate-y-1 hover:border-violet/30 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
+                <div className="h-full rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet/10">
                     <Icon className="h-6 w-6 text-violet" />
                   </div>
@@ -58,6 +60,7 @@ export function AboutBestSection() {
           })}
         </div>
       </div>
+      <SectionWave tone="band-purple" />
     </section>
   );
 }

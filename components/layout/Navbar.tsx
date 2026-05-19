@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 
 const links = [
   { title: "Home", href: "/" },
@@ -36,12 +38,8 @@ export function Navbar() {
           ))}
         </div>
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/contact"
-            className="focus-ring group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full bg-white px-5 text-sm font-black text-ink shadow-glow transition hover:bg-brand-100"
-          >
-            <span className="absolute inset-y-0 left-[-45%] w-1/3 rotate-12 bg-gradient-to-r from-transparent via-aqua/40 to-transparent blur-sm transition duration-700 group-hover:left-[120%]" />
-            <span className="relative">Contact BEST</span>
+          <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+            Contact BEST
           </Link>
         </div>
         <button
@@ -76,7 +74,7 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-white px-5 text-sm font-black text-ink"
+                className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-2 w-full")}
               >
                 Contact BEST
               </Link>

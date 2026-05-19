@@ -18,7 +18,7 @@ export function FeatureGrid({
       <ScrollReveal>
         <p className="eyebrow-violet">{eyebrow}</p>
         <div className="mt-3 grid gap-4 lg:grid-cols-[0.8fr_1fr] lg:items-end">
-          <h2 className="text-balance text-3xl font-black text-[#190b35] sm:text-5xl">{title}</h2>
+          <h2 className="heading-section text-balance">{title}</h2>
           <p className="text-pretty text-base leading-7 text-muted-theme">{description}</p>
         </div>
       </ScrollReveal>

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
@@ -49,10 +51,7 @@ export function MegaMenu({ items, ctaHref, ctaText }: { items: Item[]; ctaHref: 
             <p className="text-sm font-black text-white">Payment ecosystems need motion and clarity.</p>
             <p className="mt-1 text-sm text-white/58">Explore card, wallet, donation, POS, and reporting paths.</p>
           </div>
-          <Link
-            href={ctaHref}
-            className="focus-ring inline-flex min-h-10 items-center justify-center rounded-full bg-white px-4 text-sm font-black text-ink transition hover:bg-brand-100"
-          >
+          <Link href={ctaHref} className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
             {ctaText}
           </Link>
         </div>

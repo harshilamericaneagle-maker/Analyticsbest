@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { SECTION_WAVE_PATH } from "./section-wave";
 
 export function CurvedDivider({
   from = "bg-ink",
@@ -67,7 +68,7 @@ export function CurvedDivider({
 
 const dividerShapes = {
   wave: [
-    "M0,96 C190,18 330,18 520,76 C710,134 870,132 1040,74 C1210,16 1330,38 1440,88 L1440,180 L0,180 Z",
+    SECTION_WAVE_PATH,
     "M0,74 C170,122 330,138 540,74 C760,6 930,30 1110,88 C1260,136 1360,118 1440,72 L1440,180 L0,180 Z"
   ],
   scallop: [
@@ -95,6 +96,6 @@ const accentLines = {
 const targetColorClass = {
   white: "text-white",
   ink: "text-ink",
-  soft: "text-[#ebe6f6]",
+  soft: "text-soft",
   deep: "text-[#070b1d]"
 };

@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { NewTabLinks } from "@/components/best/NewTabLinks";
 import { ScrollProgress } from "@/components/best/ScrollProgress";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"]
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+  weight: ["600", "700", "800"]
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,8 +47,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-soft font-sans text-[#190b35] antialiased">
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+      <body className="bg-band-pink font-sans antialiased">
         <ScrollProgress />
         <NewTabLinks />
         <main>{children}</main>

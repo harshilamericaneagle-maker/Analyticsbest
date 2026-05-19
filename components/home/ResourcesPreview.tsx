@@ -12,7 +12,7 @@ export function ResourcesPreview() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow-violet">Resources</p>
-            <h2 className="mt-3 text-3xl font-black text-[#190b35] sm:text-5xl">Insights for payment leaders.</h2>
+            <h2 className="mt-3 heading-section text-balance">Insights for payment leaders.</h2>
           </div>
           <Link href="/resources/blog" className="inline-flex items-center gap-2 text-sm font-black text-violet">
             Read the blog <ArrowRight className="h-4 w-4" />

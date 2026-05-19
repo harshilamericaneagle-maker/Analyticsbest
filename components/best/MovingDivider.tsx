@@ -20,7 +20,7 @@ export function MovingDivider() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.75, delay: 0.08 }}
-          className="mx-auto mt-4 max-w-4xl text-balance text-4xl font-black leading-tight sm:text-5xl lg:text-6xl"
+          className="mx-auto mt-4 max-w-4xl heading-hero text-balance"
         >
           The Convergence of Modern Payments Solutions
         </motion.h2>

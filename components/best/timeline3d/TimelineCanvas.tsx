@@ -52,8 +52,8 @@ function TimelineExperience({ progressRef }: { progressRef: React.RefObject<numb
 
   return (
     <>
-      <color attach="background" args={["#ebe6f6"]} />
-      <fog attach="fog" args={["#ebe6f6", 14, 32]} />
+      <color attach="background" args={["#dcd3ef"]} />
+      <fog attach="fog" args={["#dcd3ef", 14, 32]} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[6, 10, 4]} intensity={1.1} color="#ffffff" />
       <pointLight position={[-4, 6, 2]} intensity={0.8} color="#c4b5fd" />
@@ -174,7 +174,7 @@ export function TimelineCanvas({ progressRef }: { progressRef: React.RefObject<n
       camera={{ position: [0, 2, 12], fov: 48, near: 0.1, far: 80 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       dpr={[1, 1.75]}
-      style={{ background: "#ebe6f6" }}
+      style={{ background: "#dcd3ef" }}
     >
       <TimelineExperience progressRef={progressRef} />
     </Canvas>
