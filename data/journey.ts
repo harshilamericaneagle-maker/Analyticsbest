@@ -1,46 +1,70 @@
+import type { LucideIcon } from "lucide-react";
+import { Cpu, CreditCard, LayoutDashboard, Network, ShieldCheck, Wallet } from "lucide-react";
+
 export type JourneyMilestone = {
   year: string;
   title: string;
+  tagline: string;
   copy: string;
   accent: string;
+  icon: LucideIcon;
+  glow: string;
 };
 
 export const journey: JourneyMilestone[] = [
   {
     year: "1982",
-    title: "Started in 1982",
+    title: "Computing foundations",
+    tagline: "Early technology for commercial operators.",
     copy: "Building personal computers for commercial customers.",
-    accent: "#2563eb"
+    accent: "#22d3ee",
+    glow: "rgba(34, 211, 238, 0.45)",
+    icon: Cpu
   },
   {
     year: "1988",
-    title: "Pivoted to building software",
-    copy: "Built software to help currency exchanges manage their business, including check cashing, money orders, and daily operations. Installations peaked at around 400 and the business line continues to this day.",
-    accent: "#13a87c"
+    title: "Payment operations software",
+    tagline: "Currency exchange, checks, and money orders.",
+    copy: "Built software to help currency exchanges manage their business, including check cashing, money orders, and daily operations.",
+    accent: "#38bdf8",
+    glow: "rgba(56, 189, 248, 0.4)",
+    icon: CreditCard
   },
   {
     year: "2013",
-    title: "Merged to form The Perfect Processor",
-    copy: "Merged with multiple business partners to form The Perfect Processor, also known as TPP, focused on the prepaid card industry as card program manager and card issuing processor. One million cards have been issued since then.",
-    accent: "#2563eb"
+    title: "The Perfect Processor",
+    tagline: "Prepaid card program management at scale.",
+    copy: "Merged to form TPP — card program manager and issuing processor with one million cards issued.",
+    accent: "#818cf8",
+    glow: "rgba(129, 140, 248, 0.42)",
+    icon: Wallet
   },
   {
     year: "2016",
-    title: "Created TandP LLC",
-    copy: "Created TandP LLC, doing business as Track-N-Pay, to build innovative and unique payment solutions for high-risk industries. At its peak, the platform processed in excess of $10M per month.",
-    accent: "#6d28d9"
+    title: "Track-N-Pay",
+    tagline: "High-risk payment innovation with controls.",
+    copy: "Created TandP LLC (Track-N-Pay) — processing in excess of $10M per month at peak.",
+    accent: "#a78bfa",
+    glow: "rgba(167, 139, 250, 0.42)",
+    icon: ShieldCheck
   },
   {
     year: "2021",
-    title: "Created Dub Hub LLC",
+    title: "Dub Hub e-wallet",
+    tagline: "Digital wallet infrastructure for skilled games.",
     copy: "Created Dub Hub LLC to operate an e-wallet payment solution for the skilled games industry.",
-    accent: "#0f9f9a"
+    accent: "#2dd4bf",
+    glow: "rgba(45, 212, 191, 0.38)",
+    icon: LayoutDashboard
   },
   {
     year: "2026",
-    title: "A new direction",
-    copy: "Continuing the mission to innovate, empower, and deliver payment solutions that drive success and create new possibilities.",
-    accent: "#7c3aed"
+    title: "Modern fintech ecosystem",
+    tagline: "Scalable infrastructure for what comes next.",
+    copy: "Continuing the mission to innovate, empower, and deliver payment solutions that drive success.",
+    accent: "#c084fc",
+    glow: "rgba(192, 132, 252, 0.48)",
+    icon: Network
   }
 ];
 
