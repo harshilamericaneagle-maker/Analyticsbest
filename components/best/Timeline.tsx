@@ -1,1 +1,1 @@
-export { JourneyTimeline3D as Timeline } from "@/components/best/timeline3d/JourneyTimeline3D";
+export { JourneyHistory as Timeline } from "@/components/best/JourneyHistory";
