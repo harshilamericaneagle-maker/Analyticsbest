@@ -19,7 +19,7 @@ export function Hero() {
             presentment so teams can launch polished financial workflows faster.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/contact">Schedule a demo</Button>
+            <Button href="/contact">Let&apos;s Connect!</Button>
             <Button href="/solutions" variant="secondary">
               Explore the platform
             </Button>

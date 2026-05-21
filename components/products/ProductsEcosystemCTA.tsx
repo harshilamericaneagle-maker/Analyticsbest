@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function ProductsEcosystemCTA() {
@@ -29,7 +30,7 @@ export function ProductsEcosystemCTA() {
                 launch, reconcile, and scale from one platform.
               </p>
               <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-8")}>
-                Schedule a demo <ArrowRight className="h-4 w-4" />
+                {site.contactLabel} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <ProductFloatingStage

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BestPageShell } from "@/components/best/PageShell";
 import { ProductMockup } from "@/components/ui/ProductMockup";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 type Step = { title: string; copy: string };
@@ -84,7 +85,7 @@ export function ProductDetailLayout({
             ) : null}
             {footerNote ? <p className="mt-6 text-sm font-semibold text-violet/80">{footerNote}</p> : null}
             <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8")}>
-              Contact BEST <ArrowRight className="h-4 w-4" />
+              {site.contactLabel} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

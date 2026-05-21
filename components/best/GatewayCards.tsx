@@ -13,7 +13,7 @@ const cards = [
     videoSrc: "/videos/contact.mp4"
   },
   {
-    title: "Contact",
+    title: "Let's Connect!",
     href: "/contact",
     items: [] as string[],
     mode: "contact" as const,

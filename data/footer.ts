@@ -12,4 +12,4 @@ export const footerProductLinks = [
   { title: "POS & Reporting Systems", href: "/products/pos-reporting-systems" }
 ];
 
-export const footerContactLinks = [{ title: "Contact", href: "/contact" }];
+export const footerContactLinks = [{ title: "Let's Connect!", href: "/contact" }];

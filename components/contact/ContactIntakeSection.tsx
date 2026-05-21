@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { SURVEY_EMBED_URL } from "@/components/chat/BestChatbot";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function ContactIntakeSection() {
@@ -25,7 +26,7 @@ export function ContactIntakeSection() {
               reporting, or compliance-focused payment infrastructure.
             </p>
             <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-7")}>
-              Open Contact Form <ArrowRight className="h-4 w-4" />
+              {site.contactLabel} <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
 

@@ -47,7 +47,7 @@ export function ContactHeroPanel() {
         href="#contact-form"
         className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-5 w-full sm:w-auto")}
       >
-        Book a conversation <ArrowRight className="h-4 w-4" />
+        {site.contactLabel} <ArrowRight className="h-4 w-4" />
       </Link>
 
       <div className="mt-8 border-t border-violet/10 pt-8">
@@ -59,7 +59,7 @@ export function ContactHeroPanel() {
         <p className="mt-4 text-center text-xs text-[#3d3157]/55">
           Need more detail?{" "}
           <Link href="#contact-form" className="font-bold text-violet hover:text-[#6d28d9]">
-            Use the full contact form
+            {site.contactLabel}
           </Link>
         </p>
       </div>

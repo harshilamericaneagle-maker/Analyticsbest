@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function ContactEcosystemCTA() {
@@ -24,7 +25,7 @@ export function ContactEcosystemCTA() {
             experiences — let&apos;s map the right path for your program.
           </p>
           <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-8")}>
-            Schedule a demo <ArrowRight className="h-4 w-4" />
+            {site.contactLabel} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
       </div>

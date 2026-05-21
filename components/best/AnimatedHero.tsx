@@ -8,6 +8,7 @@ import { HeroFintechVisual } from "@/components/best/HeroFintechVisual";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { SectionWave } from "@/components/best/SectionWave";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 
 export function AnimatedHero() {
   return (
@@ -33,7 +34,7 @@ export function AnimatedHero() {
               Explore Products
             </HeroButton>
             <HeroButton href="/contact" variant="glass">
-              Contact BEST
+              {site.contactLabel}
             </HeroButton>
           </div>
         </motion.div>

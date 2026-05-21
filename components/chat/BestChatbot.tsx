@@ -13,7 +13,7 @@ const quickReplies = [
   { label: "Donation Platforms", href: "/products/donation-platforms" },
   { label: "DubHub E-Wallet", href: "/products/digital-wallets" },
   { label: "POS & Reporting", href: "/products/pos-reporting-systems" },
-  { label: "Contact BEST", href: "/contact" }
+  { label: "Let's Connect!", href: "/contact" }
 ];
 
 /** Demo assistant UI — replace with live AI integration when ready. */

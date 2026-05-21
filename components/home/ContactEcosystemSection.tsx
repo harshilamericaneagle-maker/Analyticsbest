@@ -13,6 +13,7 @@ import {
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { AnimatedSectionBg } from "@/components/ui/AnimatedSectionBg";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function ContactEcosystemSection() {
@@ -30,7 +31,7 @@ export function ContactEcosystemSection() {
                 your program.
               </p>
               <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-6")}>
-                Open Contact Form <ArrowRight className="h-4 w-4" />
+                {site.contactLabel} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-8 rounded-[1.5rem] border border-dashed border-violet/28 bg-band-pink/40 p-6 lg:mt-0">

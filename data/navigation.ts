@@ -48,5 +48,5 @@ export const navigation = {
       icon: BarChart3
     }
   ],
-  contact: [{ title: "Contact", href: "/contact", description: "Discuss your payment ecosystem with BEST.", icon: Waypoints }]
+  contact: [{ title: "Let's Connect!", href: "/contact", description: "Discuss your payment ecosystem with BEST.", icon: Waypoints }]
 };

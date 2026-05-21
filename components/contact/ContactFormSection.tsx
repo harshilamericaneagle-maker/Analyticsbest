@@ -19,7 +19,7 @@ export function ContactFormSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Get in touch</p>
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Let&apos;s Connect</p>
             <h2 className="mt-4 heading-section text-balance">Start with a focused first conversation.</h2>
             <p className="mt-5 max-w-lg text-body">
               Tell us what you are building — card programs, wallets, donation flows, or reporting systems — and our team
@@ -44,7 +44,7 @@ export function ContactFormSection() {
             </p>
             <div className="mt-8 grid gap-4">
               <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
-                Open Contact Form <ArrowRight className="h-4 w-4" />
+                {site.contactLabel} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={site.contactHref}

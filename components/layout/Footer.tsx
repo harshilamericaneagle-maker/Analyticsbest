@@ -26,7 +26,7 @@ export function Footer() {
           <div className="grid gap-8 sm:grid-cols-3">
             <FooterGroup title="About" links={footerAboutLinks} />
             <FooterGroup title="Products" links={footerProductLinks} />
-            <FooterGroup title="Contact" links={footerContactLinks} />
+            <FooterGroup title="Let's Connect" links={footerContactLinks} />
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-violet/14 pt-6 text-xs text-[#3d3157]/[0.50] sm:flex-row sm:items-center sm:justify-between">

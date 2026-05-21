@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 import { bandDark, bandSectionBase } from "@/components/best/section-band";
+import { site } from "@/data/site";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 
 export function FinalCta() {
@@ -17,7 +18,7 @@ export function FinalCta() {
             </p>
           </div>
           <Link href="/contact#client-intake" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
-            Contact BEST
+            {site.contactLabel}
           </Link>
         </div>
       </div>

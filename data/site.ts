@@ -3,7 +3,7 @@ export const site = {
   url: "https://www.bestcardsolutions.com",
   description:
     "Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and compliance-minded ecosystems.",
-  contactLabel: "Contact BEST",
+  contactLabel: "Let's Connect!",
   contactHref: "/contact",
   contactEmail: "info@bestcardsolutions.com",
   responseTime: "Typical response within 1–2 business days",

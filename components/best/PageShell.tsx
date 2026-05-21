@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function BestPageShell({
@@ -22,7 +23,7 @@ export function BestPageShell({
           <h1 className="mt-5 max-w-4xl heading-hero text-balance">{title}</h1>
           <p className="mt-6 max-w-3xl text-body">{description}</p>
           <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8")}>
-            Contact BEST <ArrowRight className="h-4 w-4" />
+            {site.contactLabel} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

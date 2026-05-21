@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/data/site";
 
 export function PageHero({
   badge,
@@ -21,7 +22,7 @@ export function PageHero({
           <p className="mt-6 text-pretty text-body">{description}</p>
           {cta ? (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">Talk to payments team</Button>
+              <Button href="/contact">{site.contactLabel}</Button>
               <Button href="/resources" variant="secondary">
                 View resources
               </Button>

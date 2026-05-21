@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
 export function ProductsPageHero() {
@@ -27,7 +28,7 @@ export function ProductsPageHero() {
             controls — all in one platform.
           </p>
           <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8")}>
-            Contact BEST <ArrowRight className="h-4 w-4" />
+            {site.contactLabel} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
 

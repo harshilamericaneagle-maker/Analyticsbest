@@ -6,8 +6,9 @@ import { ContactFormSection } from "@/components/contact/ContactFormSection";
 import { ContactEcosystemCTA } from "@/components/contact/ContactEcosystemCTA";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact BEST Financial Technologies about card programs, wallets, donation platforms, and reporting systems."
+  title: "Let's Connect",
+  description:
+    "Connect with BEST Financial Technologies about card programs, wallets, donation platforms, and reporting systems."
 };
 
 export default function ContactPage() {
