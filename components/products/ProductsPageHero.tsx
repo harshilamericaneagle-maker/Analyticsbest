@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { twMerge } from "tailwind-merge";
 
 export function ProductsPageHero() {
   return (
-    <section className="hero-surface relative overflow-hidden pb-16 text-[#190b35] sm:pb-20 lg:pb-24">
-      <motion.div className="container-px nav-clearance relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+    <section className="hero-surface relative overflow-x-clip overflow-y-visible pb-16 text-[#190b35] sm:pb-20 lg:pb-24">
+      <HeroSweepBackground />
+      <motion.div className="container-px nav-clearance relative z-[1] mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
@@ -30,8 +32,8 @@ export function ProductsPageHero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <ProductFloatingStage visual="cards" className="min-h-[340px] sm:min-h-[400px] lg:min-h-[440px]" />

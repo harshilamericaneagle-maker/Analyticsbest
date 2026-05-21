@@ -1,44 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
-import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
 import { HeroSlideshow } from "@/components/best/HeroSlideshow";
+import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { SectionWave } from "@/components/best/SectionWave";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 
 export function AnimatedHero() {
-  const sweepRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!sweepRef.current || !gridRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.to(sweepRef.current, {
-        xPercent: 130,
-        duration: 5.5,
-        repeat: -1,
-        ease: "power2.inOut"
-      });
-      gsap.to(gridRef.current, {
-        backgroundPosition: "120px 80px",
-        duration: 9,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section className="relative min-h-[70svh] overflow-x-clip overflow-y-visible bg-soft-light text-white">
-      <div ref={gridRef} className="absolute inset-0 bg-grid-fade bg-[length:44px_44px] opacity-45" />
+      <HeroSweepBackground gridOpacity={45} sweepOpacity={50} />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(124,58,237,0.38),transparent_30%),radial-gradient(circle_at_82%_18%,rgba(236,230,248,0.72),transparent_38%),linear-gradient(105deg,rgba(236,230,248,0.96)_0%,rgba(220,211,239,0.90)_44%,rgba(91,33,182,0.82)_100%)]" />
-      <div ref={sweepRef} className="absolute left-[-45%] top-0 h-full w-[38%] rotate-12 bg-gradient-to-r from-transparent via-white/50 to-transparent blur-xl" />
 
       <div className="container-px nav-clearance relative z-0 mx-auto grid min-h-[70svh] max-w-7xl grid-cols-1 items-center gap-8 pb-28 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
@@ -59,7 +34,7 @@ export function AnimatedHero() {
             <HeroButton href="/contact" variant="solid">
               Contact BEST
             </HeroButton>
-            <HeroButton href="#gateway" variant="glass">
+            <HeroButton href="/products" variant="glass">
               Explore products
             </HeroButton>
           </div>

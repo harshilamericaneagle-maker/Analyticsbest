@@ -66,6 +66,12 @@ export function ProductFloatingStage({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(124,58,237,0.16),transparent_42%),linear-gradient(160deg,rgba(255,255,255,0.9),rgba(236,230,248,0.55))]"
         aria-hidden
       />
+      <motion.div
+        animate={{ x: ["-120%", "140%"] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-y-0 left-0 w-[42%] skew-x-[-14deg] bg-gradient-to-r from-transparent via-white/40 to-transparent"
+        aria-hidden
+      />
 
       <ProductFloatingDecor visual={visual} />
 

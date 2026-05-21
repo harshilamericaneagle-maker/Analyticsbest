@@ -59,8 +59,8 @@ export function ProductShowcaseSection({ section, reversed = false }: { section:
 
           <motion.div
             className={reversed ? "lg:order-1" : undefined}
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: reversed ? -24 : 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >

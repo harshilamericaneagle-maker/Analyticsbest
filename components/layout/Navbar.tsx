@@ -9,7 +9,7 @@ import { MegaMenu } from "@/components/layout/MegaMenu";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { navigation } from "@/data/navigation";
 
-type MenuKey = "about" | "products" | null;
+type MenuKey = "about" | null;
 
 type MenuPosition = { top: number; right: number };
 
@@ -39,21 +39,11 @@ export function Navbar() {
             ctaHref="/our-story"
             ctaText="Read our story"
           />
-          <NavDropdown
-            label="Products"
-            href="/products"
-            menuKey="products"
-            activeMenu={activeMenu}
-            setActiveMenu={setActiveMenu}
-            items={navigation.products}
-            ctaHref="/products"
-            ctaText="View all products"
-          />
           <Link
             href="/contact"
             className="focus-ring rounded-full px-4 py-2 text-sm font-bold text-[#190b35]/75 transition hover:bg-violet/8 hover:text-[#190b35]"
           >
-            Contact Us
+            Let&apos;s Connect!
           </Link>
         </div>
 
@@ -78,13 +68,12 @@ export function Navbar() {
           >
             <div className="rounded-[1.5rem] border border-violet/14 bg-white/95 p-3 shadow-[0_12px_40px_rgba(124,58,237,0.12)] backdrop-blur-xl">
               <MobileNavGroup title="Who We Are" items={navigation.about} onClose={() => setOpen(false)} />
-              <MobileNavGroup title="Products" items={navigation.products} onClose={() => setOpen(false)} />
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
                 className="block rounded-2xl px-4 py-3 text-sm font-black text-[#190b35] transition hover:bg-violet/8"
               >
-                Contact Us
+                Let&apos;s Connect!
               </Link>
             </div>
           </motion.div>
