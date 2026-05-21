@@ -13,8 +13,8 @@ export type ProductSection = {
 export const productSections: ProductSection[] = [
   {
     id: "custom-cards",
-    eyebrow: "Custom Card Programs",
-    title: "Rotating card stacks with program-ready controls.",
+    eyebrow: "Customizable Card Programs",
+    title: "Card Programs with Flexibility",
     description:
       "Launch branded prepaid and debit programs with configurable limits, card art, fulfillment workflows, and processor-ready APIs.",
     href: "/products/custom-card-programs",
@@ -22,19 +22,9 @@ export const productSections: ProductSection[] = [
     scene: "cards"
   },
   {
-    id: "digital-wallets",
-    eyebrow: "Digital Wallets",
-    title: "A 3D wallet experience built for everyday money movement.",
-    description:
-      "Give customers balance visibility, transfers, and branded wallet surfaces with the operational tooling your team needs behind the scenes.",
-    href: "/products/digital-wallets",
-    cta: "Explore digital wallets",
-    scene: "wallet"
-  },
-  {
     id: "donations",
-    eyebrow: "Donation Platforms",
-    title: "Glowing donation flows with heart-led giving moments.",
+    eyebrow: "Custom Donation Platforms",
+    title: "Donations with Impact.",
     description:
       "Support recurring gifts, campaign pages, and donor-friendly checkout with reporting that keeps finance and fundraising aligned.",
     href: "/products/donation-platforms",
@@ -42,23 +32,23 @@ export const productSections: ProductSection[] = [
     scene: "donations"
   },
   {
+    id: "digital-wallets",
+    eyebrow: "DubHub E-Wallet",
+    title: "A minimalist wallet with power",
+    description:
+      "Create virtual cards on the fly, send and receive funds, and link accounts instantly for web or wallet applications.",
+    href: "/products/digital-wallets",
+    cta: "Explore DubHub E-Wallet",
+    scene: "wallet"
+  },
+  {
     id: "pos-reporting",
     eyebrow: "POS & Reporting Systems",
-    title: "Terminal intelligence paired with live analytics panels.",
+    title: "Compliance-ready reporting and operational intelligence.",
     description:
-      "Connect in-store activity to dashboards, settlement views, and exception queues so operators can act on payment data immediately.",
+      "Connect in-store activity to dashboards, CTR workflows, reconciliation views, and exception queues for cannabis, C-stores, and regulated operators.",
     href: "/products/pos-reporting-systems",
     cta: "Explore POS & reporting",
     scene: "pos"
-  },
-  {
-    id: "security",
-    eyebrow: "Security & Compliance",
-    title: "Shielded infrastructure with encrypted payment tunnels.",
-    description:
-      "Risk-aware architecture, audit-friendly controls, and compliance-minded workflows designed for teams managing sensitive money movement.",
-    href: "/contact",
-    cta: "Talk to our team",
-    scene: "security"
   }
 ];

@@ -112,7 +112,7 @@ function WalletVisual() {
         }}
         className="absolute right-2 top-0 w-[14.5rem] rounded-[1.5rem] border border-violet/18 bg-gradient-to-br from-white via-violet/10 to-white p-4"
       >
-        <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet/60">Available balance</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet/60">DubHub E-Wallet</p>
         <motion.p
           variants={{
             rest: { opacity: 1 },

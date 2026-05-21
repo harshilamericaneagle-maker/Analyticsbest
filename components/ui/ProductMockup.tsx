@@ -8,7 +8,7 @@ type MockupVariant = "cards" | "donations" | "wallet" | "reporting";
 const variantStyles: Record<MockupVariant, { accent: string; label: string }> = {
   cards: { accent: "from-violet/30 via-[#2563eb]/20 to-white", label: "Card program dashboard" },
   donations: { accent: "from-plasma/25 via-violet/20 to-white", label: "Donation platform" },
-  wallet: { accent: "from-[#0f9f9a]/25 via-violet/15 to-white", label: "Digital wallet" },
+  wallet: { accent: "from-[#0f9f9a]/25 via-violet/15 to-white", label: "DubHub E-Wallet" },
   reporting: { accent: "from-[#6d28d9]/25 via-violet/20 to-white", label: "POS & reporting" }
 };
 

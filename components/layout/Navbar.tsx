@@ -30,7 +30,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 overflow-visible lg:flex">
           <NavDropdown
-            label="Who We Are"
+            label="About"
             href="/our-story"
             menuKey="about"
             activeMenu={activeMenu}
@@ -67,7 +67,7 @@ export function Navbar() {
             className="container-px relative z-[210] mx-auto max-w-7xl pb-5 lg:hidden"
           >
             <div className="rounded-[1.5rem] border border-violet/14 bg-white/95 p-3 shadow-[0_12px_40px_rgba(124,58,237,0.12)] backdrop-blur-xl">
-              <MobileNavGroup title="Who We Are" items={navigation.about} onClose={() => setOpen(false)} />
+              <MobileNavGroup title="About" items={navigation.about} onClose={() => setOpen(false)} />
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}

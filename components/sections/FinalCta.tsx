@@ -16,7 +16,7 @@ export function FinalCta() {
               experiences.
             </p>
           </div>
-          <Link href="/contact#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
+          <Link href="/contact#client-intake" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
             Contact BEST
           </Link>
         </div>

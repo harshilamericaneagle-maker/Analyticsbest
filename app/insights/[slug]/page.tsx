@@ -21,8 +21,8 @@ export default function InsightArticlePage({ params }: { params: { slug: string 
             article body.
           </p>
           <p>
-            The production implementation can connect to MDX, a headless CMS, or static content files depending on the
-            client revision workflow.
+            Insights can be published from structured content files or a CMS as BEST expands its payment technology
+            editorial program.
           </p>
         </div>
       </article>

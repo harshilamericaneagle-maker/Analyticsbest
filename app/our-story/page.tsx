@@ -20,11 +20,12 @@ export default function OurStoryPage() {
         <div className="container-px mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div id="leadership" className="surface-card scroll-mt-28 p-8">
             <UserRoundCheck className="h-10 w-10 text-violet" />
-            <h2 className="mt-6 text-3xl font-black">Bob Frimet</h2>
-            <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-violet">Leadership / CAMS credential positioning</p>
+            <h2 className="mt-6 text-3xl font-black">Bob Frimet, CAMS</h2>
+            <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-violet">Leadership & compliance</p>
             <p className="mt-5 text-base leading-8 text-muted-theme">
-              Leadership content and photography can be inserted here when supplied by the client. This section is structured
-              for a premium executive bio with compliance credibility and payment industry context.
+              With 40+ years of fintech and payment experience, Bob Frimet leads BEST&apos;s vision to modernize payment
+              infrastructure — from cash-to-digital innovation to compliance-minded card, wallet, donation, and reporting
+              programs built for scale.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">

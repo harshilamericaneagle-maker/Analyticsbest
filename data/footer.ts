@@ -7,12 +7,9 @@ export const footerAboutLinks = [
 
 export const footerProductLinks = [
   { title: "Custom Card Programs", href: "/products/custom-card-programs" },
-  { title: "Donation Platforms", href: "/products/donation-platforms" },
-  { title: "Digital Wallets / E-Wallet", href: "/products/digital-wallets" },
+  { title: "Custom Donation Platforms", href: "/products/donation-platforms" },
+  { title: "DubHub E-Wallet", href: "/products/digital-wallets" },
   { title: "POS & Reporting Systems", href: "/products/pos-reporting-systems" }
 ];
 
-export const footerCompanyLinks = [
-  { title: "Products", href: "/products" },
-  { title: "Contact", href: "/contact" }
-];
+export const footerContactLinks = [{ title: "Contact", href: "/contact" }];

@@ -9,8 +9,8 @@ import { AnimatedSectionBg } from "@/components/ui/AnimatedSectionBg";
 const pillars = [
   {
     icon: Building2,
-    title: "4 decades of fintech experience",
-    copy: "Decades of payment program knowledge across cards, cash handling, and digital rails."
+    title: "40+ years of payment experience",
+    copy: "Decades of fintech and payment program knowledge across cards, cash handling, and digital rails."
   },
   {
     icon: RefreshCw,
@@ -19,13 +19,13 @@ const pillars = [
   },
   {
     icon: ShieldCheck,
-    title: "Compliance-driven systems",
-    copy: "Compliance focused program design with controls, visibility, and risk conscious infrastructure in mind."
+    title: "Compliance leadership",
+    copy: "CAMS-aware program design with controls, visibility, and risk-conscious infrastructure."
   },
   {
     icon: Waypoints,
-    title: "Modern payment infrastructure",
-    copy: "Card Programs, Donation Platforms, E-wallets: custom and scalable."
+    title: "Modernization vision",
+    copy: "Card programs, donation platforms, e-wallets, and POS reporting — custom and scalable."
   }
 ];
 
@@ -35,12 +35,11 @@ export function AboutBestSection() {
       <AnimatedSectionBg />
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
-          <h2 className="heading-section text-balance lg:text-6xl">
-            Built on Experience, Driven by Agility, Ready for Any Scale.
-          </h2>
-          <p className="mt-5 text-body sm:text-xl">
-            A full suite of payment platforms, including custom card programs, donation platforms, custom POS systems,
-            gaming e-wallets, and compliance reporting tools under one roof.
+          <h2 className="heading-section text-balance">A true fintech with experience and agility.</h2>
+          <p className="mt-5 text-body sm:text-lg">
+            A true fintech with experience and agility to get the job done, no matter how large or small. Backed by decades
+            of fintech experience, BEST Financial Technologies delivers and supports a diverse range of payment programs.
+            Explore what powers our platform.
           </p>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

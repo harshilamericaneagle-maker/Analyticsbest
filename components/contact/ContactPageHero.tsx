@@ -18,14 +18,14 @@ export function ContactPageHero() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Contact</p>
-          <h1 className="mt-5 max-w-xl heading-hero text-balance">Discuss your payment ecosystem</h1>
+          <h1 className="mt-5 max-w-xl heading-hero text-balance">Discuss Your Payment Ecosystem</h1>
           <p className="mt-6 max-w-lg text-body">
-            Tell us about card programs, wallets, donations, or reporting — we will respond with a clear next step for your
-            payment program.
+            Connect with BEST Financial Technologies to explore card programs, donation platforms, digital wallets, POS
+            reporting, or compliance-focused payment infrastructure.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
-              Open full form <ArrowRight className="h-4 w-4" />
+            <Link href="#client-intake" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+              Open survey <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={`mailto:${site.contactEmail}`}

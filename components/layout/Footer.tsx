@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { footerAboutLinks, footerCompanyLinks, footerProductLinks } from "@/data/footer";
+import { footerAboutLinks, footerContactLinks, footerProductLinks } from "@/data/footer";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
@@ -12,7 +12,10 @@ export function Footer() {
             <Link href="/">
               <BrandLogo size={40} showLabel labelClassName="text-lg font-black text-[#190b35]" />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">{site.description}</p>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">
+              Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and
+              compliance-minded ecosystems.
+            </p>
             <Link
               href={site.contactHref}
               className="mt-5 inline-flex text-sm font-black text-violet transition hover:text-[#6d28d9]"
@@ -23,7 +26,7 @@ export function Footer() {
           <div className="grid gap-8 sm:grid-cols-3">
             <FooterGroup title="About" links={footerAboutLinks} />
             <FooterGroup title="Products" links={footerProductLinks} />
-            <FooterGroup title="Company" links={footerCompanyLinks} />
+            <FooterGroup title="Contact" links={footerContactLinks} />
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-violet/14 pt-6 text-xs text-[#3d3157]/[0.50] sm:flex-row sm:items-center sm:justify-between">

@@ -30,15 +30,15 @@ export const navigation = {
       icon: CreditCard
     },
     {
-      title: "Donation Platforms",
+      title: "Custom Donation Platforms",
       href: "/products/donation-platforms",
       description: "Digital giving flows built for trust, conversion, and donor visibility.",
       icon: HeartHandshake
     },
     {
-      title: "Digital Wallets / E-Wallet",
+      title: "DubHub E-Wallet",
       href: "/products/digital-wallets",
-      description: "Wallet-ready payment experiences for stored value, disbursements, and engagement.",
+      description: "A minimalist wallet with power — virtual cards, transfers, and instant linking.",
       icon: WalletCards
     },
     {
@@ -48,5 +48,5 @@ export const navigation = {
       icon: BarChart3
     }
   ],
-  contact: [{ title: "Contact", href: "/contact", description: "Start the conversation with BEST.", icon: Waypoints }]
+  contact: [{ title: "Contact", href: "/contact", description: "Discuss your payment ecosystem with BEST.", icon: Waypoints }]
 };

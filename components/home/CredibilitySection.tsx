@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Layers3, ShieldCheck, Workflow } from "lucide-react";
+import { BarChart3, Scale, ShieldCheck, Wallet } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
 import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -8,23 +8,23 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 const cards = [
   {
     icon: ShieldCheck,
-    title: "CAMS-led compliance awareness",
-    copy: "Program design aligned with AML controls, risk visibility, and compliance-minded operations."
+    title: "Regulatory-first infrastructure",
+    copy: "Built with PCI, KYC, AML, and risk governance in mind at the core to support compliant financial systems in every offering."
   },
   {
-    icon: Layers3,
-    title: "Payment infrastructure experience",
-    copy: "Card, wallet, donation, and reporting systems built on decades of payment program delivery."
+    icon: Wallet,
+    title: "Modern payment ecosystem expertise",
+    copy: "Seamless support for cards, wallets, and payment platforms."
   },
   {
-    icon: Workflow,
-    title: "Scalable program support",
-    copy: "Infrastructure that adapts as card volumes, wallet activity, and reporting needs grow."
+    icon: Scale,
+    title: "Scalable fintech operations",
+    copy: "Flexible infrastructure designed to grow with transaction volume, customer demand, and evolving market needs."
   },
   {
     icon: BarChart3,
-    title: "Reporting & compliance workflows",
-    copy: "Operational views that help teams monitor activity, reconcile programs, and present with confidence."
+    title: "Intelligent insights & automation",
+    copy: "Real-time reporting, reconciliation, and monitoring that empower faster decisions."
   }
 ];
 
@@ -33,8 +33,8 @@ export function CredibilitySection() {
     <section className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & credibility</p>
-          <h2 className="mt-4 heading-section text-balance">Payment programs backed by experience and control.</h2>
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & Innovation</p>
+          <h2 className="mt-4 heading-section text-balance">Fintech solutions built for speed, security, and scale.</h2>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card, index) => {

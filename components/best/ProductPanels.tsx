@@ -10,24 +10,28 @@ import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad
 const panels = [
   {
     title: "Custom Card Programs",
+    description: "Branded card programs with flexible controls and program-ready infrastructure.",
     href: "/products/custom-card-programs",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const
   },
   {
-    title: "Donation Platforms",
+    title: "Custom Donation Platforms",
+    description: "Warm, high-conversion giving flows with PayMyDonation-ready donation experiences.",
     href: "/products/donation-platforms",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const
   },
   {
-    title: "Digital Wallets",
+    title: "DubHub E-Wallet",
+    description: "A minimalist wallet with power — virtual cards, transfers, and instant linking.",
     href: "/products/digital-wallets",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const
   },
   {
     title: "POS & Reporting Systems",
+    description: "Compliance dashboards, CTR workflows, reconciliation, and operational reporting.",
     href: "/products/pos-reporting-systems",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const
@@ -35,11 +39,7 @@ const panels = [
 ];
 
 const cardVariants = {
-  rest: {
-    y: 0,
-    scale: 1,
-    boxShadow: "0 0 0 rgba(124, 58, 237, 0)"
-  },
+  rest: { y: 0, scale: 1, boxShadow: "0 0 0 rgba(124, 58, 237, 0)" },
   hover: {
     y: -14,
     scale: 1.03,
@@ -65,11 +65,7 @@ const contentVariants = {
 
 const ctaVariants = {
   rest: { opacity: 0, y: 18 },
-  hover: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 320, damping: 22, delay: 0.05 }
-  }
+  hover: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 320, damping: 22, delay: 0.05 } }
 };
 
 export function ProductPanels() {
@@ -77,9 +73,11 @@ export function ProductPanels() {
     <section id="service-offerings" className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <div className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Service Offerings</p>
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment Products</p>
           <h2 className="mt-4 heading-section text-balance">Payment products that react like a live system.</h2>
-          <p className="mt-4 text-body">Hover a product to preview motion, depth, and live-system feedback — then open the full product path.</p>
+          <p className="mt-4 text-body">
+            Hover a product to preview motion, depth, and live-system feedback — then open the full product path.
+          </p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {panels.map((panel) => (
@@ -100,7 +98,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         whileHover="hover"
         animate="rest"
         variants={cardVariants}
-        className="relative flex h-full min-h-[400px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
+        className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
       >
         <motion.div
           variants={glowVariants}
@@ -113,10 +111,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           aria-hidden
         />
         <motion.div
-          variants={{
-            rest: { opacity: 0.7 },
-            hover: { opacity: 1, transition: { duration: 0.3 } }
-          }}
+          variants={{ rest: { opacity: 0.7 }, hover: { opacity: 1, transition: { duration: 0.3 } } }}
           className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${panel.accent}`}
           aria-hidden
         />
@@ -126,6 +121,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
 
           <motion.div variants={contentVariants} className="relative mt-auto">
             <h3 className="text-2xl font-black leading-tight text-[#190b35]">{panel.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-[#3d3157]/70">{panel.description}</p>
             <motion.div variants={ctaVariants} className="mt-3">
               <span className="inline-flex items-center gap-2 text-sm font-black text-violet">
                 Explore product <ArrowRight className="h-4 w-4" />
