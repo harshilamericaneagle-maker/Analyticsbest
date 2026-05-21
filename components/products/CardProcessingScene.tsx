@@ -84,21 +84,29 @@ function PaymentTerminal() {
   );
 }
 
+function seededUnit(seed: number) {
+  const x = Math.sin(seed * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function buildParticleData(count: number) {
+  const pos = new Float32Array(count * 3);
+  const spd = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    pos[i * 3] = (seededUnit(i * 3 + 1) - 0.5) * 2.5;
+    pos[i * 3 + 1] = (seededUnit(i * 3 + 2) - 0.5) * 1.8;
+    pos[i * 3 + 2] = (seededUnit(i * 3 + 3) - 0.5) * 1.2;
+    spd[i] = 0.3 + seededUnit(i + 100) * 0.7;
+  }
+  return { positions: pos, speeds: spd };
+}
+
+const PARTICLE_DATA = buildParticleData(120);
+
 function TransactionParticles() {
   const ref = useRef<THREE.Points>(null);
   const count = 120;
-
-  const { positions, speeds } = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 2.5;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 1.8;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 1.2;
-      spd[i] = 0.3 + Math.random() * 0.7;
-    }
-    return { positions: pos, speeds: spd };
-  }, []);
+  const { positions, speeds } = PARTICLE_DATA;
 
   const geometry = useMemo(() => {
     const geo = new THREE.BufferGeometry();

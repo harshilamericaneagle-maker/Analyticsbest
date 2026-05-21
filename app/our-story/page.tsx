@@ -18,8 +18,17 @@ export default function OurStoryPage() {
       />
       <section className="bg-soft py-24 text-[#190b35]">
         <div className="container-px mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div id="leadership" className="surface-card scroll-mt-28 p-8">
-            <UserRoundCheck className="h-10 w-10 text-violet" />
+          <div id="leadership" className="surface-card scroll-mt-28 overflow-hidden p-8">
+            <div
+              className="flex aspect-[4/5] max-h-[320px] w-full items-center justify-center rounded-[1.5rem] border border-dashed border-violet/28 bg-gradient-to-br from-violet/8 via-soft to-white"
+              aria-label="Leadership photo placeholder"
+            >
+              <div className="text-center px-4">
+                <UserRoundCheck className="mx-auto h-12 w-12 text-violet/40" />
+                <p className="mt-4 text-xs font-black uppercase tracking-[0.16em] text-violet/70">Leadership photo</p>
+                <p className="mt-2 text-sm font-semibold text-[#3d3157]/50">Client photo will be placed here</p>
+              </div>
+            </div>
             <h2 className="mt-6 text-3xl font-black">Bob Frimet, CAMS</h2>
             <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-violet">Leadership & compliance</p>
             <p className="mt-5 text-base leading-8 text-muted-theme">

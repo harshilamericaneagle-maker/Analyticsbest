@@ -331,6 +331,15 @@ export function SecurityScene() {
   );
 }
 
+const ECOSYSTEM_HUBS: [number, number, number][] = [
+  [0, 0.5, 0],
+  [-1.2, -0.2, 0.3],
+  [1.15, -0.15, -0.2],
+  [-0.4, -0.85, 0.15],
+  [0.95, -0.75, 0.25],
+  [-1, -0.7, -0.15]
+];
+
 export function EcosystemScene() {
   const rig = useRef<THREE.Group>(null);
 
@@ -339,23 +348,17 @@ export function EcosystemScene() {
     rig.current.rotation.y = state.clock.elapsedTime * 0.12;
   });
 
-  const hubs: [number, number, number][] = [
-    [0, 0.5, 0],
-    [-1.2, -0.2, 0.3],
-    [1.15, -0.15, -0.2],
-    [-0.4, -0.85, 0.15],
-    [0.95, -0.75, 0.25],
-    [-1, -0.7, -0.15]
-  ];
-
   const lineGeometry = useMemo(() => {
     const points: THREE.Vector3[] = [];
-    const center = new THREE.Vector3(...hubs[0]);
-    hubs.slice(1).forEach((h) => {
+    const center = new THREE.Vector3(...ECOSYSTEM_HUBS[0]);
+    ECOSYSTEM_HUBS.slice(1).forEach((h) => {
       points.push(center, new THREE.Vector3(...h));
     });
-    for (let i = 1; i < hubs.length; i++) {
-      points.push(new THREE.Vector3(...hubs[i]), new THREE.Vector3(...hubs[(i % (hubs.length - 1)) + 1]));
+    for (let i = 1; i < ECOSYSTEM_HUBS.length; i++) {
+      points.push(
+        new THREE.Vector3(...ECOSYSTEM_HUBS[i]),
+        new THREE.Vector3(...ECOSYSTEM_HUBS[(i % (ECOSYSTEM_HUBS.length - 1)) + 1])
+      );
     }
     return new THREE.BufferGeometry().setFromPoints(points);
   }, []);
@@ -365,7 +368,7 @@ export function EcosystemScene() {
       <lineSegments geometry={lineGeometry}>
         <lineBasicMaterial color="#a78bfa" transparent opacity={0.6} />
       </lineSegments>
-      <mesh position={hubs[0]}>
+      <mesh position={ECOSYSTEM_HUBS[0]}>
         <sphereGeometry args={[0.14, 16, 16]} />
         <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={1} />
       </mesh>

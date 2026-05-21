@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
-import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
+import { HeroFintechVisual } from "@/components/best/HeroFintechVisual";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
@@ -37,7 +37,7 @@ export function ProductsPageHero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ProductFloatingStage visual="cards" className="min-h-[340px] sm:min-h-[400px] lg:min-h-[440px]" />
+          <HeroFintechVisual />
         </motion.div>
       </motion.div>
     </section>
