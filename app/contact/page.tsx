@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import { ContactForm } from "@/components/sections/ContactForm";
-import { ContactEcosystemSection } from "@/components/home/ContactEcosystemSection";
-import { PageHero } from "@/components/sections/PageHero";
-import { site } from "@/data/site";
-import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
-import { twMerge } from "tailwind-merge";
+import { ContactPageHero } from "@/components/contact/ContactPageHero";
+import { ContactIntakeSection } from "@/components/contact/ContactIntakeSection";
+import { ContactTrustSection } from "@/components/contact/ContactTrustSection";
+import { ContactFormSection } from "@/components/contact/ContactFormSection";
+import { ContactEcosystemCTA } from "@/components/contact/ContactEcosystemCTA";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,46 +13,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        badge="Contact"
-        title="Discuss your payment ecosystem"
-        description="Share your payment acceptance, payout, billing, or issuing goals and we will help map the right implementation path."
-        cta={false}
-      />
-      <ContactEcosystemSection />
-      <section className="container-px mx-auto grid max-w-7xl gap-8 bg-soft py-20 lg:grid-cols-[1fr_0.8fr]">
-        <div id="contact-form" className="scroll-mt-28">
-          <ContactForm />
-        </div>
-        <aside className="rounded-[2rem] border border-violet/14 bg-soft p-8 text-[#190b35] shadow-none">
-          <h2 className="text-3xl font-black">A focused first conversation.</h2>
-          <p className="mt-4 text-sm leading-6 text-[#3d3157]/[0.70]">
-            We will review your payment flows, compliance constraints, user experience goals, integration model, and launch
-            timeline so you leave with a clear next step.
-          </p>
-          <div className="mt-8 grid gap-4">
-            <Link href="#contact-form" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
-              Open Contact Form <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href={site.contactHref}
-              className="inline-flex text-base font-black text-violet transition hover:text-[#6d28d9]"
-            >
-              {site.contactLabel}
-            </Link>
-            <ContactLine icon={MapPin} text={site.address} />
-          </div>
-        </aside>
-      </section>
+      <ContactPageHero />
+      <ContactIntakeSection />
+      <ContactTrustSection />
+      <ContactFormSection />
+      <ContactEcosystemCTA />
     </>
-  );
-}
-
-function ContactLine({ icon: Icon, text }: { icon: typeof MapPin; text: string }) {
-  return (
-    <div className="flex gap-3">
-      <Icon className="mt-0.5 h-5 w-5 text-violet" />
-      <p className="text-sm leading-6 text-[#3d3157]/[0.75]">{text}</p>
-    </div>
   );
 }

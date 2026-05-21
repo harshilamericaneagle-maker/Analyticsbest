@@ -5,6 +5,8 @@ export const site = {
     "Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and compliance-minded ecosystems.",
   contactLabel: "Contact BEST",
   contactHref: "/contact",
+  contactEmail: "info@bestcardsolutions.com",
+  responseTime: "Typical response within 1–2 business days",
   address: "Payment technology teams across card, wallet, donation, and reporting programs"
 };
 

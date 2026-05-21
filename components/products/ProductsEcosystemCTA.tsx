@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { ProductSceneViewport } from "./ProductSceneViewport";
+import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { twMerge } from "tailwind-merge";
 
@@ -25,13 +25,18 @@ export function ProductsEcosystemCTA() {
                 Every product connects into a single operating layer.
               </h2>
               <p className="mt-5 max-w-lg text-body">
-                Cards, wallets, donations, POS intelligence, and compliance-ready controls — unified so your teams can launch, reconcile, and scale from one platform.
+                Cards, wallets, donations, POS intelligence, and compliance-ready controls — unified so your teams can
+                launch, reconcile, and scale from one platform.
               </p>
               <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.md, "mt-8")}>
                 Schedule a demo <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <ProductSceneViewport variant="ecosystem" className="min-h-[320px] rounded-none border-0 border-l border-violet/10 shadow-none lg:min-h-full" />
+            <ProductFloatingStage
+              visual="cards"
+              interactive
+              className="min-h-[320px] rounded-none border-0 border-l border-violet/10 shadow-none lg:min-h-full"
+            />
           </div>
         </motion.div>
       </div>

@@ -14,7 +14,7 @@ export function PageHero({
 }) {
   return (
     <section className="hero-surface text-[#190b35]">
-      <div className="container-px mx-auto max-w-7xl py-20 sm:py-24">
+      <div className="container-px nav-clearance mx-auto max-w-7xl pb-20 sm:pb-24">
         <div className="max-w-3xl">
           <Badge>{badge}</Badge>
           <h1 className="mt-6 heading-hero text-balance text-[#190b35]">{title}</h1>

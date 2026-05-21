@@ -1,33 +1,76 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
+import { ProductPanelVisual } from "@/components/best/ProductPanelVisual";
 import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const panels = [
   {
     title: "Custom Card Programs",
     href: "/products/custom-card-programs",
-    accent: "from-aqua to-brand-700",
-    visual: "cards"
+    accent: "from-aqua via-violet to-brand-700",
+    visual: "cards" as const
   },
   {
     title: "Donation Platforms",
     href: "/products/donation-platforms",
-    accent: "from-plasma to-violet",
-    visual: "donations"
+    accent: "from-plasma via-violet to-[#c084fc]",
+    visual: "donations" as const
   },
   {
     title: "Digital Wallets",
     href: "/products/digital-wallets",
-    accent: "from-violet to-aqua",
-    visual: "wallet"
+    accent: "from-violet via-aqua to-[#7dd3fc]",
+    visual: "wallet" as const
   },
   {
     title: "POS & Reporting Systems",
     href: "/products/pos-reporting-systems",
-    accent: "from-brand-700 to-plasma",
-    visual: "reporting"
+    accent: "from-brand-700 via-violet to-plasma",
+    visual: "reporting" as const
   }
-] as const;
+];
+
+const cardVariants = {
+  rest: {
+    y: 0,
+    scale: 1,
+    boxShadow: "0 0 0 rgba(124, 58, 237, 0)"
+  },
+  hover: {
+    y: -14,
+    scale: 1.03,
+    boxShadow: "0 28px 70px rgba(124, 58, 237, 0.22)",
+    transition: { type: "spring", stiffness: 340, damping: 26 }
+  }
+};
+
+const glowVariants = {
+  rest: { opacity: 0 },
+  hover: { opacity: 1, transition: { duration: 0.25 } }
+};
+
+const gradientVariants = {
+  rest: { opacity: 0.55 },
+  hover: { opacity: 1, transition: { duration: 0.35 } }
+};
+
+const contentVariants = {
+  rest: { y: 0 },
+  hover: { y: -10, transition: { type: "spring", stiffness: 300, damping: 24 } }
+};
+
+const ctaVariants = {
+  rest: { opacity: 0, y: 18 },
+  hover: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 320, damping: 22, delay: 0.05 }
+  }
+};
 
 export function ProductPanels() {
   return (
@@ -36,21 +79,11 @@ export function ProductPanels() {
         <div className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Service Offerings</p>
           <h2 className="mt-4 heading-section text-balance">Payment products that react like a live system.</h2>
+          <p className="mt-4 text-body">Hover a product to preview motion, depth, and live-system feedback — then open the full product path.</p>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {panels.map((panel) => (
-            <Link
-              key={panel.title}
-              href={panel.href}
-              className="group relative flex min-h-[380px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-none transition hover:border-violet/40 hover:shadow-[0_20px_60px_rgba(124,58,237,0.14)]"
-            >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(255,255,255,0.72)),radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.18),transparent_32%)]" />
-              <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${panel.accent}`} />
-              <PanelArt visual={panel.visual} />
-              <div className="relative mt-auto">
-                <h3 className="text-2xl font-black leading-tight">{panel.title}</h3>
-              </div>
-            </Link>
+            <ProductPanelCard key={panel.title} panel={panel} />
           ))}
         </div>
       </div>
@@ -59,63 +92,48 @@ export function ProductPanels() {
   );
 }
 
-function PanelArt({ visual }: { visual: "cards" | "donations" | "wallet" | "reporting" }) {
-  if (visual === "cards") {
-    return (
-      <div className="relative mb-6 h-44">
-        {[0, 1, 2].map((item) => (
-          <div
-            key={item}
-            className="absolute h-28 w-48 rounded-[1.4rem] border border-violet/16 bg-gradient-to-br from-violet/14 via-white to-white"
-            style={{ left: item * 34, top: item * 20 }}
-          >
-            <div className="absolute left-5 top-5 h-7 w-10 rounded-lg bg-violet/20" />
-            <div className="absolute bottom-5 left-5 h-2 w-24 rounded-full bg-violet/22" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (visual === "donations") {
-    return (
-      <div className="relative mb-6 h-52">
-        <div className="absolute left-1/2 top-6 h-28 w-28 -translate-x-1/2 rounded-full border border-violet/18 bg-violet/10" />
-        {[0, 1, 2].map((item) => (
-          <div
-            key={item}
-            className="absolute rounded-2xl border border-violet/14 bg-white/80 px-5 py-3 text-sm font-black text-violet"
-            style={{ left: `${8 + item * 24}%`, top: 28 + item * 42 }}
-          >
-            ${[25, 100, 250][item]}
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (visual === "wallet") {
-    return (
-      <div className="relative mb-6 h-48">
-        <div className="absolute right-4 top-0 h-36 w-56 rounded-[1.5rem] border border-violet/16 bg-gradient-to-br from-white via-violet/10 to-white">
-          <div className="absolute left-5 top-5 h-3 w-28 rounded-full bg-violet/20" />
-          <div className="absolute bottom-5 left-5 text-2xl font-black text-violet/42">$8,420</div>
-        </div>
-        <div className="absolute left-3 top-12 h-28 w-20 rounded-[1.3rem] border border-violet/18 bg-white/82" />
-      </div>
-    );
-  }
-
+function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   return (
-    <div className="relative mb-6 h-44">
-      <div className="absolute inset-0 rounded-[1.6rem] border border-violet/14 bg-white/76 p-5">
-        <div className="flex h-28 items-end gap-3">
-          {[42, 78, 56, 108, 88].map((height) => (
-            <span key={height} className="w-8 rounded-t-xl bg-gradient-to-t from-violet/30 to-violet" style={{ height }} />
-          ))}
+    <Link href={panel.href} className="block h-full outline-none">
+      <motion.div
+        initial="rest"
+        whileHover="hover"
+        animate="rest"
+        variants={cardVariants}
+        className="relative flex h-full min-h-[400px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
+      >
+        <motion.div
+          variants={glowVariants}
+          className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
+          aria-hidden
+        />
+        <motion.div
+          variants={gradientVariants}
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(244,239,255,0.88)_45%,rgba(124,58,237,0.14)_100%)]"
+          aria-hidden
+        />
+        <motion.div
+          variants={{
+            rest: { opacity: 0.7 },
+            hover: { opacity: 1, transition: { duration: 0.3 } }
+          }}
+          className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${panel.accent}`}
+          aria-hidden
+        />
+
+        <div className="relative flex flex-1 flex-col">
+          <ProductPanelVisual visual={panel.visual} />
+
+          <motion.div variants={contentVariants} className="relative mt-auto">
+            <h3 className="text-2xl font-black leading-tight text-[#190b35]">{panel.title}</h3>
+            <motion.div variants={ctaVariants} className="mt-3">
+              <span className="inline-flex items-center gap-2 text-sm font-black text-violet">
+                Explore product <ArrowRight className="h-4 w-4" />
+              </span>
+            </motion.div>
+          </motion.div>
         </div>
-        <div className="mt-5 h-2 rounded-full bg-violet/18" />
-      </div>
-    </div>
+      </motion.div>
+    </Link>
   );
 }

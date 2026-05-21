@@ -1,25 +1,5 @@
-import type { Metadata } from "next";
-import { BestPageShell } from "@/components/best/PageShell";
-
-export const metadata: Metadata = {
-  title: "News",
-  description: "Company news and press updates from BEST Financial Technologies."
-};
+import { redirect } from "next/navigation";
 
 export default function NewsPage() {
-  return (
-    <BestPageShell eyebrow="News" title="Company updates and press-ready announcements." description="A simple news listing for launches, updates, partnerships, and press notes.">
-      <section className="bg-soft py-24 text-[#190b35]">
-        <div className="container-px mx-auto grid max-w-5xl gap-5">
-          {["Platform direction announced", "New product visual system", "Payment ecosystem roadmap"].map((item) => (
-            <div key={item} className="surface-card p-7">
-              <p className="eyebrow-violet">Company update</p>
-              <h2 className="mt-4 text-2xl font-black">{item}</h2>
-              <p className="mt-3 text-sm leading-7 text-muted-theme">Client-provided press content can be dropped into this structure.</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </BestPageShell>
-  );
+  redirect("/press");
 }

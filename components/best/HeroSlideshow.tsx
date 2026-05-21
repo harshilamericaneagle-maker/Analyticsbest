@@ -30,7 +30,7 @@ export function HeroSlideshow() {
       initial={{ opacity: 0, y: 30, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.85, delay: 0.12 }}
-      className="relative mx-auto w-full max-w-xl lg:max-w-none"
+      className="relative mx-auto w-full max-w-xl min-w-0 lg:max-w-none"
     >
       <div className="relative overflow-hidden rounded-[2rem] border border-violet/20 bg-[#060b1a] shadow-glow">
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:min-h-[430px] lg:aspect-auto">

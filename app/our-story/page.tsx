@@ -18,7 +18,7 @@ export default function OurStoryPage() {
       />
       <section className="bg-soft py-24 text-[#190b35]">
         <div className="container-px mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="surface-card p-8">
+          <div id="leadership" className="surface-card scroll-mt-28 p-8">
             <UserRoundCheck className="h-10 w-10 text-violet" />
             <h2 className="mt-6 text-3xl font-black">Bob Frimet</h2>
             <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-violet">Leadership / CAMS credential positioning</p>

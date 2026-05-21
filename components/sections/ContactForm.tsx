@@ -25,7 +25,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-[2rem] border border-violet/14 bg-white p-6 shadow-none sm:p-8">
+    <form
+      onSubmit={onSubmit}
+      className="rounded-[2rem] border border-violet/14 bg-white p-6 shadow-[0_20px_60px_rgba(124,58,237,0.12)] sm:p-8"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="First name" name="firstName" />
         <Field label="Last name" name="lastName" />

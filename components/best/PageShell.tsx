@@ -16,8 +16,8 @@ export function BestPageShell({
 }) {
   return (
     <>
-      <section className="hero-surface relative overflow-hidden py-24 text-[#190b35]">
-        <div className="container-px relative mx-auto max-w-7xl">
+      <section className="hero-surface relative overflow-hidden pb-24 text-[#190b35]">
+        <div className="container-px nav-clearance relative mx-auto max-w-7xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">{eyebrow}</p>
           <h1 className="mt-5 max-w-4xl heading-hero text-balance">{title}</h1>
           <p className="mt-6 max-w-3xl text-body">{description}</p>
