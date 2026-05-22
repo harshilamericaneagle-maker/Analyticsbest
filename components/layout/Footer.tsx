@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div>
             <Link href="/">
-              <BrandLogo size={40} showLabel labelClassName="text-lg font-black text-[#190b35]" />
+              <BrandLogo size={40} showLabel />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">
               Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and
