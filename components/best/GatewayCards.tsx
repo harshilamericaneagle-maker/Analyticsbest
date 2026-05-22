@@ -1,23 +1,43 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SectionWave } from "@/components/best/SectionWave";
 import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
-const cards = [
+
+type GatewayCard = {
+  title: string;
+  href: string;
+  items: string[];
+  mode: "about" | "contact";
+  media:
+    | { type: "video"; src: string }
+    | { type: "image"; src: string; alt: string };
+};
+
+const cards: GatewayCard[] = [
   {
     title: "Who we are",
     href: "/our-story",
-    items: [] as string[],
-    mode: "about" as const,
-    videoSrc: "/videos/contact.mp4"
+    items: [],
+    mode: "about",
+    media: {
+      type: "image",
+      src: "/images/best/what-we-do.png",
+      alt: "Team collaboration illustration representing what BEST does"
+    }
   },
   {
     title: "Let's Connect!",
     href: "/contact",
-    items: [] as string[],
-    mode: "contact" as const,
-    videoSrc: "/videos/who-we-are.mp4"
+    items: [],
+    mode: "contact",
+    media: {
+      type: "image",
+      src: "/images/best/lets-connect-chat.png",
+      alt: "Chat bubble and message illustration for connecting with BEST"
+    }
   }
 ];
 
@@ -40,7 +60,7 @@ export function GatewayCards() {
                 href={card.href}
                 className="relative block min-h-[500px] overflow-hidden rounded-[2rem] border border-violet/30 bg-violet-950 text-white shadow-none transition-[filter] duration-300 group-hover:brightness-110"
               >
-                <VideoCardBackground src={card.videoSrc} />
+                <CardBackground media={card.media} />
                 <div className="absolute inset-x-6 bottom-6 z-10 rounded-[1.5rem] border border-violet-300/35 bg-violet-700/90 p-5 shadow-[0_20px_50px_rgba(91,33,182,0.45)] backdrop-blur-md sm:p-6">
                   <h3 className="text-3xl font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">{card.title}</h3>
                   {card.items.length > 0 && (
@@ -78,21 +98,37 @@ export function GatewayCards() {
   );
 }
 
-function VideoCardBackground({ src }: { src: string }) {
+function CardBackground({ media }: { media: GatewayCard["media"] }) {
+  const overlayClass =
+    media.type === "image"
+      ? "bg-gradient-to-t from-violet-950/82 via-violet-900/35 to-violet-200/10"
+      : "bg-gradient-to-t from-violet-950/90 via-violet-900/55 to-violet-700/30";
+
   return (
     <>
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      >
-        <source src={src} type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-t from-violet-950/90 via-violet-900/55 to-violet-700/30" />
+      {media.type === "video" ? (
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        >
+          <source src={media.src} type="video/mp4" />
+        </video>
+      ) : (
+        <Image
+          src={media.src}
+          alt={media.alt}
+          fill
+          priority={false}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="pointer-events-none object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      )}
+      <div className={`absolute inset-0 ${overlayClass}`} />
     </>
   );
 }
