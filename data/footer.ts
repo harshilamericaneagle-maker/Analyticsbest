@@ -1,3 +1,5 @@
+import { site } from "@/data/site";
+
 export const footerAboutLinks = [
   { title: "Our Story", href: "/our-story" },
   { title: "Leadership Team", href: "/our-story#leadership" },
@@ -12,4 +14,7 @@ export const footerProductLinks = [
   { title: "POS & Reporting Systems", href: "/products/pos-reporting-systems" }
 ];
 
-export const footerContactLinks = [{ title: "Let's Connect!", href: "/contact" }];
+export const footerContactLinks = [
+  { title: "Contact form", href: "/contact" },
+  { title: "Email us", href: `mailto:${site.contactEmail}` }
+];
