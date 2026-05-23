@@ -30,23 +30,16 @@ export function BrandLogo({ className, size = 44, showLabel = false }: BrandLogo
     );
   }
 
-  const pad = Math.max(4, Math.round(size * 0.1));
-
   return (
     <span className={twMerge("inline-flex items-center", className)}>
-      <span
-        className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-violet/16 bg-white/75 shadow-[0_6px_24px_rgba(124,58,237,0.14)] backdrop-blur-sm"
-        style={{ width: size, height: size, padding: pad }}
-        aria-hidden
-      >
-        <Image
-          src={MARK_LOGO_SRC}
-          alt=""
-          width={size - pad * 2}
-          height={size - pad * 2}
-          className="h-full w-full object-contain"
-        />
-      </span>
+      <Image
+        src={MARK_LOGO_SRC}
+        alt="BEST Financial Technologies"
+        width={size}
+        height={size}
+        className="h-auto w-auto object-contain"
+        style={{ width: size, height: size }}
+      />
     </span>
   );
 }
