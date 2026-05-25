@@ -1,5 +1,14 @@
 import type { LucideIcon } from "lucide-react";
-import { Cpu, CreditCard, LayoutDashboard, Network, ShieldCheck, Wallet } from "lucide-react";
+import {
+  Building2,
+  Cpu,
+  CreditCard,
+  Landmark,
+  LayoutDashboard,
+  Network,
+  ShieldCheck,
+  Wallet
+} from "lucide-react";
 
 export type OurStoryMilestone = {
   year: string;
@@ -36,6 +45,26 @@ export const ourStoryTimeline: OurStoryMilestone[] = [
     icon: CreditCard,
     accent: "#38bdf8",
     glow: "rgba(56, 189, 248, 0.38)"
+  },
+  {
+    year: "1995",
+    badge: "Growth",
+    title: "Commercial Systems Scale",
+    description:
+      "Deepened commercial systems work and operational tooling that supported growing payment-adjacent business needs.",
+    icon: Building2,
+    accent: "#60a5fa",
+    glow: "rgba(96, 165, 250, 0.38)"
+  },
+  {
+    year: "2005",
+    badge: "Software",
+    title: "Payment Software Maturity",
+    description:
+      "Built and refined software for currency exchange, checks, money orders, and day-to-day operator workflows.",
+    icon: Landmark,
+    accent: "#94a3b8",
+    glow: "rgba(148, 163, 184, 0.35)"
   },
   {
     year: "2013",
