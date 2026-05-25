@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ShieldCheck, Sparkles, UserRoundCheck } from "lucide-react";
 import { BestPageShell } from "@/components/best/PageShell";
-import { OurStoryTimeline } from "@/components/OurStoryTimeline";
+import { PaymentEvolutionHighway } from "@/components/contact/highway/PaymentEvolutionHighway";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -51,7 +51,7 @@ export default function OurStoryPage() {
           </div>
         </div>
       </section>
-      <OurStoryTimeline />
+      <PaymentEvolutionHighway />
     </>
   );
 }
