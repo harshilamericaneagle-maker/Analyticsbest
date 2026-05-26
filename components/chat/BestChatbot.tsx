@@ -6,14 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 
 const greeting =
-  "Hi, I can help you explore BEST Financial Technologies' payment solutions. Are you interested in card programs, donation platforms, digital wallets, or POS/reporting systems?";
+  "Hi, I can help you explore BEST Financial Technologies’ payment solutions. Are you interested in card programs, Custom Donation Platforms, DubHub E-Wallet, or POS/reporting systems?";
 
 const quickReplies = [
-  { label: "Card Programs", href: "/products/custom-card-programs" },
-  { label: "Donation Platforms", href: "/products/custom-donation-platforms" },
+  { label: "Custom Card Programs", href: "/products/custom-card-programs" },
+  { label: "Custom Donation Platforms", href: "/products/custom-donation-platforms" },
   { label: "DubHub E-Wallet", href: "/products/dubhub-ewallet" },
   { label: "POS & Reporting", href: "/products/pos-reporting-systems" },
-  { label: "Let's Connect", href: "/contact" }
+  { label: "Let’s Connect", href: "/contact" }
 ];
 
 /** Demo assistant UI — replace with live AI integration when ready. */
@@ -33,7 +33,7 @@ export function BestChatbot() {
             className="pointer-events-auto mb-3 w-[min(100vw-2rem,22rem)] overflow-hidden rounded-[1.5rem] border border-violet/16 bg-white/95 shadow-[0_24px_60px_rgba(124,58,237,0.2)] backdrop-blur-xl"
           >
             <div className="flex items-center justify-between border-b border-violet/10 px-4 py-3">
-              <p className="text-sm font-black text-[#190b35]">Ask BEST</p>
+              <p className="text-sm font-black text-[#190b35]">Payment Program Assistant</p>
               <button
                 type="button"
                 aria-label="Close assistant"
