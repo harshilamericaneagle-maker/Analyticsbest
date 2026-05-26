@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 import { ArrowRight } from "lucide-react";
-import { HeroFintechVisual } from "@/components/best/HeroFintechVisual";
+import { HeroSlideshow } from "@/components/best/HeroSlideshow";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { SectionWave } from "@/components/best/SectionWave";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
@@ -39,7 +39,7 @@ export function AnimatedHero() {
           </div>
         </motion.div>
 
-        <HeroFintechVisual />
+        <HeroSlideshow />
       </div>
       <SectionWave tone="band-pink" height="h-32 sm:h-40 lg:h-44" className="z-[6]" />
     </section>
