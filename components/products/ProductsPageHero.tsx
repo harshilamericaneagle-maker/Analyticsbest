@@ -25,7 +25,7 @@ export function ProductsPageHero() {
           </h1>
           <p className="mt-6 max-w-lg text-body">
             Floating card processing, programmable wallets, donation flows, POS intelligence, and compliance-ready
-            controls — all in one platform.
+            controls — all in one platforms.
           </p>
           <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8")}>
             {site.contactLabel} <ArrowRight className="h-4 w-4" />

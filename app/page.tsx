@@ -1,5 +1,4 @@
 import { AnimatedHero } from "@/components/best/AnimatedHero";
-import { GatewayCards } from "@/components/best/GatewayCards";
 import { ProductPanels } from "@/components/best/ProductPanels";
 import { AboutBestSection } from "@/components/home/AboutBestSection";
 import { CredibilitySection } from "@/components/home/CredibilitySection";
@@ -10,7 +9,6 @@ export default function HomePage() {
     <>
       <AnimatedHero />
       <AboutBestSection />
-      <GatewayCards />
       <ProductPanels />
       <CredibilitySection />
       <FinalCta />

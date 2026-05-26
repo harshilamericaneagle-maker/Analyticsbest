@@ -22,7 +22,7 @@ export function MovingDivider() {
           transition={{ duration: 0.75, delay: 0.08 }}
           className="mx-auto mt-4 max-w-4xl heading-hero text-balance"
         >
-          The Convergence of Modern Payments Solutions
+          The Convergence of Modern Payments
         </motion.h2>
       </div>
     </section>

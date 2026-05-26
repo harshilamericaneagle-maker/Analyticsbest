@@ -23,9 +23,8 @@ const cards: GatewayCard[] = [
     items: [],
     mode: "about",
     media: {
-      type: "image",
-      src: "/images/best/what-we-do.png",
-      alt: "Team collaboration illustration representing what BEST does"
+      type: "video",
+      src: "/videos/who-we-are.mp4"
     }
   },
   {
@@ -34,9 +33,8 @@ const cards: GatewayCard[] = [
     items: [],
     mode: "contact",
     media: {
-      type: "image",
-      src: "/images/best/lets-connect-chat.png",
-      alt: "Chat bubble and message illustration for connecting with BEST"
+      type: "video",
+      src: "/videos/contact.mp4"
     }
   }
 ];
@@ -99,10 +97,7 @@ export function GatewayCards() {
 }
 
 function CardBackground({ media }: { media: GatewayCard["media"] }) {
-  const overlayClass =
-    media.type === "image"
-      ? "bg-gradient-to-t from-violet-950/82 via-violet-900/35 to-violet-200/10"
-      : "bg-gradient-to-t from-violet-950/90 via-violet-900/55 to-violet-700/30";
+  const overlayClass = "bg-gradient-to-t from-violet-950/45 via-violet-900/15 to-transparent";
 
   return (
     <>

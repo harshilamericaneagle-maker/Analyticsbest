@@ -1,26 +1,40 @@
 import {
   BarChart3,
-  BookOpenText,
   CreditCard,
   HeartHandshake,
-  Newspaper,
   Sparkles,
   UserRoundCheck,
   WalletCards,
-  Waypoints
+  Waypoints,
+  ShieldCheck
 } from "lucide-react";
 
 export const navigation = {
-  about: [
-    { title: "Our Story", href: "/our-story", description: "Experience, compliance leadership, and the BEST mission.", icon: Sparkles },
+  whoWeAre: [
+    {
+      title: "Our Story",
+      href: "/our-story",
+      description: "Experience, compliance leadership, and the BEST mission.",
+      icon: Sparkles
+    },
     {
       title: "Leadership Team",
       href: "/our-story#leadership",
       description: "Executive leadership and compliance-minded program guidance.",
       icon: UserRoundCheck
     },
-    { title: "Insights", href: "/insights", description: "Payment technology thinking and implementation guidance.", icon: BookOpenText },
-    { title: "Press", href: "/press", description: "Company updates, launches, and press notes.", icon: Newspaper }
+    {
+      title: "Trust & Innovation",
+      href: "/our-story#trust",
+      description: "Compliance-minded payment infrastructure built on speed and security.",
+      icon: ShieldCheck
+    },
+    {
+      title: "Timeline / Company Journey",
+      href: "/our-story#timeline",
+      description: "Explore the evolution of payment technology and the BEST road.",
+      icon: Waypoints
+    }
   ],
   products: [
     {
@@ -31,13 +45,13 @@ export const navigation = {
     },
     {
       title: "Custom Donation Platforms",
-      href: "/products/donation-platforms",
+      href: "/products/custom-donation-platforms",
       description: "Digital giving flows built for trust, conversion, and donor visibility.",
       icon: HeartHandshake
     },
     {
       title: "DubHub E-Wallet",
-      href: "/products/digital-wallets",
+      href: "/products/dubhub-ewallet",
       description: "A minimalist wallet with power — virtual cards, transfers, and instant linking.",
       icon: WalletCards
     },

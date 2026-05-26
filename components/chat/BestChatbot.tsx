@@ -10,10 +10,10 @@ const greeting =
 
 const quickReplies = [
   { label: "Card Programs", href: "/products/custom-card-programs" },
-  { label: "Donation Platforms", href: "/products/donation-platforms" },
-  { label: "DubHub E-Wallet", href: "/products/digital-wallets" },
+  { label: "Donation Platforms", href: "/products/custom-donation-platforms" },
+  { label: "DubHub E-Wallet", href: "/products/dubhub-ewallet" },
   { label: "POS & Reporting", href: "/products/pos-reporting-systems" },
-  { label: "Let's Connect!", href: "/contact" }
+  { label: "Let's Connect", href: "/contact" }
 ];
 
 /** Demo assistant UI — replace with live AI integration when ready. */

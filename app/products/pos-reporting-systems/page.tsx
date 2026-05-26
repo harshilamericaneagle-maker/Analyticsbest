@@ -1,18 +1,30 @@
 import { ProductDetailLayout } from "@/components/products/ProductDetailLayout";
 
+// NOTE: This slide/page is marked internally as a PLACEHOLDER.
+// Do not creatively rewrite this slide yet. Bob said: "Slide #4 not my wording on any of it including the top."
 export default function Page() {
   return (
     <ProductDetailLayout
       title="POS & Reporting Systems"
-      subtitle="Enterprise reporting and compliance workflows"
-      description="Operational dashboards that connect transactions, program reporting, compliance views, CTR filing, reconciliation, and performance monitoring."
+      subtitle="Copy pending Bob confirmation."
+      description="Copy pending Bob confirmation."
       variant="reporting"
-      topics={["Cannabis", "C-stores", "CTR filing", "Reconciliation", "Monitoring", "Analytics"]}
+      steps={[
+        {
+          title: "Details Pending",
+          copy: "Copy pending Bob confirmation."
+        },
+        {
+          title: "Details Pending",
+          copy: "Copy pending Bob confirmation."
+        },
+        {
+          title: "Details Pending",
+          copy: "Copy pending Bob confirmation."
+        }
+      ]}
       highlights={[
-        "Transaction and settlement reporting views for regulated operators",
-        "POS activity connected to compliance dashboards and CTR workflows",
-        "Reconciliation flows that support finance and operations teams",
-        "Real-time monitoring and analytics for faster operational decisions"
+        "Copy pending Bob confirmation."
       ]}
     />
   );

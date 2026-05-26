@@ -13,7 +13,7 @@ export function Footer() {
               <BrandLogo size={40} showLabel />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">
-              Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and
+              Custom card programs, digital wallets, donation platforms, POS reporting, and
               compliance-minded ecosystems.
             </p>
             <Link

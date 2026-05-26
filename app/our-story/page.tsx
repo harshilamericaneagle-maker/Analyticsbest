@@ -37,7 +37,7 @@ export default function OurStoryPage() {
               programs built for scale.
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div id="trust" className="grid scroll-mt-28 gap-5 sm:grid-cols-2">
             {[
               ["Mission", "Help organizations converge card, wallet, donation, and reporting programs into clear payment systems.", Sparkles],
               ["Compliance mindset", "Position payment programs with risk awareness, control visibility, and trust signals.", ShieldCheck]

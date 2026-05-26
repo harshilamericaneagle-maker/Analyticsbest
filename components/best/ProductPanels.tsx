@@ -5,27 +5,27 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
 import { ProductPanelVisual } from "@/components/best/ProductPanelVisual";
-import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
+import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const panels = [
   {
     title: "Custom Card Programs",
-    description: "Branded card programs with flexible controls and program-ready infrastructure.",
+    description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
     href: "/products/custom-card-programs",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const
   },
   {
     title: "Custom Donation Platforms",
-    description: "Warm, high-conversion giving flows with PayMyDonation-ready donation experiences.",
-    href: "/products/donation-platforms",
+    description: "Digital giving experiences for houses of worship, nonprofits, communication, reporting, and donor engagement.",
+    href: "/products/custom-donation-platforms",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const
   },
   {
     title: "DubHub E-Wallet",
-    description: "A minimalist wallet with power — virtual cards, transfers, and instant linking.",
-    href: "/products/digital-wallets",
+    description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards.",
+    href: "/products/dubhub-ewallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const
   },
@@ -70,7 +70,7 @@ const ctaVariants = {
 
 export function ProductPanels() {
   return (
-    <section id="service-offerings" className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
+    <section id="service-offerings" className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <div className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment Products</p>
@@ -85,7 +85,7 @@ export function ProductPanels() {
           ))}
         </div>
       </div>
-      <SectionWave tone="band-purple" />
+      <SectionWave tone="band-pink" />
     </section>
   );
 }

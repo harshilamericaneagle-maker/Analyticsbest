@@ -2,7 +2,7 @@
 
 import { BarChart3, Scale, ShieldCheck, Wallet } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
-import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
+import { bandContentPad, bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const cards = [
@@ -30,7 +30,7 @@ const cards = [
 
 export function CredibilitySection() {
   return (
-    <section className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
+    <section className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & Innovation</p>
@@ -53,7 +53,7 @@ export function CredibilitySection() {
           })}
         </div>
       </div>
-      <SectionWave tone="band-pink" />
+      <SectionWave tone="band-purple" />
     </section>
   );
 }

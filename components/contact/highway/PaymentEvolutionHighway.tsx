@@ -121,7 +121,7 @@ export function PaymentEvolutionHighway() {
   };
 
   return (
-    <section className="relative bg-[#f8fafc]">
+    <section id="timeline" className="relative scroll-mt-20 bg-[#f8fafc]">
       <div ref={containerRef} style={{ height: scrollHeight }} className="relative">
         <div ref={stickyRef} className="relative h-screen w-full overflow-hidden">
           <PaymentEvolutionHighwayScene progressRef={progressRef} />
