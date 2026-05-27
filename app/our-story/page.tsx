@@ -100,14 +100,15 @@ export default function OurStoryPage() {
               <div className="absolute -inset-4 rounded-[2.5rem] bg-violet/10 blur-3xl opacity-60 transition group-hover:opacity-85" />
               
               <div className="relative overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-xl transition-all duration-300 group-hover:border-violet/24 group-hover:-translate-y-1 group-hover:shadow-2xl">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-dashed border-violet/28 bg-gradient-to-br from-violet/8 via-soft to-white flex items-center justify-center">
-                  <div className="text-center px-6">
-                    <UserRoundCheck className="mx-auto h-12 w-12 text-violet/40 animate-pulse" />
-                    <p className="mt-4 text-xs font-black uppercase tracking-[0.16em] text-violet/70">Leadership Profile</p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#3d3157]/70 max-w-[260px] mx-auto font-medium">
-                      Bob Frimet, CAMS, leads BEST Financial Technologies with experience across cash-to-digital systems, card programs, payment operations, and compliance-focused financial technology. Final photo and expanded bio can be updated once approved.
-                    </p>
-                  </div>
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted">
+                  <Image
+                    src="/images/best/bob-photo.png"
+                    alt="Bob Frimet, CAMS"
+                    fill
+                    sizes="(max-w-md) 100vw, 400px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-102"
+                    priority
+                  />
                 </div>
                 <div className="mt-5 text-center sm:text-left">
                   <h3 className="text-2xl font-black">Bob Frimet, CAMS</h3>
