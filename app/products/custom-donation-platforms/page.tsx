@@ -11,7 +11,7 @@ export default function Page() {
       steps={[
         {
           title: "Giving at the speed of light",
-          copy: "Your payment to your house of worship or non-for profit is processed quickly and securely."
+          copy: "Your payment to your house of worship or not-for-profit is processed quickly and securely."
         },
         {
           title: "Includes the power of communication",
@@ -19,7 +19,7 @@ export default function Page() {
         },
         {
           title: "Complete Reporting",
-          copy: "On-line reporting including custom donation types, custom logos, complete reporting and full tax form generation."
+          copy: "Online dashboards featuring custom donation categories, brand logos, comprehensive reconciliation, and automated tax receipt generation."
         }
       ]}
       highlights={[

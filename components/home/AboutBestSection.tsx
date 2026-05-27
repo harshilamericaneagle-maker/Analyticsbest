@@ -14,9 +14,7 @@ export function AboutBestSection() {
         <ScrollReveal className="max-w-3xl">
           <h2 className="heading-section text-balance">A true fintech with experience and agility.</h2>
           <p className="mt-5 text-body sm:text-lg">
-            A true fintech with experience and agility to get the job done, no matter how large or small. Backed by decades
-            of fintech experience, BEST Financial Technologies delivers and supports a diverse range of payment programs.
-            Explore what powers our platform.
+            With the experience and agility to get the job done, no matter the scale, BEST Financial Technologies delivers and supports a diverse range of payment programs. Backed by decades of hands-on expertise, we empower teams to launch compliant, reliable, and scalable financial products.
           </p>
         </ScrollReveal>
       </div>

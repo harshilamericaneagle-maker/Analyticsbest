@@ -74,9 +74,9 @@ export function ProductPanels() {
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <div className="max-w-3xl">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment Products</p>
-          <h2 className="mt-4 heading-section text-balance">Payment products that react like a live system.</h2>
+          <h2 className="mt-4 heading-section text-balance">Explore the platforms that power modern payments.</h2>
           <p className="mt-4 text-body">
-            Hover a product to preview motion, depth, and live-system feedback — then open the full product path.
+            Each product opens into a focused page with the context, visuals, and payment capabilities behind the offering.
           </p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -20,7 +20,7 @@ export type OurStoryMilestone = {
   glow: string;
 };
 
-export const ourStoryTimelineHeadline = "Four Decades of Payment Evolution";
+export const ourStoryTimelineHeadline = "A Payment Journey Shaped by Experience";
 
 export const ourStoryTimelineSubtitle =
   "From early commercial technology to modern card, wallet, donation, and reporting ecosystems — BEST's journey reflects decades of payment experience shaped for the future.";

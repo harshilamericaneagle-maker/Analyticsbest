@@ -27,27 +27,11 @@ import { twMerge } from "tailwind-merge";
 export default function Page() {
   return (
     <BestPageShell
-      eyebrow="Product Draft Framework"
+      eyebrow="Product"
       title="POS & Reporting Systems"
       description="Cannabis, C-Stores, Compliance"
     >
-      {/* Notice Banner */}
-      <section className="bg-soft border-y border-violet/14 py-4">
-        <div className="container-px mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
-              <AlertTriangle className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-sm font-bold text-[#190b35]">Wording Draft & Framework</p>
-              <p className="text-xs text-[#3d3157]/70">This page is marked as a placeholder awaiting final copy from Bob.</p>
-            </div>
-          </div>
-          <span className="rounded-full border border-violet/32 bg-white px-3.5 py-1 text-xs font-black uppercase tracking-wider text-violet">
-            Draft v1.2 Awaiting Review
-          </span>
-        </div>
-      </section>
+
 
       {/* Main Core Framework Grid */}
       <section className="bg-soft py-16 text-[#190b35] sm:py-20">
@@ -72,11 +56,8 @@ export default function Page() {
                 <h3 className="text-lg font-black">Cannabis Retail POS Support</h3>
               </div>
               <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
-                Draft framework for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep dispensaries compliant at the checkout line.
+                Robust frameworks for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep dispensaries compliant at the checkout line.
               </p>
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-violet/5 px-3 py-1 text-[11px] font-bold text-violet/75">
-                <CheckCircle2 className="h-3 w-3" /> [Wording Pending Final Confirmation]
-              </div>
             </div>
 
             {/* C-Stores Card */}
@@ -88,11 +69,8 @@ export default function Page() {
                 <h3 className="text-lg font-black">Convenience Store (C-Stores) Systems</h3>
               </div>
               <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
-                Framework designed for fast card transactions, cash management reconciliation, multi-station terminal reporting, and high-frequency store reporting dashboards.
+                Solutions engineered for fast card transactions, cash management reconciliation, multi-station terminal reporting, and high-frequency store reporting dashboards.
               </p>
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-violet/5 px-3 py-1 text-[11px] font-bold text-violet/75">
-                <CheckCircle2 className="h-3 w-3" /> [Wording Pending Final Confirmation]
-              </div>
             </div>
 
             {/* Compliance & CTR Card */}
@@ -106,9 +84,6 @@ export default function Page() {
               <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
                 Real-time Currency Transaction Report (CTR) automation, BSA monitoring, and risk indicators to manage regulatory filings dynamically and prevent operational bottlenecks.
               </p>
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-violet/5 px-3 py-1 text-[11px] font-bold text-violet/75">
-                <CheckCircle2 className="h-3 w-3" /> [Wording Pending Final Confirmation]
-              </div>
             </div>
 
           </div>
@@ -245,9 +220,6 @@ export default function Page() {
               <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">
                 Automated matching engine that ties physical sales outputs, card deposits, and cash collections directly with bank ledger records to minimize auditing hours.
               </p>
-              <div className="mt-3 text-[10px] font-black text-violet bg-violet/5 px-2.5 py-1 rounded inline-block">
-                [Wording Pending Confirmation]
-              </div>
             </div>
 
             {/* Monitoring */}
@@ -259,9 +231,6 @@ export default function Page() {
               <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">
                 Dynamic transaction velocity monitoring, risk score evaluation, and automatic AML compliance checks happening synchronously as items are rung up.
               </p>
-              <div className="mt-3 text-[10px] font-black text-violet bg-violet/5 px-2.5 py-1 rounded inline-block">
-                [Wording Pending Confirmation]
-              </div>
             </div>
 
             {/* Analytics */}
@@ -273,9 +242,6 @@ export default function Page() {
               <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">
                 Bespoke enterprise analytics detailing gross sales, margin distributions, cash-in-transit states, and operational health summaries in elegant downloadable forms.
               </p>
-              <div className="mt-3 text-[10px] font-black text-violet bg-violet/5 px-2.5 py-1 rounded inline-block">
-                [Wording Pending Confirmation]
-              </div>
             </div>
 
           </div>

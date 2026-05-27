@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ProductsPageHero } from "@/components/products/ProductsPageHero";
+import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { twMerge } from "tailwind-merge";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -11,18 +15,19 @@ export default function ProductsPage() {
     <>
       <ProductsPageHero />
       
-      {/* 
-        NOTE: The bottom part of the page may not be Bob's wording. 
-        It has been temporarily removed and marked as pending Bob's final confirmation.
-      */}
       <section className="bg-soft py-20 text-[#190b35]">
         <div className="container-px mx-auto max-w-3xl text-center">
-          <div className="rounded-[1.5rem] border border-dashed border-violet/30 bg-white/50 p-8 shadow-sm">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Awaiting Review</p>
-            <h2 className="mt-4 text-2xl font-black">Bottom Section Copy Pending Bob Confirmation</h2>
+          <div className="rounded-[2rem] border border-violet/14 bg-white p-10 shadow-lg">
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Enterprise Systems</p>
+            <h2 className="mt-4 text-3xl font-black">Tailored for your business ecosystem.</h2>
             <p className="mt-4 text-sm leading-relaxed text-[#3d3157]/70">
-              The detailed product showcase sections are temporarily hidden and marked as pending Bob's confirmation. Once the approved copy is confirmed, the visual sections will be re-enabled.
+              BEST Financial Technologies designs custom payment solutions tailored to your unique operations. Whether you are building card programs, e-wallets, giving platforms, or POS solutions, our team delivers high-compliance integrations designed to scale.
             </p>
+            <div className="mt-8 flex justify-center">
+              <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                Let’s Connect <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

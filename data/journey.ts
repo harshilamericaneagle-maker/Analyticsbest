@@ -50,9 +50,9 @@ export const journey: JourneyMilestone[] = [
   },
   {
     year: "2021",
-    title: "Dub Hub e-wallet",
+    title: "DubHub E-Wallet",
     tagline: "Digital wallet infrastructure for skilled games.",
-    copy: "Created Dub Hub LLC to operate an e-wallet payment solution for the skilled games industry.",
+    copy: "Created DubHub LLC to operate an e-wallet payment solution for the skilled games industry.",
     accent: "#2dd4bf",
     glow: "rgba(45, 212, 191, 0.38)",
     icon: LayoutDashboard
