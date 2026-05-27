@@ -13,7 +13,7 @@ type BrandLogoProps = {
 
 export function BrandLogo({ className, size = 44, showLabel = false }: BrandLogoProps) {
   if (showLabel) {
-    const height = Math.max(38, size);
+    const height = Math.max(42, size);
     const width = Math.round(height * 2.55);
 
     return (
@@ -24,7 +24,7 @@ export function BrandLogo({ className, size = 44, showLabel = false }: BrandLogo
           width={width}
           height={height}
           priority
-          className="h-[38px] w-auto max-w-full object-contain object-left sm:h-[44px]"
+          className="h-[42px] w-auto max-w-full object-contain object-left sm:h-[50px]"
         />
       </span>
     );

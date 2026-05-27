@@ -18,6 +18,9 @@ type ProductDetailLayoutProps = {
   steps?: Step[];
   footerNote?: string;
   topics?: string[];
+  isDraft?: boolean;
+  draftTitle?: string;
+  draftMessage?: string;
 };
 
 export function ProductDetailLayout({
@@ -29,11 +32,34 @@ export function ProductDetailLayout({
   highlights,
   steps,
   footerNote,
-  topics
+  topics,
+  isDraft = false,
+  draftTitle,
+  draftMessage
 }: ProductDetailLayoutProps) {
   return (
     <>
-      <BestPageShell eyebrow="Product" title={title} description={subtitle ?? description} />
+      <BestPageShell eyebrow={isDraft ? "Product Draft Framework" : "Product"} title={title} description={subtitle ?? description} />
+      {isDraft && (
+        <section className="bg-soft border-y border-violet/14 py-4">
+          <div className="container-px mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-sm font-bold text-[#190b35]">{draftTitle ?? "Wording Draft & Framework"}</p>
+                <p className="text-xs text-[#3d3157]/70">{draftMessage ?? "This page is marked as a placeholder awaiting final copy from Bob."}</p>
+              </div>
+            </div>
+            <span className="rounded-full border border-violet/32 bg-white px-3.5 py-1 text-xs font-black uppercase tracking-wider text-violet">
+              Draft Awaiting Review
+            </span>
+          </div>
+        </section>
+      )}
       {steps && steps.length > 0 ? (
         <section className="bg-soft py-16 text-[#190b35] sm:py-20">
           <div className="container-px mx-auto max-w-7xl">

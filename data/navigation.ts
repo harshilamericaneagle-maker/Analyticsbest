@@ -24,13 +24,7 @@ export const navigation = {
       icon: UserRoundCheck
     },
     {
-      title: "Trust & Innovation",
-      href: "/our-story#trust",
-      description: "Compliance-minded payment infrastructure built on speed and security.",
-      icon: ShieldCheck
-    },
-    {
-      title: "Timeline / Company Journey",
+      title: "Timeline",
       href: "/our-story#timeline",
       description: "Explore the evolution of payment technology and the BEST road.",
       icon: Waypoints
@@ -62,5 +56,5 @@ export const navigation = {
       icon: BarChart3
     }
   ],
-  contact: [{ title: "Let's Connect!", href: "/contact", description: "Discuss your payment ecosystem with BEST.", icon: Waypoints }]
+  contact: [{ title: "Let's Connect", href: "/contact", description: "Discuss your payment ecosystem with BEST.", icon: Waypoints }]
 };

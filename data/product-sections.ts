@@ -13,7 +13,7 @@ export type ProductSection = {
 export const productSections: ProductSection[] = [
   {
     id: "custom-cards",
-    eyebrow: "Customizable Card Programs",
+    eyebrow: "Custom Card Programs",
     title: "Card Programs with Flexibility",
     description:
       "Launch branded prepaid and debit programs with configurable limits, card art, fulfillment workflows, and processor-ready APIs.",
@@ -27,7 +27,7 @@ export const productSections: ProductSection[] = [
     title: "Donations with Impact.",
     description:
       "Support recurring gifts, campaign pages, and donor-friendly checkout with reporting that keeps finance and fundraising aligned.",
-    href: "/products/donation-platforms",
+    href: "/products/custom-donation-platforms",
     cta: "Explore donation platforms",
     scene: "donations"
   },
@@ -36,8 +36,8 @@ export const productSections: ProductSection[] = [
     eyebrow: "DubHub E-Wallet",
     title: "A minimalist wallet with power",
     description:
-      "Create virtual cards on the fly, send and receive funds, and link accounts instantly for web or wallet applications.",
-    href: "/products/digital-wallets",
+      "Create virtual cards on the fly, send and receive funds, and link accounts instantly for web or wallet platforms.",
+    href: "/products/dubhub-ewallet",
     cta: "Explore DubHub E-Wallet",
     scene: "wallet"
   },

@@ -109,11 +109,11 @@ export default function OurStoryPage() {
                 </div>
                 <div className="mt-5 text-center sm:text-left">
                   <h3 className="text-2xl font-black">Bob Frimet, CAMS</h3>
-                  <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">Founder & Managing Director</p>
+                  <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">CEO, BEST Financial Technologies</p>
                   
                   <div className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
-                    <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-violet">
-                      Certified Anti-Money Laundering Specialist
+                    <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-violet">
+                      CAMS Certified since 2005
                     </span>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function OurStoryPage() {
                 <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Leadership</p>
                 <h2 className="mt-3 heading-section">Decades of Payment Operations Leadership</h2>
                 <p className="mt-4 text-body">
-                  With over 40 years of hands-on experience, Bob Frimet, CAMS, has been a visionary driver in transition architectures — transforming cash workflows into robust digital payment networks.
+                  Bob Frimet, CAMS, is the CEO of BEST Financial Technologies. A certified compliance specialist since 2005, Bob has led transition architectures—transforming complex cash workflows and MSB/payment operations into robust, compliance-first digital payment networks. His leadership spans card program management, digital wallets, and secure payments infrastructure.
                 </p>
               </div>
 
@@ -156,7 +156,7 @@ export default function OurStoryPage() {
                 
                 <div className="rounded-2xl border border-violet/14 bg-white p-5 shadow-[0_4px_24px_rgba(124,58,237,0.03)]">
                   <Award className="h-6 w-6 text-violet" />
-                  <h4 className="mt-3 text-base font-black">40+ Years Payment Expertise</h4>
+                  <h4 className="mt-3 text-base font-black">Decades of Payment Experience</h4>
                   <p className="mt-2 text-xs leading-6 text-[#3d3157]/70">
                     Extensive experience across money orders, issuing processors, prepaid cards, and automated billing solutions.
                   </p>
@@ -180,57 +180,6 @@ export default function OurStoryPage() {
 
             </motion.div>
 
-          </div>
-        </div>
-      </section>
-
-      {/* Trust & Innovation Credibility Section */}
-      <section id="trust" className="bg-white border-y border-violet/14 py-20 text-[#190b35] sm:py-24 scroll-mt-20">
-        <div className="container-px mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center mb-16">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Core Values</p>
-            <h2 className="mt-3 heading-section">Compliance-First Architecture</h2>
-            <p className="mt-4 text-body">
-              Every card, wallet, donation, and reporting flow we design is backed by decades of audit experience, AML governance, and bank compliance frameworks.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Proven Experience",
-                desc: "We bring four decades of physical money-service and digital processing knowledge to card programs, POS grids, and wallet terminals.",
-                icon: Award
-              },
-              {
-                title: "CAMS Verified Governance",
-                desc: "Led by certified BSA/AML compliance specialists. KYC, regulatory auditing, and risk management systems are built into the core.",
-                icon: ShieldCheck
-              },
-              {
-                title: "Scale & Convergence",
-                desc: "Helps SaaS platforms, nonprofits, and retailers converge disparate financial tools into a single, cohesive, high-performance API ecosystem.",
-                icon: Sparkles
-              }
-            ].map((value, i) => {
-              const Icon = value.icon;
-              return (
-                <motion.div 
-                  key={value.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="rounded-[1.5rem] border border-violet/14 bg-soft p-8 transition-all hover:border-violet/24"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet/10 text-violet">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-5 text-xl font-black">{value.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#3d3157]/[0.78]">{value.desc}</p>
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </section>

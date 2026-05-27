@@ -6,9 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 
 /** Add slide PNGs to public/images/hero-slides/ with these filenames */
 export const HERO_SLIDES = [
-  { src: "/images/hero-slides/dubhub-wallet.png", alt: "Dubhub Wallet — smart wallet, instant access" },
+  { src: "/images/hero-slides/dubhub-wallet.png", alt: "DubHub E-Wallet — A simple easy to use wallet for receiving & Sending funds with power" },
   { src: "/images/hero-slides/customize-card.png", alt: "Customize Card — design cards your way" },
-  { src: "/images/hero-slides/donation-platform.png", alt: "Donation Platform — give with impact" }
+  { src: "/images/hero-slides/donation-platform.png", alt: "Custom Donation Platforms — Donations with Impact." }
 ] as const;
 
 const SLIDE_INTERVAL_MS = 5000;

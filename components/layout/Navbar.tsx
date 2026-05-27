@@ -9,7 +9,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { navigation } from "@/data/navigation";
 
-type MenuKey = "whoWeAre" | "products" | null;
+type MenuKey = "whoWeAre" | null;
 
 type MenuPosition = { top: number; right: number };
 
@@ -22,10 +22,10 @@ export function Navbar() {
       <header className="fixed left-0 top-0 z-[200] w-full overflow-visible border-b border-violet/10 bg-white/20 text-[#190b35] backdrop-blur-xl">
         <nav className="container-px relative mx-auto flex h-20 max-w-7xl items-center justify-between overflow-visible">
           <Link href="/" className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full">
-            <BrandLogo size={44} showLabel />
+            <BrandLogo size={50} showLabel />
           </Link>
 
-          <div className="hidden items-center gap-1 overflow-visible lg:flex">
+          <div className="hidden items-center gap-2 overflow-visible lg:flex">
             <NavDropdown
               label="Who We Are"
               href="/our-story"
@@ -36,21 +36,11 @@ export function Navbar() {
               ctaHref="/our-story"
               ctaText="Read our story"
             />
-            <NavDropdown
-              label="Products"
-              href="/products"
-              menuKey="products"
-              activeMenu={activeMenu}
-              setActiveMenu={setActiveMenu}
-              items={navigation.products}
-              ctaHref="/products"
-              ctaText="View all products"
-            />
             <Link
               href="/contact"
-              className="focus-ring rounded-full px-4 py-2 text-sm font-bold text-[#190b35]/75 transition hover:bg-violet/8 hover:text-[#190b35]"
+              className="focus-ring rounded-full px-5 py-2 text-sm font-bold text-[#190b35]/80 transition hover:bg-violet/8 hover:text-violet"
             >
-              Let&apos;s Connect!
+              Let&apos;s Connect
             </Link>
           </div>
 

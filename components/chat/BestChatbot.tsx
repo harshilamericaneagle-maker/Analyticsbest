@@ -57,7 +57,7 @@ export function BestChatbot() {
                   </Link>
                 ))}
               </div>
-              <p className="text-[11px] text-[#3d3157]/50">Demo assistant — full AI integration can be added later.</p>
+              <p className="text-[11px] text-[#3d3157]/50">Navigation helper (Simple layout). Full AI chatbot capability is future scope.</p>
             </div>
           </motion.div>
         ) : null}

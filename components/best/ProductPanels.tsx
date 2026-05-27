@@ -117,6 +117,27 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         />
 
         <div className="relative flex flex-1 flex-col">
+          {/* Monzo-Style Top-Right Circular Arrow Icon */}
+          <div className="absolute right-0 top-0 z-20">
+            <motion.div
+              variants={{
+                rest: { scale: 1, backgroundColor: "rgba(124, 58, 237, 0.08)", color: "rgb(124, 58, 237)", borderColor: "rgba(124, 58, 237, 0.15)" },
+                hover: { scale: 1.1, backgroundColor: "rgb(124, 58, 237)", color: "rgb(255, 255, 255)", borderColor: "rgb(124, 58, 237)", transition: { type: "spring", stiffness: 300, damping: 20 } }
+              }}
+              className="flex h-10 w-10 items-center justify-center rounded-full border text-violet transition-colors duration-200"
+            >
+              <motion.span
+                variants={{
+                  rest: { rotate: 0 },
+                  hover: { rotate: -45, transition: { duration: 0.25, ease: "easeOut" } }
+                }}
+                className="flex items-center justify-center"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </motion.span>
+            </motion.div>
+          </div>
+
           <ProductPanelVisual visual={panel.visual} />
 
           <motion.div variants={contentVariants} className="relative mt-auto">
