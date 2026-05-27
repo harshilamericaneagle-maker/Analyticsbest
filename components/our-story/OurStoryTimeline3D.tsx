@@ -220,24 +220,7 @@ export function OurStoryTimeline3D() {
       style={{ backgroundColor: CHRONO.bg }}
       aria-labelledby="our-story-timeline-heading"
     >
-      {/* Coral header bar — ChronoFlo style */}
-      <div
-        className="relative z-20 flex items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
-        style={{ backgroundColor: CHRONO.accent }}
-      >
-        <div className="min-w-0">
-          <p className="truncate font-heading text-sm font-black uppercase tracking-wide text-white sm:text-base">
-            {ourStoryTimelineHeadline}
-          </p>
-          <p className="hidden truncate text-xs text-white/80 sm:block">BEST Financial Technologies — Our Story</p>
-        </div>
-        <nav className="flex shrink-0 items-center gap-3 text-white/90" aria-label="Timeline tools">
-          <span className="hidden text-xs font-semibold sm:inline">Explore timeline</span>
-          <TreePine className="h-4 w-4 opacity-80" aria-hidden />
-          <BarChart3 className="h-4 w-4 opacity-80" aria-hidden />
-          <Menu className="h-4 w-4 opacity-80" aria-hidden />
-        </nav>
-      </div>
+
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
