@@ -22,6 +22,7 @@ import { BestPageShell } from "@/components/best/PageShell";
 import { site } from "@/data/site";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { twMerge } from "tailwind-merge";
+import { OurStoryTimeline3D } from "@/components/our-story/OurStoryTimeline3D";
 
 const milestones = [
   {
@@ -187,108 +188,8 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {/* Interactive Glowing Timeline/Journey Section */}
-      <section id="timeline" className="bg-soft py-20 text-[#190b35] sm:py-24 scroll-mt-20 overflow-hidden">
-        <div className="container-px mx-auto max-w-7xl relative">
-          
-          <div className="mx-auto max-w-3xl text-center mb-20">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Company Timeline</p>
-            <h2 className="mt-3 heading-section">Our Journey of Payment Innovation</h2>
-            <p className="mt-4 text-body">
-              A payment journey shaped by experience and innovation. Evolving from payment operations to modern fintech ecosystems.
-            </p>
-          </div>
-
-          <div className="relative">
-            {/* Timeline Progress Center Line - Glowing progress indicator */}
-            <div className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-violet/14 rounded-full overflow-hidden">
-              <motion.div 
-                className="w-full bg-gradient-to-b from-violet to-purple-600 rounded-full shadow-[0_0_15px_rgba(124,58,237,0.65)] origin-top h-full"
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
-              />
-            </div>
-
-            {/* Timeline Milestones Cards */}
-            <div className="space-y-12 lg:space-y-16">
-              {milestones.map((milestone, index) => {
-                const Icon = milestone.icon;
-                const isEven = index % 2 === 0;
-
-                return (
-                  <div key={milestone.year} className="relative grid gap-8 lg:grid-cols-2 items-center">
-                    
-                    {/* Glowing Node Dot in Center Line */}
-                    <div className="absolute left-4 lg:left-1/2 top-6 -translate-x-1/2 z-10">
-                      <motion.div 
-                        initial={{ scale: 0.5, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true, margin: "-80px" }}
-                        transition={{ duration: 0.45, delay: 0.1 }}
-                        className="flex h-7 w-7 items-center justify-center rounded-full border-4 border-white bg-violet shadow-[0_0_12px_rgba(124,58,237,0.8)]"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                      </motion.div>
-                    </div>
-
-                    {/* Milestone Card Content */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: isEven ? -40 : 40 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: "-100px" }}
-                      transition={{ duration: 0.65, ease: "easeOut" }}
-                      className={twMerge(
-                        "relative pl-12 lg:pl-0 lg:max-w-[500px]",
-                        isEven ? "lg:mr-auto lg:text-right lg:pr-10 lg:pl-0" : "lg:ml-auto lg:col-start-2 lg:pl-10"
-                      )}
-                    >
-                      <div className="group relative rounded-[2rem] border border-violet/14 bg-white p-8 shadow-[0_12px_40px_rgba(124,58,237,0.04)] transition-all duration-300 hover:border-violet/24 hover:shadow-[0_20px_50px_rgba(124,58,237,0.08)]">
-                        
-                        {/* Milestone card header */}
-                        <div className={twMerge(
-                          "flex items-center gap-4 mb-4",
-                          isEven ? "lg:flex-row-reverse" : ""
-                        )}>
-                          <span className={twMerge(
-                            "flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md bg-gradient-to-br shrink-0",
-                            milestone.accent
-                          )}>
-                            <Icon className="h-6 w-6" />
-                          </span>
-                          <div>
-                            <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
-                              {milestone.subtitle}
-                            </span>
-                            <h3 className="text-xl font-black text-[#190b35] mt-0.5">{milestone.title}</h3>
-                          </div>
-                        </div>
-
-                        {/* Milestone card body */}
-                        <p className="text-sm leading-7 text-[#3d3157]/[0.78]">
-                          {milestone.copy}
-                        </p>
-
-                        {/* Card Year Floating Label */}
-                        <span className={twMerge(
-                          "absolute top-6 text-3xl font-black tabular-nums text-violet/10 select-none",
-                          isEven ? "left-8" : "right-8"
-                        )}>
-                          {milestone.year}
-                        </span>
-
-                      </div>
-                    </motion.div>
-
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </div>
-      </section>
+      {/* Interactive 3D ChronoFlo Timeline Section */}
+      <OurStoryTimeline3D />
 
       {/* Bottom CTA Let's Connect */}
       <section className="bg-white border-t border-violet/14 py-20 text-[#190b35] text-center">
