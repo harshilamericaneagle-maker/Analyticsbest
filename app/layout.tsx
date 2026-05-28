@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
-import { BestChatbot } from "@/components/chat/BestChatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { NewTabLinks } from "@/components/best/NewTabLinks";
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main className="relative isolate">{children}</main>
         <Footer />
-        <BestChatbot />
       </body>
     </html>
   );

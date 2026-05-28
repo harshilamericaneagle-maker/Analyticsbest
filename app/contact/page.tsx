@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ClipboardList, Mail, CalendarClock, CheckCircle2, AlertTriangle, ArrowDown } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { ContactTrustSection } from "@/components/contact/ContactTrustSection";
 import { site } from "@/data/site";
 import { SURVEY_EMBED_URL } from "@/components/chat/BestChatbot";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
@@ -184,9 +183,6 @@ export default function ContactPage() {
 
         </div>
       </section>
-
-      {/* Trust & Credibility Section */}
-      <ContactTrustSection />
     </>
   );
 }
