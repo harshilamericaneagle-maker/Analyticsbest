@@ -14,6 +14,5 @@ export const footerProductLinks = [
 ];
 
 export const footerContactLinks = [
-  { title: "Contact BEST", href: "/contact" },
-  { title: "Open Contact Form", href: "/contact#client-intake" }
+  { title: "Contact BEST", href: "/contact" }
 ];
