@@ -2,6 +2,7 @@
 
 import { BarChart3, Layers3, ShieldCheck, Workflow } from "lucide-react";
 import { motion } from "framer-motion";
+import { bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const topics = [
   {
@@ -28,8 +29,8 @@ const topics = [
 
 export function ContactTrustSection() {
   return (
-    <section className="bg-soft py-16 text-[#190b35] sm:py-20">
-      <div className="container-px mx-auto max-w-7xl">
+    <section className={`${bandSectionBase} ${bandLight} pb-16 text-[#190b35] sm:pb-20 ${bandTopPad}`}>
+      <div className={bandContentWrap}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
