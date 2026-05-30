@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-violet/14 bg-soft-muted text-[#190b35]">
+    <footer className="bg-soft-muted text-[#190b35]">
       <div className="container-px mx-auto max-w-7xl py-14">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           {/* Column 1: BEST brand and description */}
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
         
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-violet/14 pt-6 text-xs text-[#3d3157]/[0.50] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#190b35]/[0.08] pt-6 text-xs text-[#3d3157]/[0.50] sm:flex-row sm:items-center sm:justify-between">
           <p>Copyright 2026 BEST Financial Technologies. All rights reserved.</p>
           <p>Custom cards. Wallets. Donations. POS reporting. Compliance-minded payment infrastructure.</p>
         </div>

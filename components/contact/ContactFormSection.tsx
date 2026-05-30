@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 
 export function ContactFormSection() {
   return (
-    <section id="contact-form" className="scroll-mt-[calc(var(--header-height)+1rem)] border-t border-violet/10 bg-soft-muted py-16 text-[#190b35] sm:py-20">
+    <section id="contact-form" className="scroll-mt-[calc(var(--header-height)+1rem)] bg-soft-muted py-16 text-[#190b35] sm:py-20">
       <div className="container-px mx-auto max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

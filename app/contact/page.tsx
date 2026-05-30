@@ -45,7 +45,7 @@ export default function ContactPage() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative mt-12 overflow-hidden rounded-[2.5rem] border border-violet/16 bg-white p-6 shadow-[0_28px_80px_rgba(124,58,237,0.14)] backdrop-blur-xl sm:p-10"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-violet/10 pb-5 mb-6 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#190b35]/[0.06] pb-5 mb-6 gap-4">
               <div>
                 <span className="rounded-full bg-violet/8 border border-violet/16 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-violet">
                   Primary Pathway
@@ -99,7 +99,7 @@ export default function ContactPage() {
             )}
 
             {/* Bottom Form Actions inside the Survey Card */}
-            <div className="mt-8 border-t border-violet/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="mt-8 border-t border-[#190b35]/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-xs text-[#3d3157]/60 text-center sm:text-left">
                 Prefer to write us a direct message instead of completing the survey?
               </p>
@@ -166,7 +166,7 @@ export default function ContactPage() {
                 className="overflow-hidden"
               >
                 <div className="rounded-[2.5rem] border border-violet/16 bg-white p-6 shadow-[0_28px_80px_rgba(124,58,237,0.1)] sm:p-10">
-                  <div className="border-b border-violet/10 pb-4 mb-6">
+                  <div className="border-b border-[#190b35]/[0.06] pb-4 mb-6">
                     <span className="rounded-full bg-violet/8 border border-violet/16 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-violet">
                       Fallback Form
                     </span>

@@ -41,7 +41,7 @@ export function ProductDetailLayout({
     <>
       <BestPageShell eyebrow={isDraft ? "Product Draft Framework" : "Product"} title={title} description={subtitle ?? description} />
       {isDraft && (
-        <section className="bg-soft border-y border-violet/14 py-4">
+        <section className="bg-soft py-4">
           <div className="container-px mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">

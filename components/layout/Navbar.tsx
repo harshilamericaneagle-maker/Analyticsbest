@@ -19,7 +19,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed left-0 top-0 z-[200] w-full overflow-visible border-b border-violet/10 bg-white/20 text-[#190b35] backdrop-blur-xl">
+      <header className="fixed left-0 top-0 z-[200] w-full overflow-visible bg-white/20 text-[#190b35] backdrop-blur-xl">
         <nav className="container-px relative mx-auto flex h-20 max-w-7xl items-center justify-between overflow-visible">
           <Link href="/" className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full">
             <BrandLogo size={50} showLabel />

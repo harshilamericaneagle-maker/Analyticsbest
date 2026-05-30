@@ -195,7 +195,7 @@ export default function OurStoryPage() {
       </section>
 
       {/* Who We Work With Section */}
-      <section className="bg-white border-t border-violet/14 py-16 text-[#190b35]">
+      <section className="bg-white py-16 text-[#190b35]">
         <div className="container-px mx-auto max-w-7xl">
           <div className="text-center mb-12">
             <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Integrations & Trust</p>
@@ -432,7 +432,7 @@ export default function OurStoryPage() {
       </section>
 
       {/* Bottom CTA Let's Connect */}
-      <section className="bg-white border-t border-violet/14 py-20 text-[#190b35] text-center">
+      <section className="bg-white py-20 text-[#190b35] text-center">
         <div className="container-px mx-auto max-w-4xl">
           <h2 className="heading-section">Partner with BEST Technologies</h2>
           <p className="mt-4 text-body max-w-2xl mx-auto">

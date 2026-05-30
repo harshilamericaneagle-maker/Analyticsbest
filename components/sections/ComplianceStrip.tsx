@@ -10,14 +10,14 @@ export function ComplianceStrip() {
   ];
 
   return (
-    <section className="border-y border-violet/14 bg-soft py-8">
+    <section className="bg-soft py-8">
       <div className="container-px mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3">
         {items.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              className="inline-flex items-center gap-2 rounded-full border border-violet/14 bg-white px-4 py-2 text-sm font-black text-[#190b35]"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white px-4 py-2 text-sm font-black text-[#190b35]"
             >
               <Icon className="h-4 w-4 text-violet" />
               {item.title}

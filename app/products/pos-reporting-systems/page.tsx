@@ -170,7 +170,7 @@ export default function Page() {
               </div>
 
               {/* Framework metadata summary box */}
-              <div className="mt-6 border-t border-violet/14 pt-4">
+              <div className="mt-6 border-t border-[#190b35]/[0.08] pt-4">
                 <p className="text-xs font-black uppercase tracking-wider text-violet">Interactive Mockup Highlights</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-[#3d3157]/[0.78]">
                   <div className="flex items-center gap-2">
@@ -199,7 +199,7 @@ export default function Page() {
       </section>
 
       {/* Reporting & Operational Workflows Section */}
-      <section className="bg-soft py-16 text-[#190b35] sm:py-20 border-t border-violet/14">
+      <section className="bg-soft py-16 text-[#190b35] sm:py-20">
         <div className="container-px mx-auto max-w-7xl">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Workflows & Intelligence</p>

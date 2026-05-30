@@ -32,7 +32,7 @@ export function BestChatbot() {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             className="pointer-events-auto mb-3 w-[min(100vw-2rem,22rem)] overflow-hidden rounded-[1.5rem] border border-violet/16 bg-white/95 shadow-[0_24px_60px_rgba(124,58,237,0.2)] backdrop-blur-xl"
           >
-            <div className="flex items-center justify-between border-b border-violet/10 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-[#190b35]/[0.06] px-4 py-3">
               <p className="text-sm font-black text-[#190b35]">Payment Program Assistant</p>
               <button
                 type="button"
