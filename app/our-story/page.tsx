@@ -208,7 +208,7 @@ export default function OurStoryPage() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-5 sm:gap-12 items-center justify-items-center mt-12">
             {/* FIS */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
-              <svg viewBox="0 0 100 40" className="h-18 w-auto fill-none">
+              <svg viewBox="0 0 100 40" className="h-16 w-auto fill-none">
                 {/* Stylized arced dots above FIS logo */}
                 <circle cx="34" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
                 <circle cx="42" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
@@ -226,7 +226,7 @@ export default function OurStoryPage() {
 
             {/* Plaid */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
-              <svg viewBox="0 0 120 40" className="h-14 w-auto">
+              <svg viewBox="0 0 120 40" className="h-12 w-auto">
                 {/* Clean Plaid geometry with explicit fill */}
                 <path d="M 0 20 L 8 12 L 16 20 L 8 28 Z M 10 10 L 18 2 L 26 10 L 18 18 Z M 10 30 L 18 22 L 26 30 L 18 38 Z M 20 20 L 28 12 L 36 20 L 28 28 Z" fill="#000000" />
                 <text x="44" y="27" fontSize="18" fontWeight="900" letterSpacing="0.05em" fontFamily="Inter, sans-serif" fill="#000000">PLAID</text>
@@ -235,7 +235,7 @@ export default function OurStoryPage() {
 
             {/* Mastercard */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
-              <svg viewBox="0 0 120 40" className="h-16 w-auto">
+              <svg viewBox="0 0 120 40" className="h-14 w-auto">
                 {/* Precise Mastercard brand circles with high-fidelity blending */}
                 <circle cx="16" cy="20" r="11" fill="#EB001B" />
                 <circle cx="30" cy="20" r="11" fill="#F79E1B" fillOpacity="0.85" />
@@ -245,8 +245,8 @@ export default function OurStoryPage() {
 
             {/* Thomson Reuters */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
-              <svg viewBox="0 0 160 40" className="h-15 w-auto">
-                {/* Mathematically precise 24-dot Fermat spiral logo - pre-calculated static coordinates to prevent hydration mismatch */}
+              <svg viewBox="0 0 160 40" className="h-14 w-auto">
+                {/* Mathematically precise 24-dot Fermat spiral logo with explicit fill */}
                 <g fill="#FF8000">
                   {/* Inner Ring (r=4.5) */}
                   <circle cx="24.50" cy="20.00" r="1.4" />
@@ -287,7 +287,7 @@ export default function OurStoryPage() {
 
             {/* Persona */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
-              <svg viewBox="0 0 120 40" className="h-14 w-auto">
+              <svg viewBox="0 0 120 40" className="h-12 w-auto">
                 {/* High-definition Persona identity glyph */}
                 <g stroke="#2D44E7" strokeWidth="3.2" strokeLinecap="round">
                   {/* Centered Asterisk Structure */}
