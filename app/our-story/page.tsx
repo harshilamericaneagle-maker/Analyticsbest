@@ -263,12 +263,20 @@ export default function OurStoryPage() {
                       )}
                     >
                       <div className="group relative overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-[0_12px_40px_rgba(124,58,237,0.04)] transition-all duration-300 hover:border-violet/24 hover:shadow-[0_20px_50px_rgba(124,58,237,0.08)] hover:-translate-y-1.5">
+                        {/* Card Year Floating Watermark in Background - Stacked under text (DOM-first + z-0) */}
+                        <span className={twMerge(
+                          "absolute top-4 text-6xl font-black tracking-tighter tabular-nums text-violet select-none opacity-[0.06] transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1 group-hover:opacity-[0.14] z-0",
+                          isEven ? "md:left-8 md:right-auto right-8" : "right-8"
+                        )}>
+                          {milestone.year}
+                        </span>
+
                         {/* Sweeping skewed diagonal gloss reflection overlay on hover */}
                         <div className="pointer-events-none absolute -inset-y-0 -left-[100%] w-[50%] skew-x-12 bg-gradient-to-r from-transparent via-violet/15 to-transparent transition-all duration-1000 group-hover:left-[150%]" />
                         
                         {/* Milestone card header */}
                         <div className={twMerge(
-                          "flex items-center gap-4 mb-4",
+                          "flex items-center gap-4 mb-4 relative z-10",
                           isEven ? "md:flex-row-reverse" : ""
                         )}>
                           <span className={twMerge(
@@ -277,15 +285,10 @@ export default function OurStoryPage() {
                           )}>
                             <Icon className="h-6 w-6" />
                           </span>
-                          <div className="flex flex-col">
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
-                                {milestone.subtitle}
-                              </span>
-                              <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-2 py-0.5 text-[10px] font-black text-violet select-none">
-                                {milestone.year}
-                              </span>
-                            </div>
+                          <div>
+                            <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
+                              {milestone.subtitle}
+                            </span>
                             <h3 className="text-xl font-black text-[#190b35] mt-0.5">{milestone.title}</h3>
                           </div>
                         </div>
@@ -294,15 +297,6 @@ export default function OurStoryPage() {
                         <p className="text-sm leading-7 text-[#3d3157]/[0.78] relative z-10">
                           {milestone.copy}
                         </p>
-
-                        {/* Card Year Floating Label - Made bolder and popping on hover */}
-                        <span className={twMerge(
-                          "absolute top-4 text-6xl font-black tracking-tighter tabular-nums text-violet/12 select-none transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1 group-hover:text-violet/20 z-0",
-                          isEven ? "md:left-8 md:right-auto right-8" : "right-8"
-                        )}>
-                          {milestone.year}
-                        </span>
-
                       </div>
                     </motion.div>
 
