@@ -205,7 +205,7 @@ export default function OurStoryPage() {
             </p>
           </div>
           
-          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:grid-cols-5 items-center justify-items-center mt-12">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-5 sm:gap-12 items-center justify-items-center mt-12">
             {/* FIS */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
               <svg viewBox="0 0 100 40" className="h-18 w-auto text-[#00BE2C] fill-none stroke-current" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
