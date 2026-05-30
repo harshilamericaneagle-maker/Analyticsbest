@@ -115,6 +115,7 @@ export default function OurStoryPage() {
                     sizes="(max-w-md) 100vw, 400px"
                     className="object-cover transition-transform duration-500 group-hover:scale-102"
                     priority
+                    unoptimized
                   />
                 </div>
                 <div className="mt-5 text-center sm:text-left">

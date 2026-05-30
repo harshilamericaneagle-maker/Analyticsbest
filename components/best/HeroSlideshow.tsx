@@ -1,75 +1,108 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const HERO_SLIDES = [
-  { src: "/images/hero-slides/dubhub-wallet.png", alt: "DubHub E-Wallet — A simple easy to use wallet for receiving & Sending funds with power" },
-  { src: "/images/hero-slides/customize-card.png", alt: "Customize Card — design cards your way" },
-  { src: "/images/hero-slides/donation-platform.png", alt: "Custom Donation Platform — Donations with Impact." }
+  { src: "/images/hero-slides/dubhub-wallet.png",     alt: "DubHub E-Wallet — send & receive funds with ease" },
+  { src: "/images/hero-slides/customize-card.png",    alt: "Customize Card — design cards your way" },
+  { src: "/images/hero-slides/donation-platform.png", alt: "Custom Donation Platform — donations with impact" },
 ] as const;
 
 const SLIDE_INTERVAL_MS = 5000;
 
+// Smooth ease-out cubic bezier — feels like a premium slider, not a swipe
+const SLIDE_TRANSITION = {
+  x:       { duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] as const },
+  opacity: { duration: 0.35, ease: "easeOut" as const },
+};
+
 export function HeroSlideshow() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1); // 1 for right-to-left (next), -1 for left-to-right (prev)
+  const [direction,   setDirection]   = useState<1 | -1>(1);
+  const [isHovered,   setIsHovered]   = useState(false);
+  const [progress,    setProgress]    = useState(0);
+  const startTimeRef = useRef<number>(Date.now());
+  const rafRef       = useRef<number>(0);
 
+  /* ── Smooth progress bar via rAF ── */
   useEffect(() => {
-    const timer = setInterval(() => {
-      setDirection(1);
-      setActiveIndex((current) => (current + 1) % HERO_SLIDES.length);
-    }, SLIDE_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, []);
+    const tick = () => {
+      if (!isHovered) {
+        const elapsed = Date.now() - startTimeRef.current;
+        setProgress(Math.min(elapsed / SLIDE_INTERVAL_MS, 1));
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [isHovered]);
 
-  const handleDotClick = (index: number) => {
+  /* ── Auto-advance ── */
+  useEffect(() => {
+    if (isHovered) return;
+    const id = setInterval(() => {
+      setDirection(1);
+      setActiveIndex((c) => (c + 1) % HERO_SLIDES.length);
+      setProgress(0);
+      startTimeRef.current = Date.now();
+    }, SLIDE_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [isHovered]);
+
+  const goTo = (index: number) => {
     if (index === activeIndex) return;
     setDirection(index > activeIndex ? 1 : -1);
     setActiveIndex(index);
-  };
-
-  // Slide translation variants
-  const slideVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? "100%" : "-100%",
-      opacity: 0
-    }),
-    center: {
-      x: 0,
-      opacity: 1
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? "-100%" : "100%",
-      opacity: 0
-    })
+    setProgress(0);
+    startTimeRef.current = Date.now();
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-xl min-w-0 lg:max-w-none">
+    <div
+      className="relative mx-auto w-full max-w-xl min-w-0 lg:max-w-none"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div className="relative overflow-hidden rounded-[2rem] border border-violet/20 bg-[#060b1a] shadow-glow">
-        {/* Container is set to an exact 3:2 aspect ratio matching the mockup dimensions (1536x1024) */}
+
+        {/* ── Pause pill ── */}
+        <motion.div
+          initial={false}
+          animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -8 }}
+          transition={{ duration: 0.22 }}
+          className="pointer-events-none absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-full bg-black/50 backdrop-blur-md px-3 py-1 select-none"
+        >
+          <span className="flex gap-[3px]">
+            <span className="h-3 w-[2px] rounded-full bg-white/80" />
+            <span className="h-3 w-[2px] rounded-full bg-white/80" />
+          </span>
+          <span className="text-[10px] font-black uppercase tracking-wider text-white/60">Paused</span>
+        </motion.div>
+
+        {/* ── Slide viewport (clips overflow) ── */}
         <div className="relative aspect-[3/2] w-full overflow-hidden">
-          <AnimatePresence initial={false} custom={direction}>
+          <AnimatePresence initial={false} custom={direction} mode="popLayout">
             <motion.div
               key={activeIndex}
               custom={direction}
-              variants={slideVariants}
+              variants={{
+                enter: (dir: number) => ({ x: dir > 0 ? "100%" : "-100%", opacity: 0.6 }),
+                center: { x: 0, opacity: 1 },
+                exit:  (dir: number) => ({ x: dir > 0 ? "-100%" : "100%",  opacity: 0.6 }),
+              }}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{
-                x: { type: "spring", stiffness: 300, damping: 30 },
-                opacity: { duration: 0.5 }
-              }}
+              transition={SLIDE_TRANSITION}
               className="absolute inset-0 w-full h-full"
             >
               <Image
                 src={HERO_SLIDES[activeIndex].src}
                 alt={HERO_SLIDES[activeIndex].alt}
                 fill
-                priority={true}
+                priority={activeIndex === 0}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />
@@ -77,24 +110,38 @@ export function HeroSlideshow() {
           </AnimatePresence>
         </div>
 
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 z-20" aria-label="Slide indicators">
-          {HERO_SLIDES.map((item, index) => (
-            <button
-              key={item.src}
-              type="button"
-              aria-label={`Go to slide ${index + 1}`}
-              aria-current={index === activeIndex}
-              onClick={() => handleDotClick(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === activeIndex ? "w-8 bg-violet" : "w-2 bg-white/40 hover:bg-violet/70"
-              }`}
-            />
-          ))}
+        {/* ── Progress-pill dots ── */}
+        <div
+          className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
+          aria-label="Slide indicators"
+        >
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={isActive}
+                onClick={() => goTo(index)}
+                className={`relative overflow-hidden rounded-full transition-all duration-300 ${
+                  isActive
+                    ? "h-2 w-14 bg-white/25"
+                    : "h-2 w-2  bg-white/35 hover:bg-violet/70"
+                }`}
+              >
+                {isActive && (
+                  <span
+                    className="absolute inset-y-0 left-0 rounded-full bg-violet"
+                    style={{ width: `${progress * 100}%`, transition: "none" }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
+
       </div>
     </div>
   );
 }
-
-
-

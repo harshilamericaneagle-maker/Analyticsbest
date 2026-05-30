@@ -13,17 +13,16 @@ type BrandLogoProps = {
 
 export function BrandLogo({ className, size = 44, showLabel = false }: BrandLogoProps) {
   if (showLabel) {
-    const height = Math.max(42, size);
-    const width = Math.round(height * 2.55);
-
     return (
       <span className={twMerge("inline-flex max-w-[min(100%,280px)] items-center sm:max-w-none", className)}>
+        {/* Full 1200×300 source PNG served unoptimized → always crisp on Retina & 4K */}
         <Image
           src={FULL_LOGO_SRC}
           alt="BEST Financial Technologies"
-          width={width}
-          height={height}
+          width={1200}
+          height={300}
           priority
+          unoptimized
           className="h-[42px] w-auto max-w-full object-contain object-left sm:h-[50px]"
         />
       </span>
@@ -35,8 +34,10 @@ export function BrandLogo({ className, size = 44, showLabel = false }: BrandLogo
       <Image
         src={MARK_LOGO_SRC}
         alt="BEST Financial Technologies"
-        width={size}
-        height={size}
+        width={512}
+        height={512}
+        priority
+        unoptimized
         className="h-auto w-auto object-contain"
         style={{ width: size, height: size }}
       />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { 
   ArrowRight, 
@@ -47,6 +47,7 @@ const milestones = [
   {
     num: 1,
     title: "Card Program Launch",
+    shortTitle: "Launch",
     copy: "We help you launch your card program with ease and confidence.",
     icon: Flag,
     service: "Best Card Solutions Service",
@@ -55,6 +56,7 @@ const milestones = [
   {
     num: 2,
     title: "Issuing & Card Management",
+    shortTitle: "Issuing",
     copy: "Issue, manage, and control cards in real time.",
     icon: CreditCard,
     service: "Best Card Solutions Service",
@@ -63,14 +65,16 @@ const milestones = [
   {
     num: 3,
     title: "Seamless Integrations",
+    shortTitle: "Integrations",
     copy: "Connect effortlessly with technology platforms and third-party services.",
     icon: Puzzle,
     service: "Best Card Solutions Service",
-    delivery: "API Integration & Technology Partnerships"
+    delivery: "API Integration & Partnerships"
   },
   {
     num: 4,
     title: "Security & Compliance",
+    shortTitle: "Security",
     copy: "Built-in compliance, risk management, and fraud prevention.",
     icon: ShieldCheck,
     service: "Best Card Solutions Service",
@@ -79,23 +83,37 @@ const milestones = [
   {
     num: 5,
     title: "Data & Insights",
+    shortTitle: "Insights",
     copy: "Gain real-time insights to make smarter business decisions.",
     icon: BarChart3,
     service: "Best Card Solutions Service",
-    delivery: "Reporting & Business Intelligence"
+    delivery: "Reporting & Intelligence"
   },
   {
     num: 6,
     title: "Scale & Grow",
+    shortTitle: "Scale",
     copy: "Scale your program with a reliable partner by your side.",
     icon: Rocket,
     service: "Best Card Solutions Service",
-    delivery: "Ongoing Support & Program Growth"
+    delivery: "Ongoing Support & Growth"
   }
 ];
 
 export default function CustomCardProgramsPage() {
   const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+
+    const interval = setInterval(() => {
+      setActiveSlideIndex((prev) => (prev + 1) % milestones.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [isHovered, activeSlideIndex]);
 
   const toggleCategoryStatus = (id: string) => {
     setCategories((prev) =>
@@ -306,74 +324,157 @@ export default function CustomCardProgramsPage() {
 
         <div className="container-px mx-auto max-w-6xl relative z-10">
           
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="heading-section">Your Path to Card Program Launch</h2>
             <p className="mt-4 text-body">
               How BEST Financial Technologies partners with your organization through every milestone—delivering issuer compliance, custom processors, and scalable card networks.
             </p>
           </div>
 
-          {/* Timeline Tree Grid */}
-          <div className="relative pl-6 md:pl-16">
-            
-            {/* Central Vertical Connector Line */}
-            <div className="absolute left-6 md:left-16 top-10 bottom-10 w-[3px] -translate-x-1/2 bg-violet/20 rounded-full" />
+          {/* Horizontal Tab Track */}
+          <div className="flex border-b border-[#190b35]/[0.08] justify-start md:justify-center overflow-x-auto scrollbar-none max-w-4xl mx-auto w-full px-2 gap-1 md:gap-2">
+            {milestones.map((ms, index) => {
+              const isActive = activeSlideIndex === index;
 
-            {/* Milestones Cards Loop */}
-            <div className="space-y-8">
-              {milestones.map((ms) => {
-                const SpokeIcon = ms.icon;
-                
-                return (
-                  <div key={ms.num} className="relative flex items-start gap-6 md:gap-10">
-                    
-                    {/* Circle Spoke Indicator Node */}
-                    <div className="absolute left-0 md:left-0 top-6 -translate-x-1/2 z-10 select-none">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-violet text-white shadow-md transition-all duration-300 hover:scale-108 hover:shadow-lg">
-                        <SpokeIcon className="h-5 w-5" />
+              return (
+                <button
+                  key={ms.num}
+                  onClick={() => setActiveSlideIndex(index)}
+                  className={twMerge(
+                    "flex items-center gap-2 px-3 py-3 md:px-5 md:py-4 rounded-t-2xl font-black text-xs transition-all duration-300 relative outline-none whitespace-nowrap",
+                    isActive 
+                      ? "text-violet bg-white border-t border-x border-violet/14"
+                      : "text-[#3d3157]/50 hover:text-violet bg-transparent"
+                  )}
+                >
+                  <span className={twMerge(
+                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-black transition-colors",
+                    isActive ? "bg-violet text-white" : "bg-[#190b35]/5 text-[#3d3157]/70"
+                  )}>
+                    {ms.num}
+                  </span>
+                  <span className="hidden sm:inline font-bold tracking-tight">{ms.shortTitle}</span>
+                  {isActive && (
+                    <motion.div 
+                      layoutId="activeTabUnderline"
+                      className="absolute bottom-0 inset-x-0 h-[3px] bg-violet rounded-t-full"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Main Slide Container Card */}
+          <div 
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="relative mt-8 rounded-[2.5rem] border border-violet/14 bg-white p-8 md:p-12 shadow-lg max-w-4xl mx-auto overflow-hidden min-h-[340px] md:min-h-[300px] flex items-center transition-all duration-300 hover:border-violet/24"
+          >
+            {/* Play/Pause Pulse Indicator */}
+            <div className="absolute top-4 right-6 flex items-center gap-2 select-none pointer-events-none z-20">
+              <span className={twMerge(
+                "flex h-2 w-2 rounded-full",
+                isHovered ? "bg-[#3d3157]/30 animate-none" : "bg-[#4bcd3e] animate-pulse"
+              )} />
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#3d3157]/40">
+                {isHovered ? "Auto-play: Paused" : "Auto-play: Active"}
+              </span>
+            </div>
+
+            {/* Sliding Track Viewport */}
+            <div className="w-full overflow-hidden relative z-10">
+              <motion.div
+                className="flex"
+                animate={{ x: `-${activeSlideIndex * 100}%` }}
+                transition={{ type: "spring", stiffness: 180, damping: 24 }}
+              >
+                {milestones.map((ms) => {
+                  const ActiveIcon = ms.icon;
+                  
+                  return (
+                    <div 
+                      key={ms.num} 
+                      className="w-full shrink-0 text-left flex items-center min-h-[220px] relative overflow-hidden pr-2"
+                    >
+                      {/* Slide-specific Watermark (Slides with the card for a premium parallax effect) */}
+                      <div className="absolute right-0 bottom-0 opacity-[0.03] text-[#190b35] pointer-events-none select-none z-0">
+                        <ActiveIcon className="h-60 w-60 stroke-[1px]" />
                       </div>
-                    </div>
 
-                    {/* Timeline Card Container */}
-                    <div className="ml-6 md:ml-6 flex-1 group overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-sm transition-all duration-300 hover:border-violet/28 hover:-translate-y-1 hover:shadow-md">
-                      <div className="flex flex-col md:grid md:grid-cols-[1.5fr_auto_1fr] items-center gap-6">
+                      {/* Main Slide Content Grid */}
+                      <div className="w-full flex flex-col md:grid md:grid-cols-[1.5fr_auto_1.2fr] items-center gap-6 md:gap-12 relative z-10">
                         
-                        {/* Left portion: Milestone Number, Title, Copy */}
-                        <div className="w-full text-left space-y-3">
-                          <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-2.5 py-0.5 text-[9px] font-black text-violet select-none">
-                            Milestone {ms.num}
-                          </span>
+                        {/* Left Column: Number, Title, Copy */}
+                        <div className="w-full text-left space-y-4">
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-3 py-1 text-[10px] font-black text-violet select-none">
+                              Milestone {ms.num} of 6
+                            </span>
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet/5 text-violet">
+                              <ActiveIcon className="h-4 w-4" />
+                            </span>
+                          </div>
                           
-                          <h3 className="text-xl font-black tracking-tight">
+                          <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#190b35]">
                             {ms.title}
                           </h3>
                           
-                          <p className="text-xs leading-6 text-[#3d3157]/70">
+                          <p className="text-sm leading-relaxed text-[#3d3157]/70">
                             {ms.copy}
                           </p>
                         </div>
 
                         {/* Middle split divider (Desktop only) */}
-                        <div className="hidden md:block w-[1px] h-16 bg-[#190b35]/[0.08]" />
+                        <div className="hidden md:block w-[1px] h-28 bg-[#190b35]/[0.08] self-stretch" />
 
-                        {/* Right portion: Solutions Service details */}
-                        <div className="w-full text-left md:pl-4 space-y-1">
-                          <span className="block text-[9px] font-black uppercase tracking-[0.12em] text-violet">
+                        {/* Right Column: Solutions Service details */}
+                        <div className="w-full text-left md:pl-6 space-y-3">
+                          <span className="block text-[10px] font-black uppercase tracking-[0.15em] text-violet">
                             {ms.service}
                           </span>
-                          <h4 className="text-sm font-black text-[#190b35] leading-snug">
+                          <h4 className="text-lg md:text-xl font-black text-[#190b35] leading-snug">
                             {ms.delivery}
                           </h4>
+                          <p className="text-[11px] text-[#3d3157]/60 leading-relaxed">
+                            Integrated directly with our unified API ecosystem for automated compliance auditing.
+                          </p>
                         </div>
 
                       </div>
                     </div>
-
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </motion.div>
             </div>
+          </div>
 
+          {/* Bottom Dots Indicator Bar */}
+          <div className="flex justify-center items-center gap-3 mt-8 select-none">
+            {milestones.map((_, index) => {
+              const isActive = activeSlideIndex === index;
+              return (
+                <button
+                  key={index}
+                  onClick={() => setActiveSlideIndex(index)}
+                  className="relative h-6 w-6 flex items-center justify-center focus:outline-none"
+                  aria-label={`Go to milestone ${index + 1}`}
+                >
+                  {/* Active dot radial ring */}
+                  {isActive ? (
+                    <motion.div
+                      layoutId="activeDotRing"
+                      className="absolute inset-0 rounded-full border-2 border-violet/30"
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    />
+                  ) : null}
+                  <div className={twMerge(
+                    "h-2 w-2 rounded-full transition-all duration-300",
+                    isActive ? "bg-violet scale-125" : "bg-[#190b35]/20 hover:bg-[#190b35]/40"
+                  )} />
+                </button>
+              );
+            })}
           </div>
 
         </div>
