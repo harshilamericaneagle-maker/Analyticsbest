@@ -246,21 +246,37 @@ export default function OurStoryPage() {
             {/* Thomson Reuters */}
             <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex items-center justify-center h-24">
               <svg viewBox="0 0 160 40" className="h-15 w-auto">
-                {/* Mathematically precise 24-dot Fermat spiral logo with explicit fill */}
+                {/* Mathematically precise 24-dot Fermat spiral logo - pre-calculated static coordinates to prevent hydration mismatch */}
                 <g fill="#FF8000">
-                  {Array.from({ length: 8 }).map((_, j) => {
-                    const angle = j * 45;
-                    const rad1 = (angle * Math.PI) / 180;
-                    const rad2 = ((angle + 15) * Math.PI) / 180;
-                    const rad3 = ((angle + 30) * Math.PI) / 180;
-                    return (
-                      <g key={j}>
-                        <circle cx={20 + 4.5 * Math.cos(rad1)} cy={20 + 4.5 * Math.sin(rad1)} r="1.4" />
-                        <circle cx={20 + 9.0 * Math.cos(rad2)} cy={20 + 9.0 * Math.sin(rad2)} r="1.1" />
-                        <circle cx={20 + 13.5 * Math.cos(rad3)} cy={20 + 13.5 * Math.sin(rad3)} r="0.8" />
-                      </g>
-                    );
-                  })}
+                  {/* Inner Ring (r=4.5) */}
+                  <circle cx="24.50" cy="20.00" r="1.4" />
+                  <circle cx="23.18" cy="23.18" r="1.4" />
+                  <circle cx="20.00" cy="24.50" r="1.4" />
+                  <circle cx="16.82" cy="23.18" r="1.4" />
+                  <circle cx="15.50" cy="20.00" r="1.4" />
+                  <circle cx="16.82" cy="16.82" r="1.4" />
+                  <circle cx="20.00" cy="15.50" r="1.4" />
+                  <circle cx="23.18" cy="16.82" r="1.4" />
+
+                  {/* Middle Ring (r=9.0) */}
+                  <circle cx="28.69" cy="22.33" r="1.1" />
+                  <circle cx="24.50" cy="27.79" r="1.1" />
+                  <circle cx="17.67" cy="28.69" r="1.1" />
+                  <circle cx="12.21" cy="24.50" r="1.1" />
+                  <circle cx="11.31" cy="17.67" r="1.1" />
+                  <circle cx="15.50" cy="12.21" r="1.1" />
+                  <circle cx="22.33" cy="11.31" r="1.1" />
+                  <circle cx="27.79" cy="15.50" r="1.1" />
+
+                  {/* Outer Ring (r=13.5) */}
+                  <circle cx="31.69" cy="26.75" r="0.8" />
+                  <circle cx="23.49" cy="33.04" r="0.8" />
+                  <circle cx="13.25" cy="31.69" r="0.8" />
+                  <circle cx="6.96" cy="23.49" r="0.8" />
+                  <circle cx="8.31" cy="13.25" r="0.8" />
+                  <circle cx="16.51" cy="6.96" r="0.8" />
+                  <circle cx="26.75" cy="8.31" r="0.8" />
+                  <circle cx="33.04" cy="16.51" r="0.8" />
                 </g>
                 <g fill="#000000" fontFamily="Inter, sans-serif">
                   <text x="39" y="19" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">THOMSON</text>
