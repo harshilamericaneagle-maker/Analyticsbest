@@ -58,8 +58,7 @@ export function ContactPageHero() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col"
         >
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Let&apos;s Connect</p>
-          <h1 className="mt-5 max-w-xl heading-hero text-balance">Discuss Your Payment Ecosystem</h1>
+          <h1 className="max-w-xl heading-hero text-balance">Discuss Your Payment Ecosystem</h1>
           <p className="mt-6 max-w-xl text-body">
             Connect with BEST Financial Technologies to explore card programs, donation platforms, digital wallets, POS
             reporting, or compliance-focused payment infrastructure.

@@ -19,8 +19,7 @@ export function ProductsPageHero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Products</p>
-          <h1 className="mt-5 max-w-xl heading-hero text-balance">
+          <h1 className="max-w-xl heading-hero text-balance">
             A connected payment ecosystem for modern operators.
           </h1>
           <p className="mt-6 max-w-lg text-body">
