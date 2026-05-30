@@ -16,22 +16,22 @@ const panels = [
     visual: "cards" as const
   },
   {
-    title: "Custom Donation Platforms",
-    description: "Digital giving experiences for houses of worship, nonprofits, communication, reporting, and donor engagement.",
+    title: "Custom Donation Platform",
+    description: "Digital giving experiences for houses of worship and nonprofits, with reporting and donor engagement in mind.",
     href: "/products/custom-donation-platforms",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const
   },
   {
     title: "DubHub E-Wallet",
-    description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards.",
+    description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
     href: "/products/dubhub-ewallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const
   },
   {
     title: "POS & Reporting Systems",
-    description: "Compliance dashboards, CTR workflows, reconciliation, and operational reporting.",
+    description: "Complete point of sale solutions for cannabis, retail and compliance (CTR) reporting.",
     href: "/products/pos-reporting-systems",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const
