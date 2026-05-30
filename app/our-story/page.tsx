@@ -194,6 +194,106 @@ export default function OurStoryPage() {
         </div>
       </section>
 
+      {/* Who We Work With Section */}
+      <section className="bg-white border-t border-violet/14 py-16 text-[#190b35]">
+        <div className="container-px mx-auto max-w-7xl">
+          <div className="text-center mb-12">
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Integrations & Trust</p>
+            <h2 className="mt-3 heading-section">Who We Work With</h2>
+            <p className="mt-4 text-body max-w-2xl mx-auto">
+              We integrate directly with industry-leading payment rails, compliance systems, core processors, and banking networks.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {/* FIS */}
+            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+              <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                <svg viewBox="0 0 100 40" className="h-9 w-auto text-[#00BE2C] fill-none stroke-current" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+                  {/* Stylized arced dots above FIS logo */}
+                  <circle cx="34" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
+                  <circle cx="42" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
+                  <circle cx="50" cy="5.0" r="2" fill="#00BE2C" stroke="none"/>
+                  <circle cx="58" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
+                  <circle cx="66" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
+                  {/* Stylized FIS wordmark */}
+                  <path d="M 28 32 L 28 15 L 42 15 M 28 23 L 38 23" />
+                  <path d="M 50 15 L 50 32" />
+                  <path d="M 68 15 Q 60 15 60 21 T 68 26 Q 76 27 76 32 T 66 32" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Plaid */}
+            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+              <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                <svg viewBox="0 0 120 40" className="h-7 w-auto fill-black text-black">
+                  {/* Clean Plaid geometry representing connectivity */}
+                  <path d="M 0 20 L 8 12 L 16 20 L 8 28 Z M 10 10 L 18 2 L 26 10 L 18 18 Z M 10 30 L 18 22 L 26 30 L 18 38 Z M 20 20 L 28 12 L 36 20 L 28 28 Z" />
+                  <text x="44" y="27" fontSize="18" fontWeight="900" letterSpacing="0.05em" fontFamily="Inter, sans-serif" fill="currentColor">PLAID</text>
+                </svg>
+              </div>
+            </div>
+
+            {/* Mastercard */}
+            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+              <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                <svg viewBox="0 0 120 40" className="h-9 w-auto">
+                  {/* Precise Mastercard brand circles with high-fidelity blending */}
+                  <circle cx="16" cy="20" r="11" fill="#EB001B" />
+                  <circle cx="30" cy="20" r="11" fill="#F79E1B" fillOpacity="0.85" />
+                  <text x="46" y="26" fontSize="13" fontWeight="500" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.03em" fill="#000000">mastercard</text>
+                </svg>
+              </div>
+            </div>
+
+            {/* Thomson Reuters */}
+            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+              <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                <svg viewBox="0 0 160 40" className="h-8 w-auto text-[#FF8000] fill-current">
+                  {/* Mathematically precise 24-dot Fermat spiral logo */}
+                  {Array.from({ length: 8 }).map((_, j) => {
+                    const angle = j * 45;
+                    const rad1 = (angle * Math.PI) / 180;
+                    const rad2 = ((angle + 15) * Math.PI) / 180;
+                    const rad3 = ((angle + 30) * Math.PI) / 180;
+                    return (
+                      <g key={j}>
+                        <circle cx={20 + 4.5 * Math.cos(rad1)} cy={20 + 4.5 * Math.sin(rad1)} r="1.4" />
+                        <circle cx={20 + 9.0 * Math.cos(rad2)} cy={20 + 9.0 * Math.sin(rad2)} r="1.1" />
+                        <circle cx={20 + 13.5 * Math.cos(rad3)} cy={20 + 13.5 * Math.sin(rad3)} r="0.8" />
+                      </g>
+                    );
+                  })}
+                  <g fill="#000000" fontFamily="Inter, sans-serif">
+                    <text x="39" y="19" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">THOMSON</text>
+                    <text x="39" y="30" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">REUTERS<tspan fontSize="6.5" dy="-3.5">®</tspan></text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            {/* Persona */}
+            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+              <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                <svg viewBox="0 0 120 40" className="h-7 w-auto">
+                  {/* High-definition Persona identity glyph */}
+                  <g stroke="#2D44E7" strokeWidth="3.2" strokeLinecap="round">
+                    {/* Centered Asterisk Structure */}
+                    <line x1="16" y1="6" x2="16" y2="24" />
+                    <line x1="9" y1="11" x2="23" y2="19" />
+                    <line x1="9" y1="19" x2="23" y2="11" />
+                    {/* Bottom Grounding Bar */}
+                    <line x1="9" y1="31" x2="23" y2="31" />
+                  </g>
+                  <text x="34" y="27" fontSize="18" fontWeight="600" letterSpacing="-0.02em" fontFamily="system-ui, -apple-system, sans-serif" fill="#000000">persona</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Interactive Glowing Timeline/Journey Section */}
       <section id="timeline" className="bg-soft py-20 text-[#190b35] sm:py-24 scroll-mt-20 overflow-hidden">
         <div className="container-px mx-auto max-w-7xl relative" ref={timelineContainerRef}>
