@@ -21,8 +21,7 @@ export function ProductsEcosystemCTA() {
         >
           <div className="grid lg:grid-cols-[1.05fr_1fr]">
             <div className="p-8 sm:p-12 lg:p-14">
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">One payment ecosystem</p>
-              <h2 className="mt-4 heading-section text-balance">
+              <h2 className="heading-section text-balance">
                 Every product connects into a single operating layer.
               </h2>
               <p className="mt-5 max-w-lg text-body">

@@ -33,8 +33,7 @@ export function CredibilitySection() {
     <section className={`${bandSectionBase} ${bandLight} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <ScrollReveal className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & Innovation</p>
-          <h2 className="mt-4 heading-section text-balance">Fintech solutions built for speed, security, and scale.</h2>
+          <h2 className="heading-section text-balance">Fintech solutions built for speed, security, and scale.</h2>
         </ScrollReveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card, index) => {

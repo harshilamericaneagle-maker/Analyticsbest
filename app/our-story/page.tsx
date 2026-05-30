@@ -139,8 +139,7 @@ export default function OurStoryPage() {
               className="space-y-8"
             >
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Leadership</p>
-                <h2 className="mt-3 heading-section">Decades of Payment Operations Leadership</h2>
+                <h2 className="heading-section">Decades of Payment Operations Leadership</h2>
                 <p className="mt-4 text-body">
                   Bob Frimet, CAMS, is the CEO of BEST Financial Technologies. A certified compliance specialist since 2005, Bob has led transition architectures—transforming complex cash workflows and MSB/payment operations into robust, compliance-first digital payment networks. His leadership spans card program management, digital wallets, and secure payments infrastructure.
                 </p>
@@ -198,8 +197,7 @@ export default function OurStoryPage() {
       <section className="bg-white py-16 text-[#190b35]">
         <div className="container-px mx-auto max-w-7xl">
           <div className="text-center mb-12">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Integrations & Trust</p>
-            <h2 className="mt-3 heading-section">Who We Work With</h2>
+            <h2 className="heading-section">Who We Work With</h2>
             <p className="mt-4 text-body max-w-2xl mx-auto">
               We integrate directly with industry-leading payment rails, compliance systems, core processors, and banking networks.
             </p>
@@ -325,8 +323,7 @@ export default function OurStoryPage() {
           </div>
           
           <div className="mx-auto max-w-3xl text-center mb-20 relative z-10">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Company Timeline</p>
-            <h2 className="mt-3 heading-section">Our Journey of Payment Innovation</h2>
+            <h2 className="heading-section">Our Journey of Payment Innovation</h2>
             <p className="mt-4 text-body">
               How four decades of payment software, processor leadership, and compliance engineering evolved into the modern BEST Financial Technologies ecosystem.
             </p>

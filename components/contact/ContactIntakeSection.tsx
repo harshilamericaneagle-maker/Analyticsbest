@@ -16,8 +16,7 @@ export function ContactIntakeSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment ecosystem survey</p>
-          <h2 className="mt-4 heading-section text-balance">Discuss Your Payment Ecosystem</h2>
+          <h2 className="heading-section text-balance">Discuss Your Payment Ecosystem</h2>
           <p className="mt-5 text-body">
             Connect with BEST Financial Technologies to explore card programs, donation platforms, digital wallets, POS
             reporting, or compliance-focused payment infrastructure.
@@ -31,8 +30,7 @@ export function ContactIntakeSection() {
           transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-[0_24px_70px_rgba(124,58,237,0.14)] sm:p-8"
         >
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-violet">Client survey</p>
-          <h3 className="mt-2 text-xl font-black">Payment ecosystem intake</h3>
+          <h3 className="text-xl font-black">Payment ecosystem intake</h3>
           <p className="mt-2 text-sm leading-6 text-[#3d3157]/[0.60]">
             Complete the survey below to share your program goals with BEST. Set{" "}
             <span className="font-mono text-violet">NEXT_PUBLIC_BEST_SURVEY_URL</span> when the live survey is ready.

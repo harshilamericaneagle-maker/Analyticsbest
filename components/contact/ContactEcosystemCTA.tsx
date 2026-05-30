@@ -18,8 +18,7 @@ export function ContactEcosystemCTA() {
           transition={{ duration: 0.5 }}
           className="overflow-hidden rounded-[2.5rem] border border-violet/16 bg-white p-8 shadow-[0_24px_80px_rgba(91,33,182,0.14)] sm:p-12 lg:p-14"
         >
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Ready for any scale</p>
-          <h2 className="mt-4 max-w-3xl heading-section text-balance">Built for modern payment ecosystems.</h2>
+          <h2 className="heading-section text-balance">Built for modern payment ecosystems.</h2>
           <p className="mt-5 max-w-2xl text-body">
             Scalable infrastructure for card programs, donation platforms, reporting systems, and digital payment
             experiences — let&apos;s map the right path for your program.

@@ -44,8 +44,7 @@ export function ProductShowcaseSection({ section, reversed = false }: { section:
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">{section.eyebrow}</p>
-            <h2 className="mt-4 heading-section text-balance">{section.title}</h2>
+            <h2 className="heading-section text-balance">{section.title}</h2>
             <p className="mt-5 max-w-lg text-body">{section.description}</p>
             <motion.div variants={hintVariants} className="mt-3 text-sm font-semibold text-violet/70">
               Hover the panel to preview live motion

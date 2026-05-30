@@ -14,8 +14,7 @@ export function InsightsPreview() {
       <div className="container-px mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <ScrollReveal>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Insights</p>
-            <h2 className="mt-4 heading-section text-balance">Thinking for payment operators.</h2>
+            <h2 className="heading-section text-balance">Thinking for payment operators.</h2>
           </ScrollReveal>
           <Link href="/insights" className="inline-flex items-center gap-2 font-black text-violet">
             View insights <ArrowRight className="h-4 w-4" />

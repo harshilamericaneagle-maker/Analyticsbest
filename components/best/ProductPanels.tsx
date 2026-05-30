@@ -73,8 +73,7 @@ export function ProductPanels() {
     <section id="service-offerings" className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
       <div className={`${bandContentWrap} ${bandContentPad}`}>
         <div className="max-w-3xl">
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Payment Products</p>
-          <h2 className="mt-4 heading-section text-balance">Explore the platforms that power modern payments.</h2>
+          <h2 className="heading-section text-balance">Explore the platforms that power modern payments.</h2>
           <p className="mt-4 text-body">
             Each product opens into a focused page with the context, visuals, and payment capabilities behind the offering.
           </p>

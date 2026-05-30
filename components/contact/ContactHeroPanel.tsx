@@ -52,8 +52,7 @@ export function ContactHeroPanel() {
       transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
       className="flex h-full flex-col rounded-[2rem] border border-violet/14 bg-white p-6 shadow-[0_20px_60px_rgba(124,58,237,0.14)] sm:p-8"
     >
-      <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Client intake</p>
-      <h2 className="mt-3 text-2xl font-black leading-tight text-[#190b35]">Start with the payment ecosystem survey.</h2>
+      <h2 className="text-2xl font-black leading-tight text-[#190b35]">Start with the payment ecosystem survey.</h2>
       <p className="mt-3 text-sm leading-7 text-[#3d3157]/70">
         Share your card, wallet, donation, or reporting goals so BEST can map the right infrastructure path.
       </p>

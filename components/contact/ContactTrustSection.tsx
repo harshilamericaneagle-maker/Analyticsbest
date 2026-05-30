@@ -37,8 +37,7 @@ export function ContactTrustSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Trust & credibility</p>
-          <h2 className="mt-4 heading-section text-balance">Payment programs backed by experience and control.</h2>
+          <h2 className="heading-section text-balance">Payment programs backed by experience and control.</h2>
           <p className="mt-5 text-body">
             We will review your payment flows, compliance constraints, user experience goals, integration model, and launch
             timeline so you leave with a clear next step.

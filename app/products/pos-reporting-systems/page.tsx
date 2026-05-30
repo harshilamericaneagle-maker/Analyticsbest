@@ -40,8 +40,7 @@ export default function Page() {
           {/* Left Column: Placeholders & Core Segments */}
           <div className="space-y-10">
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Enterprise Segments</p>
-              <h2 className="mt-3 heading-section">Custom POS & Highly-Regulated Integrations</h2>
+              <h2 className="heading-section">Custom POS & Highly-Regulated Integrations</h2>
               <p className="mt-4 text-body">
                 Flexible data frameworks designed to connect cash-intensive retail setups directly with robust banking and automated compliance workflows.
               </p>
@@ -202,8 +201,7 @@ export default function Page() {
       <section className="bg-soft py-16 text-[#190b35] sm:py-20">
         <div className="container-px mx-auto max-w-7xl">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Workflows & Intelligence</p>
-            <h2 className="mt-3 heading-section">Reporting Workflows, Reconciliation, & Monitoring</h2>
+            <h2 className="heading-section">Reporting Workflows, Reconciliation, & Monitoring</h2>
             <p className="mt-4 max-w-2xl text-body">
               How the platform consolidates transaction pipelines, matches ledgers, and detects anomalies dynamically.
             </p>

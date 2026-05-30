@@ -86,7 +86,6 @@ export function ProductDetailLayout({
           <ProductMockup variant={variant} imageSrc={imageSrc} />
           <div>
             {!steps && <p className="text-body">{description}</p>}
-            <p className="mt-6 text-sm font-black uppercase tracking-[0.18em] text-violet">Program capabilities</p>
             <ul className="mt-6 grid gap-4">
               {highlights.map((item) => (
                 <li

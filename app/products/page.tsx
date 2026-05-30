@@ -18,8 +18,7 @@ export default function ProductsPage() {
       <section className="bg-soft py-20 text-[#190b35]">
         <div className="container-px mx-auto max-w-3xl text-center">
           <div className="rounded-[2rem] border border-violet/14 bg-white p-10 shadow-lg">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Enterprise Systems</p>
-            <h2 className="mt-4 text-3xl font-black">Tailored for your business ecosystem.</h2>
+            <h2 className="text-3xl font-black">Tailored for your business ecosystem.</h2>
             <p className="mt-4 text-sm leading-relaxed text-[#3d3157]/70">
               BEST Financial Technologies designs custom payment solutions tailored to your unique operations. Whether you are building card programs, e-wallets, giving platforms, or POS solutions, our team delivers high-compliance integrations designed to scale.
             </p>

@@ -23,8 +23,7 @@ export function ContactFormSection() {
             <ArrowLeft className="h-4 w-4" />
             Back to survey
           </Link>
-          <p className="mt-6 text-sm font-black uppercase tracking-[0.18em] text-violet">Fallback</p>
-          <h2 className="mt-4 heading-section text-balance">Open Contact Form</h2>
+          <h2 className="heading-section text-balance">Open Contact Form</h2>
           <p className="mt-5 text-body">
             If you prefer not to use the survey, send your details here and our team will respond with a practical next
             step for your payment program.
