@@ -205,100 +205,106 @@ export default function OurStoryPage() {
             </p>
           </div>
           
-          <div className="flex flex-row flex-wrap items-center justify-center gap-x-16 gap-y-8 mt-12">
-            {/* FIS */}
-            <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
-              <svg viewBox="0 0 100 40" className="h-24 w-auto fill-none">
-                {/* Stylized arced dots above FIS logo */}
-                <circle cx="34" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
-                <circle cx="42" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
-                <circle cx="50" cy="5.0" r="2" fill="#00BE2C" stroke="none"/>
-                <circle cx="58" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
-                <circle cx="66" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
-                {/* Stylized FIS wordmark with explicit stroke */}
-                <g stroke="#00BE2C" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                  <path d="M 28 32 L 28 15 L 42 15 M 28 23 L 38 23" />
-                  <path d="M 50 15 L 50 32" />
-                  <path d="M 68 15 Q 60 15 60 21 T 68 26 Q 76 27 76 32 T 66 32" />
-                </g>
-              </svg>
+          <div className="flex flex-col items-center justify-center gap-y-8 mt-12">
+            {/* First Row: 3 Logos */}
+            <div className="flex flex-row flex-wrap items-center justify-center gap-x-16 gap-y-8">
+              {/* FIS */}
+              <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
+                <svg viewBox="0 0 100 40" className="h-24 w-auto fill-none">
+                  {/* Stylized arced dots above FIS logo */}
+                  <circle cx="34" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
+                  <circle cx="42" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
+                  <circle cx="50" cy="5.0" r="2" fill="#00BE2C" stroke="none"/>
+                  <circle cx="58" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
+                  <circle cx="66" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
+                  {/* Stylized FIS wordmark with explicit stroke */}
+                  <g stroke="#00BE2C" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+                    <path d="M 28 32 L 28 15 L 42 15 M 28 23 L 38 23" />
+                    <path d="M 50 15 L 50 32" />
+                    <path d="M 68 15 Q 60 15 60 21 T 68 26 Q 76 27 76 32 T 66 32" />
+                  </g>
+                </svg>
+              </div>
+
+              {/* Plaid */}
+              <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
+                <svg viewBox="0 0 120 40" className="h-16 w-auto">
+                  {/* Clean Plaid geometry with explicit fill */}
+                  <path d="M 0 20 L 8 12 L 16 20 L 8 28 Z M 10 10 L 18 2 L 26 10 L 18 18 Z M 10 30 L 18 22 L 26 30 L 18 38 Z M 20 20 L 28 12 L 36 20 L 28 28 Z" fill="#000000" />
+                  <text x="44" y="27" fontSize="18" fontWeight="900" letterSpacing="0.05em" fontFamily="Inter, sans-serif" fill="#000000">PLAID</text>
+                </svg>
+              </div>
+
+              {/* Mastercard */}
+              <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
+                <svg viewBox="0 0 120 40" className="h-20 w-auto">
+                  {/* Precise Mastercard brand circles with high-fidelity blending */}
+                  <circle cx="16" cy="20" r="11" fill="#EB001B" />
+                  <circle cx="30" cy="20" r="11" fill="#F79E1B" fillOpacity="0.85" />
+                  <text x="46" y="26" fontSize="13" fontWeight="500" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.03em" fill="#000000">mastercard</text>
+                </svg>
+              </div>
             </div>
 
-            {/* Plaid */}
-            <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
-              <svg viewBox="0 0 120 40" className="h-16 w-auto">
-                {/* Clean Plaid geometry with explicit fill */}
-                <path d="M 0 20 L 8 12 L 16 20 L 8 28 Z M 10 10 L 18 2 L 26 10 L 18 18 Z M 10 30 L 18 22 L 26 30 L 18 38 Z M 20 20 L 28 12 L 36 20 L 28 28 Z" fill="#000000" />
-                <text x="44" y="27" fontSize="18" fontWeight="900" letterSpacing="0.05em" fontFamily="Inter, sans-serif" fill="#000000">PLAID</text>
-              </svg>
-            </div>
+            {/* Second Row: 2 Logos */}
+            <div className="flex flex-row flex-wrap items-center justify-center gap-x-16 gap-y-8">
+              {/* Thomson Reuters */}
+              <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
+                <svg viewBox="0 0 160 40" className="h-20 w-auto">
+                  {/* Mathematically precise 24-dot Fermat spiral logo with explicit fill */}
+                  <g fill="#FF8000">
+                    {/* Inner Ring (r=4.5) */}
+                    <circle cx="24.50" cy="20.00" r="1.4" />
+                    <circle cx="23.18" cy="23.18" r="1.4" />
+                    <circle cx="20.00" cy="24.50" r="1.4" />
+                    <circle cx="16.82" cy="23.18" r="1.4" />
+                    <circle cx="15.50" cy="20.00" r="1.4" />
+                    <circle cx="16.82" cy="16.82" r="1.4" />
+                    <circle cx="20.00" cy="15.50" r="1.4" />
+                    <circle cx="23.18" cy="16.82" r="1.4" />
 
-            {/* Mastercard */}
-            <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
-              <svg viewBox="0 0 120 40" className="h-20 w-auto">
-                {/* Precise Mastercard brand circles with high-fidelity blending */}
-                <circle cx="16" cy="20" r="11" fill="#EB001B" />
-                <circle cx="30" cy="20" r="11" fill="#F79E1B" fillOpacity="0.85" />
-                <text x="46" y="26" fontSize="13" fontWeight="500" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.03em" fill="#000000">mastercard</text>
-              </svg>
-            </div>
+                    {/* Middle Ring (r=9.0) */}
+                    <circle cx="28.69" cy="22.33" r="1.1" />
+                    <circle cx="24.50" cy="27.79" r="1.1" />
+                    <circle cx="17.67" cy="28.69" r="1.1" />
+                    <circle cx="12.21" cy="24.50" r="1.1" />
+                    <circle cx="11.31" cy="17.67" r="1.1" />
+                    <circle cx="15.50" cy="12.21" r="1.1" />
+                    <circle cx="22.33" cy="11.31" r="1.1" />
+                    <circle cx="27.79" cy="15.50" r="1.1" />
 
-            {/* Thomson Reuters */}
-            <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
-              <svg viewBox="0 0 160 40" className="h-20 w-auto">
-                {/* Mathematically precise 24-dot Fermat spiral logo with explicit fill */}
-                <g fill="#FF8000">
-                  {/* Inner Ring (r=4.5) */}
-                  <circle cx="24.50" cy="20.00" r="1.4" />
-                  <circle cx="23.18" cy="23.18" r="1.4" />
-                  <circle cx="20.00" cy="24.50" r="1.4" />
-                  <circle cx="16.82" cy="23.18" r="1.4" />
-                  <circle cx="15.50" cy="20.00" r="1.4" />
-                  <circle cx="16.82" cy="16.82" r="1.4" />
-                  <circle cx="20.00" cy="15.50" r="1.4" />
-                  <circle cx="23.18" cy="16.82" r="1.4" />
+                    {/* Outer Ring (r=13.5) */}
+                    <circle cx="31.69" cy="26.75" r="0.8" />
+                    <circle cx="23.49" cy="33.04" r="0.8" />
+                    <circle cx="13.25" cy="31.69" r="0.8" />
+                    <circle cx="6.96" cy="23.49" r="0.8" />
+                    <circle cx="8.31" cy="13.25" r="0.8" />
+                    <circle cx="16.51" cy="6.96" r="0.8" />
+                    <circle cx="26.75" cy="8.31" r="0.8" />
+                    <circle cx="33.04" cy="16.51" r="0.8" />
+                  </g>
+                  <g fill="#000000" fontFamily="Inter, sans-serif">
+                    <text x="39" y="19" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">THOMSON</text>
+                    <text x="39" y="30" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">REUTERS<tspan fontSize="6.5" dy="-3.5">®</tspan></text>
+                  </g>
+                </svg>
+              </div>
 
-                  {/* Middle Ring (r=9.0) */}
-                  <circle cx="28.69" cy="22.33" r="1.1" />
-                  <circle cx="24.50" cy="27.79" r="1.1" />
-                  <circle cx="17.67" cy="28.69" r="1.1" />
-                  <circle cx="12.21" cy="24.50" r="1.1" />
-                  <circle cx="11.31" cy="17.67" r="1.1" />
-                  <circle cx="15.50" cy="12.21" r="1.1" />
-                  <circle cx="22.33" cy="11.31" r="1.1" />
-                  <circle cx="27.79" cy="15.50" r="1.1" />
-
-                  {/* Outer Ring (r=13.5) */}
-                  <circle cx="31.69" cy="26.75" r="0.8" />
-                  <circle cx="23.49" cy="33.04" r="0.8" />
-                  <circle cx="13.25" cy="31.69" r="0.8" />
-                  <circle cx="6.96" cy="23.49" r="0.8" />
-                  <circle cx="8.31" cy="13.25" r="0.8" />
-                  <circle cx="16.51" cy="6.96" r="0.8" />
-                  <circle cx="26.75" cy="8.31" r="0.8" />
-                  <circle cx="33.04" cy="16.51" r="0.8" />
-                </g>
-                <g fill="#000000" fontFamily="Inter, sans-serif">
-                  <text x="39" y="19" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">THOMSON</text>
-                  <text x="39" y="30" fontSize="10.5" fontWeight="900" letterSpacing="0.04em">REUTERS<tspan fontSize="6.5" dy="-3.5">®</tspan></text>
-                </g>
-              </svg>
-            </div>
-
-            {/* Persona */}
-            <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
-              <svg viewBox="0 0 120 40" className="h-16 w-auto">
-                {/* High-definition Persona identity glyph */}
-                <g stroke="#2D44E7" strokeWidth="3.2" strokeLinecap="round">
-                  {/* Centered Asterisk Structure */}
-                  <line x1="16" y1="6" x2="16" y2="24" />
-                  <line x1="9" y1="11" x2="23" y2="19" />
-                  <line x1="9" y1="19" x2="23" y2="11" />
-                  {/* Bottom Grounding Bar */}
-                  <line x1="9" y1="31" x2="23" y2="31" />
-                </g>
-                <text x="34" y="27" fontSize="18" fontWeight="600" letterSpacing="-0.02em" fontFamily="system-ui, -apple-system, sans-serif" fill="#000000">persona</text>
-              </svg>
+              {/* Persona */}
+              <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-108 transition-all duration-300 select-none cursor-default flex shrink-0 items-center justify-center h-32">
+                <svg viewBox="0 0 120 40" className="h-16 w-auto">
+                  {/* High-definition Persona identity glyph */}
+                  <g stroke="#2D44E7" strokeWidth="3.2" strokeLinecap="round">
+                    {/* Centered Asterisk Structure */}
+                    <line x1="16" y1="6" x2="16" y2="24" />
+                    <line x1="9" y1="11" x2="23" y2="19" />
+                    <line x1="9" y1="19" x2="23" y2="11" />
+                    {/* Bottom Grounding Bar */}
+                    <line x1="9" y1="31" x2="23" y2="31" />
+                  </g>
+                  <text x="34" y="27" fontSize="18" fontWeight="600" letterSpacing="-0.02em" fontFamily="system-ui, -apple-system, sans-serif" fill="#000000">persona</text>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
