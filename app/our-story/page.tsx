@@ -207,9 +207,9 @@ export default function OurStoryPage() {
           
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {/* FIS */}
-            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+            <div className="flex h-28 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-8 py-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
               <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                <svg viewBox="0 0 100 40" className="h-9 w-auto text-[#00BE2C] fill-none stroke-current" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 100 40" className="h-13 w-auto text-[#00BE2C] fill-none stroke-current" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
                   {/* Stylized arced dots above FIS logo */}
                   <circle cx="34" cy="7.2" r="2" fill="#00BE2C" stroke="none" opacity="0.5"/>
                   <circle cx="42" cy="5.8" r="2" fill="#00BE2C" stroke="none" opacity="0.8"/>
@@ -225,9 +225,9 @@ export default function OurStoryPage() {
             </div>
 
             {/* Plaid */}
-            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+            <div className="flex h-28 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-8 py-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
               <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                <svg viewBox="0 0 120 40" className="h-7 w-auto fill-black text-black">
+                <svg viewBox="0 0 120 40" className="h-10 w-auto fill-black text-black">
                   {/* Clean Plaid geometry representing connectivity */}
                   <path d="M 0 20 L 8 12 L 16 20 L 8 28 Z M 10 10 L 18 2 L 26 10 L 18 18 Z M 10 30 L 18 22 L 26 30 L 18 38 Z M 20 20 L 28 12 L 36 20 L 28 28 Z" />
                   <text x="44" y="27" fontSize="18" fontWeight="900" letterSpacing="0.05em" fontFamily="Inter, sans-serif" fill="currentColor">PLAID</text>
@@ -236,9 +236,9 @@ export default function OurStoryPage() {
             </div>
 
             {/* Mastercard */}
-            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+            <div className="flex h-28 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-8 py-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
               <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                <svg viewBox="0 0 120 40" className="h-9 w-auto">
+                <svg viewBox="0 0 120 40" className="h-12 w-auto">
                   {/* Precise Mastercard brand circles with high-fidelity blending */}
                   <circle cx="16" cy="20" r="11" fill="#EB001B" />
                   <circle cx="30" cy="20" r="11" fill="#F79E1B" fillOpacity="0.85" />
@@ -248,9 +248,9 @@ export default function OurStoryPage() {
             </div>
 
             {/* Thomson Reuters */}
-            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+            <div className="flex h-28 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-8 py-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
               <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                <svg viewBox="0 0 160 40" className="h-8 w-auto text-[#FF8000] fill-current">
+                <svg viewBox="0 0 160 40" className="h-11 w-auto text-[#FF8000] fill-current">
                   {/* Mathematically precise 24-dot Fermat spiral logo */}
                   {Array.from({ length: 8 }).map((_, j) => {
                     const angle = j * 45;
@@ -274,9 +274,9 @@ export default function OurStoryPage() {
             </div>
 
             {/* Persona */}
-            <div className="flex h-20 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
+            <div className="flex h-28 items-center justify-center rounded-2xl border border-violet/10 bg-white/50 px-8 py-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-md group select-none">
               <div className="grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                <svg viewBox="0 0 120 40" className="h-7 w-auto">
+                <svg viewBox="0 0 120 40" className="h-10 w-auto">
                   {/* High-definition Persona identity glyph */}
                   <g stroke="#2D44E7" strokeWidth="3.2" strokeLinecap="round">
                     {/* Centered Asterisk Structure */}
