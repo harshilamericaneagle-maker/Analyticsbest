@@ -197,8 +197,18 @@ export default function OurStoryPage() {
       {/* Interactive Glowing Timeline/Journey Section */}
       <section id="timeline" className="bg-soft py-20 text-[#190b35] sm:py-24 scroll-mt-20 overflow-hidden">
         <div className="container-px mx-auto max-w-7xl relative" ref={timelineContainerRef}>
+          {/* Faint BEST Logo Watermark behind timeline cards - 8% Opacity */}
+          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none overflow-hidden">
+            <Image
+              src="/brand/best-logo-mark.png"
+              alt=""
+              width={600}
+              height={600}
+              className="opacity-[0.08] object-contain"
+            />
+          </div>
           
-          <div className="mx-auto max-w-3xl text-center mb-20">
+          <div className="mx-auto max-w-3xl text-center mb-20 relative z-10">
             <p className="text-sm font-black uppercase tracking-[0.18em] text-violet">Company Timeline</p>
             <h2 className="mt-3 heading-section">Our Journey of Payment Innovation</h2>
             <p className="mt-4 text-body">
@@ -267,22 +277,27 @@ export default function OurStoryPage() {
                           )}>
                             <Icon className="h-6 w-6" />
                           </span>
-                          <div>
-                            <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
-                              {milestone.subtitle}
-                            </span>
+                          <div className="flex flex-col">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
+                                {milestone.subtitle}
+                              </span>
+                              <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-2 py-0.5 text-[10px] font-black text-violet select-none">
+                                {milestone.year}
+                              </span>
+                            </div>
                             <h3 className="text-xl font-black text-[#190b35] mt-0.5">{milestone.title}</h3>
                           </div>
                         </div>
 
                         {/* Milestone card body */}
-                        <p className="text-sm leading-7 text-[#3d3157]/[0.78]">
+                        <p className="text-sm leading-7 text-[#3d3157]/[0.78] relative z-10">
                           {milestone.copy}
                         </p>
 
-                        {/* Card Year Floating Label */}
+                        {/* Card Year Floating Label - Made bolder and popping on hover */}
                         <span className={twMerge(
-                          "absolute top-6 text-3xl font-black tabular-nums text-violet/10 select-none",
+                          "absolute top-4 text-6xl font-black tracking-tighter tabular-nums text-violet/12 select-none transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1 group-hover:text-violet/20 z-0",
                           isEven ? "md:left-8 md:right-auto right-8" : "right-8"
                         )}>
                           {milestone.year}
