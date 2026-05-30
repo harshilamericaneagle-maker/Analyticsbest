@@ -18,10 +18,7 @@ export function AnimatedHero() {
 
       <div className="container-px nav-clearance relative z-0 mx-auto grid min-h-[70svh] max-w-7xl grid-cols-1 items-center gap-8 pb-28 lg:grid-cols-[0.95fr_1.05fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <div className="inline-flex rounded-full border border-violet/20 bg-white/70 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-violet shadow-[0_0_34px_rgba(124,58,237,0.18)] backdrop-blur">
-            Modern Payment Ecosystem
-          </div>
-          <h1 className="mt-6 heading-hero text-balance text-[#190b35]">The Convergence of Modern Payments</h1>
+          <h1 className="mt-6 heading-hero text-balance text-[#190b35]">Where Modern Payment Solutions Converge</h1>
           <p className="mt-5 max-w-2xl text-pretty text-body">
             A full suite of payment platforms including custom card programs, donation platforms, custom POS systems,
             gaming e-wallets, and compliance reporting tools under one roof.
