@@ -24,7 +24,7 @@ export function AnimatedHero() {
             gaming e-wallets, and compliance reporting tools under one roof.
           </p>
           <p className="mt-4 max-w-2xl text-pretty text-body font-semibold text-violet">
-            Built on Experience. Driven by Agility. Ready for Any Scale.
+            Built on experience, ready to scale.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <HeroButton href="/products" variant="solid">
