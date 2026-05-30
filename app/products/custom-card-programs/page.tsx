@@ -236,7 +236,7 @@ export default function CustomCardProgramsPage() {
             </p>
 
             {/* Category Grid */}
-            <div className="mt-6 flex flex-wrap justify-center gap-6">
+            <div className="mt-6 flex flex-wrap md:flex-nowrap justify-center gap-3 sm:gap-4 md:gap-5">
               {categories.map((cat) => {
                 const IconComponent = cat.icon;
                 const isAllowed = cat.status === "allowed";
@@ -246,7 +246,7 @@ export default function CustomCardProgramsPage() {
                     key={cat.id}
                     onClick={() => toggleCategoryStatus(cat.id)}
                     className={twMerge(
-                      "flex flex-col items-center justify-center p-6 w-[150px] aspect-square rounded-[2rem] border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md outline-none",
+                      "flex flex-col items-center justify-center p-3 sm:p-5 md:p-6 w-[125px] sm:w-[140px] md:w-[150px] aspect-square rounded-[1.5rem] sm:rounded-[2rem] border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md outline-none",
                       isAllowed 
                         ? "border-[#4bcd3e]/40 hover:border-[#4bcd3e]/70 shadow-sm shadow-[#4bcd3e]/5" 
                         : "border-red-400/40 hover:border-red-400/70 shadow-sm shadow-red-500/5"
