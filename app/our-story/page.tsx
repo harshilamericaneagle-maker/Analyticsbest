@@ -285,11 +285,17 @@ export default function OurStoryPage() {
                           )}>
                             <Icon className="h-6 w-6" />
                           </span>
-                          <div>
-                            <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
+                          <div className={twMerge(
+                            "flex flex-col flex-1",
+                            isEven ? "md:items-end" : "items-start"
+                          )}>
+                            <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-2.5 py-0.5 text-[10px] font-black text-violet select-none mb-1 shrink-0">
+                              {milestone.year}
+                            </span>
+                            <span className="text-xs font-black uppercase tracking-[0.16em] text-violet leading-none">
                               {milestone.subtitle}
                             </span>
-                            <h3 className="text-xl font-black text-[#190b35] mt-0.5">{milestone.title}</h3>
+                            <h3 className="text-xl font-black text-[#190b35] mt-1">{milestone.title}</h3>
                           </div>
                         </div>
 
