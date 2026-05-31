@@ -2,8 +2,8 @@ import { site } from "@/data/site";
 
 export const footerAboutLinks = [
   { title: "Our Story", href: "/our-story" },
-  { title: "Leadership Team", href: "/our-story#leadership" },
-  { title: "Timeline", href: "/our-story#timeline" }
+  { title: "Leadership Team", href: "/who-we-are/leadership-team" },
+  { title: "Timeline", href: "/who-we-are/timeline" }
 ];
 
 export const footerProductLinks = [

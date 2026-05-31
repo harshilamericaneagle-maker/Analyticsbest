@@ -19,13 +19,13 @@ export const navigation = {
     },
     {
       title: "Leadership Team",
-      href: "/our-story#leadership",
+      href: "/who-we-are/leadership-team",
       description: "Executive leadership and compliance-minded program guidance.",
       icon: UserRoundCheck
     },
     {
       title: "Timeline",
-      href: "/our-story#timeline",
+      href: "/who-we-are/timeline",
       description: "Explore the evolution of payment technology and the BEST road.",
       icon: Waypoints
     }
