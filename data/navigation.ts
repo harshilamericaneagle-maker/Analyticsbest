@@ -33,25 +33,25 @@ export const navigation = {
   products: [
     {
       title: "Custom Card Programs",
-      href: "/products/custom-card-programs",
+      href: "/products?tab=cards",
       description: "Configurable card ecosystems for loyalty, benefits, and branded financial experiences.",
       icon: CreditCard
     },
     {
       title: "Custom Donation Platforms",
-      href: "/products/custom-donation-platforms",
+      href: "/products?tab=donations",
       description: "Digital giving flows built for trust, conversion, and donor visibility.",
       icon: HeartHandshake
     },
     {
       title: "DubHub E-Wallet",
-      href: "/products/dubhub-ewallet",
+      href: "/products?tab=wallet",
       description: "A minimalist wallet with power — virtual cards, transfers, and instant linking.",
       icon: WalletCards
     },
     {
       title: "POS & Reporting Systems",
-      href: "/products/pos-reporting-systems",
+      href: "/products?tab=reporting",
       description: "Operational dashboards that connect transactions, insights, and performance.",
       icon: BarChart3
     }

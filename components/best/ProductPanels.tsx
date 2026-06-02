@@ -11,28 +11,28 @@ const panels = [
   {
     title: "Custom Card Programs",
     description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
-    href: "/products/custom-card-programs",
+    href: "/products?tab=cards",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const
   },
   {
     title: "Custom Donation Platform",
     description: "Digital giving experiences for houses of worship and nonprofits, with reporting and donor engagement in mind.",
-    href: "/products/custom-donation-platforms",
+    href: "/products?tab=donations",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const
   },
   {
     title: "DubHub E-Wallet",
     description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
-    href: "/products/dubhub-ewallet",
+    href: "/products?tab=wallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const
   },
   {
     title: "POS & Reporting Systems",
     description: "Complete point of sale solutions for cannabis, retail and compliance (CTR) reporting.",
-    href: "/products/pos-reporting-systems",
+    href: "/products?tab=reporting",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const
   }

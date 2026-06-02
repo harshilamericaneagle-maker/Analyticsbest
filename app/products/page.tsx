@@ -1,16 +1,132 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, AlertTriangle, ShieldCheck } from "lucide-react";
+import { 
+  ArrowRight, 
+  AlertTriangle, 
+  ShieldCheck, 
+  CreditCard, 
+  HeartHandshake, 
+  WalletCards, 
+  BarChart3,
+  Utensils, 
+  Dices, 
+  Fuel, 
+  ShoppingBag, 
+  Wine, 
+  Check, 
+  X, 
+  Sparkles, 
+  Lock,
+  Flag,
+  Puzzle,
+  Rocket,
+  Layers,
+  Store,
+  CheckCircle2,
+  Activity,
+  FileText,
+  TrendingUp,
+  RefreshCw,
+  Server,
+  Scale
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ProductsPageHero } from "@/components/products/ProductsPageHero";
 import { ProductFloatingStage } from "@/components/products/ProductFloatingStage";
-import { sceneToPanelVisual } from "@/components/products/product-visual-map";
-import { productSections } from "@/data/product-sections";
+import { ProductMockup } from "@/components/ui/ProductMockup";
 import { productProblemsSolutions } from "@/data/product-problems-solutions";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { twMerge } from "tailwind-merge";
+import Image from "next/image";
 
+// ── Tab Setup ──
+const TABS = [
+  { id: "cards", label: "Card Programs", icon: CreditCard, description: "Configurable physical and virtual card issuing." },
+  { id: "donations", label: "Donation Platforms", icon: HeartHandshake, description: "Digital giving flows for non-profits & churches." },
+  { id: "wallet", label: "DubHub E-Wallet", icon: WalletCards, description: "Minimalist virtual wallets & push payouts." },
+  { id: "reporting", label: "POS & Reporting", icon: BarChart3, description: "Cash reconciliation, retail POS & CTR reporting." }
+] as const;
+
+type TabId = (typeof TABS)[number]["id"];
+
+// ── Milestone Data ──
+const milestones = [
+  {
+    num: 1,
+    title: "Card Program Launch",
+    shortTitle: "Launch",
+    copy: "We help you launch your card program with ease and confidence.",
+    icon: Flag,
+    service: "Best Card Solutions Service",
+    delivery: "Program Management & Strategic Consulting"
+  },
+  {
+    num: 2,
+    title: "Issuing & Card Management",
+    shortTitle: "Issuing",
+    copy: "Issue, manage, and control cards in real time.",
+    icon: CreditCard,
+    service: "Best Card Solutions Service",
+    delivery: "Issuer Processing & Card Management"
+  },
+  {
+    num: 3,
+    title: "Seamless Integrations",
+    shortTitle: "Integrations",
+    copy: "Connect effortlessly with technology platforms and third-party services.",
+    icon: Puzzle,
+    service: "Best Card Solutions Service",
+    delivery: "API Integration & Partnerships"
+  },
+  {
+    num: 4,
+    title: "Security & Compliance",
+    shortTitle: "Security",
+    copy: "Built-in compliance, risk management, and fraud prevention.",
+    icon: ShieldCheck,
+    service: "Best Card Solutions Service",
+    delivery: "Compliance & Risk Management"
+  },
+  {
+    num: 5,
+    title: "Data & Insights",
+    shortTitle: "Insights",
+    copy: "Gain real-time insights to make smarter business decisions.",
+    icon: BarChart3,
+    service: "Best Card Solutions Service",
+    delivery: "Reporting & Intelligence"
+  },
+  {
+    num: 6,
+    title: "Scale & Grow",
+    shortTitle: "Scale",
+    copy: "Scale your program with a reliable partner by your side.",
+    icon: Rocket,
+    service: "Best Card Solutions Service",
+    delivery: "Ongoing Support & Growth"
+  }
+];
+
+// ── MCC Category Setup ──
+type CategoryStatus = "allowed" | "blocked";
+interface Category {
+  id: string;
+  label: string;
+  icon: any;
+  status: CategoryStatus;
+}
+const initialCategories: Category[] = [
+  { id: "bars", label: "Bars & Restaurants", icon: Utensils, status: "allowed" },
+  { id: "gaming", label: "Gaming", icon: Dices, status: "blocked" },
+  { id: "gas", label: "Gas Stations", icon: Fuel, status: "allowed" },
+  { id: "grocery", label: "Grocery Stores", icon: ShoppingBag, status: "allowed" },
+  { id: "liquor", label: "Liquor Stores", icon: Wine, status: "blocked" }
+];
+
+// ── Challenge Flip Card Component ──
 function ChallengeCard({ 
   problemTitle, 
   problemDesc, 
@@ -69,113 +185,711 @@ function ChallengeCard({
   );
 }
 
-export default function ProductsPage() {
+// ── Main Content Component ──
+function ProductsPageContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const tabParam = searchParams.get("tab");
+
+  // Determine active tab
+  const activeTab: TabId = TABS.some(t => t.id === tabParam) 
+    ? (tabParam as TabId) 
+    : "cards";
+
+  const handleTabChange = (tab: TabId) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set("tab", tab);
+    router.replace(`/products?${params.toString()}`, { scroll: false });
+  };
+
+  // State for Cards Tab MCC widget
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const toggleCategoryStatus = (id: string) => {
+    setCategories((prev) =>
+      prev.map((cat) =>
+        cat.id === id ? { ...cat, status: cat.status === "allowed" ? "blocked" : "allowed" } : cat
+      )
+    );
+  };
+
+  // State for Cards Tab Milestones widget
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [isMilestoneHovered, setIsMilestoneHovered] = useState(false);
+
+  useEffect(() => {
+    if (isMilestoneHovered || activeTab !== "cards") return;
+    const interval = setInterval(() => {
+      setActiveSlideIndex((prev) => (prev + 1) % milestones.length);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [isMilestoneHovered, activeSlideIndex, activeTab]);
+
+  // Find challenges & solutions for active tab
+  const challengesMapping: Record<TabId, string> = {
+    cards: "custom-cards",
+    donations: "donations",
+    wallet: "digital-wallets",
+    reporting: "pos-reporting"
+  };
+  
+  const activePillar = productProblemsSolutions.find(
+    (pillar) => pillar.productId === challengesMapping[activeTab]
+  );
+  const challenges = activePillar ? activePillar.challenges : [];
+
   return (
     <>
       <ProductsPageHero />
-      
-      {productSections.map((section, idx) => {
-        const visual = sceneToPanelVisual(section.scene);
-        const isEven = idx % 2 === 0;
-        
-        // Find specific problems/solutions for this product
-        const challengesPillar = productProblemsSolutions.find(
-          (pillar) => pillar.productId === section.id
-        );
-        const challenges = challengesPillar ? challengesPillar.challenges : [];
 
-        return (
-          <section 
-            key={section.id} 
-            className={twMerge(
-              "py-20 text-[#190b35] relative overflow-hidden border-b border-[#190b35]/5",
-              isEven ? "bg-white" : "bg-soft"
-            )}
-          >
-            {/* Background glowing decorations */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-violet/5 rounded-full blur-[100px] pointer-events-none" />
+      {/* ── Sticky Tab Switched Navigation ── */}
+      <div className="sticky top-20 z-40 w-full bg-white/80 backdrop-blur-xl border-b border-[#190b35]/5 shadow-sm">
+        <div className="container-px mx-auto max-w-7xl">
+          <div className="flex overflow-x-auto gap-4 py-4 justify-start md:justify-center scrollbar-none">
+            {TABS.map((tab) => {
+              const TabIcon = tab.icon;
+              const isActive = activeTab === tab.id;
 
-            <div className="container-px mx-auto max-w-7xl relative z-10">
-              
-              {/* Product Info Block */}
-              <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center mb-16">
-                
-                {/* Product Content Column */}
-                <div className={twMerge("space-y-6", isEven ? "" : "lg:order-2")}>
-                  <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">
-                    {section.eyebrow}
-                  </span>
-                  <h2 className="heading-section leading-tight">
-                    {section.title}
-                  </h2>
-                  <p className="text-body max-w-xl">
-                    {section.description}
-                  </p>
-                  <div className="pt-2">
-                    <Link 
-                      href={section.href} 
-                      className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
-                    >
-                      {section.cta} <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Product 3D/Visual Column */}
-                <div className={twMerge("flex justify-center", isEven ? "" : "lg:order-1")}>
-                  <ProductFloatingStage 
-                    visual={visual} 
-                    className="w-full max-w-md min-h-[300px]" 
-                  />
-                </div>
-
-              </div>
-
-              {/* Problems & Solutions Decoders Grid */}
-              <div className="border-t border-[#190b35]/[0.08] pt-12">
-                <div className="mb-10 text-center lg:text-left">
-                  <h3 className="text-xl font-black text-[#190b35]">
-                    Operational Challenges & Solutions
-                  </h3>
-                  <p className="text-xs text-[#3d3157]/70 mt-2">
-                    Explore the most common hurdles for {section.eyebrow} and how the BEST ecosystem resolves them.
-                  </p>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {challenges.map((challenge) => (
-                    <ChallengeCard 
-                      key={challenge.problemId}
-                      problemTitle={challenge.problemTitle}
-                      problemDesc={challenge.problemDesc}
-                      solutionTitle={challenge.solutionTitle}
-                      solutionDesc={challenge.solutionDesc}
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => handleTabChange(tab.id)}
+                  className={twMerge(
+                    "relative flex items-center gap-2 px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none whitespace-nowrap",
+                    isActive 
+                      ? "text-[#190b35]" 
+                      : "text-[#3d3157]/60 hover:text-violet"
+                  )}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeTabPill"
+                      className="absolute inset-0 rounded-full border border-violet/20 bg-violet/8 shadow-inner"
+                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
-                  ))}
-                </div>
-              </div>
-
-            </div>
-          </section>
-        );
-      })}
-
-      {/* Bottom CTA Section */}
-      <section className="bg-soft py-20 text-[#190b35]">
-        <div className="container-px mx-auto max-w-3xl text-center">
-          <div className="rounded-[2rem] border border-violet/14 bg-white p-10 shadow-lg">
-            <h2 className="text-3xl font-black">Tailored for your business ecosystem.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#3d3157]/70">
-              BEST Financial Technologies designs custom payment solutions tailored to your unique operations. Whether you are building card programs, e-wallets, giving platforms, or POS solutions, our team delivers high-compliance integrations designed to scale.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
-                Let’s Connect <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+                  )}
+                  <TabIcon className="h-4 w-4 relative z-10" />
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* ── Animated Tab Content Panel ── */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, filter: "blur(12px)", y: 12 }}
+          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          exit={{ opacity: 0, filter: "blur(12px)", y: -12 }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
+          className="relative text-[#190b35]"
+        >
+          {/* BACKGROUND BLUR HIGHLIGHTS */}
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet/4 rounded-full blur-[120px] pointer-events-none" />
+
+          {/* ========================================================= */}
+          {/* TAB CONTENT: CARDS */}
+          {/* ========================================================= */}
+          {activeTab === "cards" && (
+            <div className="relative">
+              {/* Card Overview */}
+              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
+                <div className="container-px mx-auto max-w-7xl">
+                  <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+                    <div className="space-y-6">
+                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Physical & Virtual Cards</span>
+                      <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Physical & Virtual Issuer Infrastructure</h2>
+                      <p className="text-body max-w-xl">
+                        BEST Financial Technologies designs end-to-end card programs tailored specifically to your unique business operations. Connect physical, virtual, single-load, and reloadable card processing rails under absolute, CAMS-compliant security guardrails.
+                      </p>
+                      
+                      <div className="grid gap-4 mt-6">
+                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:border-violet/24 transition-colors">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                            <Sparkles className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="text-sm font-black">Highly Configurable Loyalty</h4>
+                            <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
+                              Tailor custom benefits, incentive systems, GPR prepaid payouts, and branded company cards.
+                            </p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:border-violet/24 transition-colors">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                            <Lock className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="text-sm font-black">CAMS Compliance-Proofing</h4>
+                            <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
+                              Integrates automatically with KYC, regulatory banking, and secure card processor compliance paths.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Core Program Highlights</span>
+                      <ul className="grid gap-3">
+                        {[
+                          "Branded card strategy & execution launchboards",
+                          "Single-load & reloadable GPR card incentive configurations",
+                          "Direct processor integration & issuing bank paths",
+                          "Unified transaction analytics & operational dashboarding"
+                        ].map((highlight) => (
+                          <li key={highlight} className="rounded-2xl border border-violet/14 bg-white px-5 py-4 text-xs font-semibold leading-6 text-[#3d3157]/[0.78]">
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* MCC Transaction Controls Panel */}
+              <section className="py-20 bg-soft border-b border-[#190b35]/5">
+                <div className="container-px mx-auto max-w-5xl">
+                  <div className="text-center space-y-4 max-w-2xl mx-auto mb-12">
+                    <div className="flex justify-center items-center gap-3 select-none">
+                      <div className="relative h-10 w-10">
+                        <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain" priority />
+                      </div>
+                      <div className="text-left leading-none">
+                        <span className="block font-black text-xl tracking-tight text-[#190b35]">BEST</span>
+                        <span className="block text-[8px] font-black uppercase tracking-[0.25em] text-[#3d3157]/60">Financial Technologies</span>
+                      </div>
+                    </div>
+                    <h2 className="text-3xl font-black tracking-tight text-balance mt-6">
+                      Control exactly where <span className="relative inline-block text-violet font-black">your customers<span className="absolute left-0 bottom-1 w-full h-[6px] bg-violet/15 rounded-full" /></span> use your cards.
+                    </h2>
+                    <p className="text-sm leading-relaxed text-[#3d3157]/70">
+                      BEST Financial Technologies utilizes a merchant MCC code database for our users, so you can allow or block any type of transaction.
+                    </p>
+                  </div>
+
+                  <div className="relative rounded-[2.5rem] border border-violet/14 bg-white p-8 shadow-md max-w-4xl mx-auto">
+                    <div className="flex border-b border-[#190b35]/[0.08] pb-1">
+                      <div className="relative pb-3 px-6 flex items-center gap-2 select-none cursor-default font-black text-sm text-violet">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet text-white text-[10px]">1</span>
+                        Merchant Codes
+                        <span className="absolute bottom-0 inset-x-4 h-[3px] bg-violet rounded-t-full" />
+                      </div>
+                    </div>
+
+                    <p className="text-center text-[10px] font-black uppercase tracking-wider text-violet/60 mt-6 select-none animate-pulse">
+                      💡 Click any category card to toggle permission and preview transaction block controls
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-5">
+                      {categories.map((cat) => {
+                        const IconComponent = cat.icon;
+                        const isAllowed = cat.status === "allowed";
+                        
+                        return (
+                          <button
+                            key={cat.id}
+                            onClick={() => toggleCategoryStatus(cat.id)}
+                            className={twMerge(
+                              "flex flex-col items-center justify-center p-3 sm:p-5 md:p-6 w-[125px] sm:w-[140px] md:w-[150px] aspect-square rounded-[1.5rem] sm:rounded-[2rem] border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md outline-none",
+                              isAllowed 
+                                ? "border-[#4bcd3e]/40 hover:border-[#4bcd3e]/70 shadow-sm shadow-[#4bcd3e]/5" 
+                                : "border-red-400/40 hover:border-red-400/70 shadow-sm shadow-red-500/5"
+                            )}
+                          >
+                            <div className={twMerge(
+                              "relative flex h-14 w-14 items-center justify-center rounded-full border mb-4",
+                              isAllowed 
+                                ? "bg-[#4bcd3e]/5 border-[#4bcd3e]/20 text-[#4bcd3e]" 
+                                : "bg-red-500/5 border-red-500/20 text-red-500"
+                            )}>
+                              <IconComponent className="h-6 w-6" />
+                              <span className={twMerge(
+                                "absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-white shadow-sm border-2 border-white",
+                                isAllowed ? "bg-[#4bcd3e]" : "bg-red-500"
+                              )}>
+                                {isAllowed ? <Check className="h-3 w-3 stroke-[3px]" /> : <X className="h-3 w-3 stroke-[3px]" />}
+                              </span>
+                            </div>
+                            <span className="text-xs font-black text-[#190b35] text-center leading-tight">{cat.label}</span>
+                            <span className={twMerge("mt-2 text-[9px] font-black uppercase tracking-wider", isAllowed ? "text-[#4bcd3e]" : "text-red-500")}>
+                              {isAllowed ? "Allowed" : "Blocked"}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Milestones Track Section */}
+              <section className="py-20 bg-soft border-b border-[#190b35]/5">
+                <div className="container-px mx-auto max-w-6xl">
+                  <div className="text-center max-w-3xl mx-auto mb-12">
+                    <h2 className="heading-section">Your Path to Card Program Launch</h2>
+                    <p className="mt-4 text-body">
+                      How BEST Financial Technologies partners with your organization through every milestone—delivering issuer compliance, custom processors, and scalable card networks.
+                    </p>
+                  </div>
+
+                  <div className="flex border-b border-[#190b35]/[0.08] justify-start md:justify-center overflow-x-auto scrollbar-none max-w-4xl mx-auto w-full px-2 gap-1 md:gap-2">
+                    {milestones.map((ms, index) => {
+                      const isActive = activeSlideIndex === index;
+                      return (
+                        <button
+                          key={ms.num}
+                          onClick={() => setActiveSlideIndex(index)}
+                          className={twMerge(
+                            "flex items-center gap-2 px-3 py-3 md:px-5 md:py-4 rounded-t-2xl font-black text-xs transition-all duration-300 relative outline-none whitespace-nowrap",
+                            isActive ? "text-violet bg-white border-t border-x border-violet/14" : "text-[#3d3157]/50 hover:text-violet bg-transparent"
+                          )}
+                        >
+                          <span className={twMerge(
+                            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-black transition-colors",
+                            isActive ? "bg-violet text-white" : "bg-[#190b35]/5 text-[#3d3157]/70"
+                          )}>
+                            {ms.num}
+                          </span>
+                          <span className="hidden sm:inline font-bold tracking-tight">{ms.shortTitle}</span>
+                          {isActive && (
+                            <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 inset-x-0 h-[3px] bg-violet rounded-t-full" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div 
+                    onMouseEnter={() => setIsMilestoneHovered(true)}
+                    onMouseLeave={() => setIsMilestoneHovered(false)}
+                    className="relative mt-8 rounded-[2.5rem] border border-violet/14 bg-white p-8 md:p-12 shadow-lg max-w-4xl mx-auto overflow-hidden min-h-[340px] md:min-h-[300px] flex items-center transition-all duration-300 hover:border-violet/24"
+                  >
+                    <div className="absolute top-4 right-6 flex items-center gap-2 select-none pointer-events-none z-20">
+                      <span className={twMerge("flex h-2 w-2 rounded-full", isMilestoneHovered ? "bg-[#3d3157]/30 animate-none" : "bg-[#4bcd3e] animate-pulse")} />
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#3d3157]/40">
+                        {isMilestoneHovered ? "Auto-play: Paused" : "Auto-play: Active"}
+                      </span>
+                    </div>
+
+                    <div className="w-full overflow-hidden relative z-10">
+                      <motion.div className="flex" animate={{ x: `-${activeSlideIndex * 100}%` }} transition={{ type: "spring", stiffness: 180, damping: 24 }}>
+                        {milestones.map((ms) => {
+                          const ActiveIcon = ms.icon;
+                          return (
+                            <div key={ms.num} className="w-full shrink-0 text-left flex items-center min-h-[220px] relative overflow-hidden pr-2">
+                              <div className="absolute right-0 bottom-0 opacity-[0.03] text-[#190b35] pointer-events-none select-none z-0">
+                                <ActiveIcon className="h-60 w-60 stroke-[1px]" />
+                              </div>
+                              <div className="w-full flex flex-col md:grid md:grid-cols-[1.5fr_auto_1.2fr] items-center gap-6 md:gap-12 relative z-10">
+                                <div className="w-full text-left space-y-4">
+                                  <div className="flex items-center gap-3">
+                                    <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-3 py-1 text-[10px] font-black text-violet select-none">
+                                      Milestone {ms.num} of 6
+                                    </span>
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet/5 text-violet">
+                                      <ActiveIcon className="h-4 w-4" />
+                                    </span>
+                                  </div>
+                                  <h3 className="text-2xl md:text-3xl font-black tracking-tight text-[#190b35]">{ms.title}</h3>
+                                  <p className="text-sm leading-relaxed text-[#3d3157]/70">{ms.copy}</p>
+                                </div>
+                                <div className="hidden md:block w-[1px] h-28 bg-[#190b35]/[0.08] self-stretch" />
+                                <div className="w-full text-left md:pl-6 space-y-3">
+                                  <span className="block text-[10px] font-black uppercase tracking-[0.15em] text-violet">{ms.service}</span>
+                                  <h4 className="text-lg md:text-xl font-black text-[#190b35] leading-snug">{ms.delivery}</h4>
+                                  <p className="text-[11px] text-[#3d3157]/60 leading-relaxed">Integrated directly with our unified API ecosystem for automated compliance auditing.</p>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </motion.div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center items-center gap-3 mt-8 select-none">
+                    {milestones.map((_, index) => {
+                      const isActive = activeSlideIndex === index;
+                      return (
+                        <button
+                          key={index}
+                          onClick={() => setActiveSlideIndex(index)}
+                          className="relative h-6 w-6 flex items-center justify-center focus:outline-none"
+                          aria-label={`Go to milestone ${index + 1}`}
+                        >
+                          {isActive ? (
+                            <motion.div layoutId="activeDotRing" className="absolute inset-0 rounded-full border-2 border-violet/30" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
+                          ) : null}
+                          <div className={twMerge("h-2 w-2 rounded-full transition-all duration-300", isActive ? "bg-violet scale-125" : "bg-[#190b35]/20 hover:bg-[#190b35]/40")} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* TAB CONTENT: DONATIONS */}
+          {/* ========================================================= */}
+          {activeTab === "donations" && (
+            <div className="relative">
+              {/* Detail section */}
+              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
+                <div className="container-px mx-auto max-w-7xl">
+                  <p className="max-w-2xl text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
+                  
+                  <div className="mt-10 grid gap-5 md:grid-cols-3">
+                    {[
+                      {
+                        title: "Giving at the speed of light",
+                        copy: "Your payment to your house of worship or not-for-profit is processed quickly and securely."
+                      },
+                      {
+                        title: "Includes the power of communication",
+                        copy: "Not only can one make a donation, they can communicate via our powerful instant SMS service whether it be for prayer or to blast out a message to the membership."
+                      },
+                      {
+                        title: "Complete Reporting",
+                        copy: "Online dashboards featuring custom donation categories, brand logos, comprehensive reconciliation, and automated tax receipt generation."
+                      }
+                    ].map((step, index) => (
+                      <div
+                        key={step.title}
+                        className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28"
+                      >
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet/10 text-sm font-black text-violet">
+                          {index + 1}
+                        </span>
+                        <h3 className="mt-4 text-xl font-black">{step.title}</h3>
+                        <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">{step.copy}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Mockup section */}
+              <section className="py-20 bg-white border-b border-[#190b35]/5">
+                <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+                  <ProductMockup variant="donations" />
+                  <div>
+                    <h3 className="text-2xl font-black mb-4">Ecosystem Highlights</h3>
+                    <ul className="grid gap-4">
+                      {[
+                        "High-conversion donation flows and giving pages",
+                        "Donor trust signals and transparent reporting",
+                        "Recurring and campaign-based giving models",
+                        "Settlement and reconciliation visibility for nonprofits and churches"
+                      ].map((item) => (
+                        <li key={item} className="rounded-2xl border border-violet/14 bg-soft px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* TAB CONTENT: WALLET */}
+          {/* ========================================================= */}
+          {activeTab === "wallet" && (
+            <div className="relative">
+              {/* Detail section */}
+              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
+                <div className="container-px mx-auto max-w-7xl">
+                  <p className="max-w-2xl text-body">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
+                  
+                  <div className="mt-10 grid gap-5 md:grid-cols-3">
+                    {[
+                      {
+                        title: "Create virtual cards on the fly",
+                        copy: "Instantly generate virtual cards with custom balance limits for immediate transactions and secure online payments."
+                      },
+                      {
+                        title: "Link accounts with ease",
+                        copy: "Integrate bank accounts and cards to smoothly move balances between consumer and digital wallet accounts."
+                      },
+                      {
+                        title: "Secure and versatile",
+                        copy: "Enjoy a secure, intuitive digital wallet designed with gaming ecosystems in mind but engineered for any broader application."
+                      }
+                    ].map((step, index) => (
+                      <div
+                        key={step.title}
+                        className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28"
+                      >
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet/10 text-sm font-black text-violet">
+                          {index + 1}
+                        </span>
+                        <h3 className="mt-4 text-xl font-black">{step.title}</h3>
+                        <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">{step.copy}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Mockup section */}
+              <section className="py-20 bg-white border-b border-[#190b35]/5">
+                <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+                  <ProductMockup variant="wallet" />
+                  <div>
+                    <h3 className="text-2xl font-black mb-4">Ecosystem Highlights</h3>
+                    <ul className="grid gap-4">
+                      {[
+                        "Create virtual cards on the fly for web or wallet platforms",
+                        "Send and receive funds with a clean mobile wallet experience",
+                        "Link accounts instantly for faster onboarding",
+                        "Program controls for scale, compliance, and operational confidence"
+                      ].map((item) => (
+                        <li key={item} className="rounded-2xl border border-violet/14 bg-soft px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-6 text-sm font-bold text-violet/80">www.dubhubwallet.com</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* TAB CONTENT: REPORTING */}
+          {/* ========================================================= */}
+          {activeTab === "reporting" && (
+            <div className="relative">
+              {/* Product overview grid */}
+              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
+                <div className="container-px mx-auto max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+                  <div className="space-y-10">
+                    <div>
+                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Retail POS & Compliance</span>
+                      <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight mt-2">Custom POS & Highly-Regulated Integrations</h2>
+                      <p className="mt-4 text-body">
+                        Flexible data frameworks designed to connect cash-intensive retail setups directly with robust banking and automated compliance workflows.
+                      </p>
+                    </div>
+
+                    {/* Cannabis Retail POS Support */}
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                          <Layers className="h-5 w-5" />
+                        </span>
+                        <h3 className="text-lg font-black">Cannabis Retail POS Support</h3>
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                        Robust frameworks for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep dispensaries compliant at the checkout line.
+                      </p>
+                    </div>
+
+                    {/* C-Stores Card */}
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                          <Store className="h-5 w-5" />
+                        </span>
+                        <h3 className="text-lg font-black">Convenience Store (C-Stores) Systems</h3>
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                        Solutions engineered for fast card transactions, cash management reconciliation, multi-station terminal reporting, and high-frequency store reporting dashboards.
+                      </p>
+                    </div>
+
+                    {/* Compliance & CTR Card */}
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                          <ShieldCheck className="h-5 w-5" />
+                        </span>
+                        <h3 className="text-lg font-black">Compliance & Automatic CTR Filing</h3>
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                        Real-time Currency Transaction Report (CTR) automation, BSA monitoring, and risk indicators to manage regulatory filings dynamically and prevent operational bottlenecks.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Dashboard Live Mockup */}
+                  <div className="relative">
+                    <div className="absolute -inset-4 rounded-[2.5rem] bg-violet/10 blur-3xl opacity-60" />
+                    <div className="relative overflow-hidden rounded-[2rem] border border-violet/20 bg-white p-6 shadow-md backdrop-blur-xl">
+                      <div className="rounded-xl bg-[#190b35] text-white p-5 font-sans">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                          <div className="flex items-center gap-2">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                            <span className="ml-2 text-[10px] font-bold uppercase tracking-wider text-white/50">POS Workspace v2.0</span>
+                          </div>
+                          <span className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-wider text-[#10b981] bg-[#10b981]/10 px-2 py-0.5 rounded">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#10b981] animate-ping" />
+                            LIVE
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 mb-5">
+                          <div className="rounded-lg border border-white/5 bg-white/5 p-3">
+                            <p className="text-[10px] text-white/40 font-bold uppercase">Compliance Score</p>
+                            <p className="text-lg font-black text-[#10b981]">100% Approved</p>
+                          </div>
+                          <div className="rounded-lg border border-white/5 bg-white/5 p-3">
+                            <p className="text-[10px] text-white/40 font-bold uppercase">CTR Filings Today</p>
+                            <p className="text-lg font-black text-violet-300">14 Automated</p>
+                          </div>
+                        </div>
+
+                        <div className="rounded-lg bg-white/5 p-4 border border-white/5 mb-5">
+                          <div className="flex items-center justify-between mb-3 text-xs text-white/60">
+                            <p className="font-bold">Reconciliation Flow</p>
+                            <p className="text-[10px] text-white/40">Last 7 Days</p>
+                          </div>
+                          <div className="flex items-end justify-between gap-2 h-24 pt-2">
+                            {[35, 68, 48, 92, 58, 80, 70].map((height, i) => (
+                              <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                                <div className="w-full rounded-t bg-gradient-to-t from-violet to-violet-300 transition-all duration-500" style={{ height: `${height * 0.7}px` }} />
+                                <span className="text-[8px] text-white/30">Day {i + 1}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="rounded-lg bg-white/5 p-4 border border-white/5 text-[11px]">
+                          <p className="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Activity Monitor</p>
+                          <div className="space-y-2 font-mono">
+                            <div className="flex justify-between border-b border-white/5 pb-1.5">
+                              <span className="text-[#10b981]">✓ TX #4928 (Dispensary #1)</span>
+                              <span className="text-white/60">$245.50</span>
+                            </div>
+                            <div className="flex justify-between border-b border-white/5 pb-1.5">
+                              <span className="text-[#10b981]">✓ TX #4927 (C-Store #3)</span>
+                              <span className="text-white/60">$42.80</span>
+                            </div>
+                            <div className="flex justify-between border-b border-white/5 pb-1.5">
+                              <span className="text-violet-300">⚙ CTR Auto-File #084</span>
+                              <span className="text-[#10b981] font-bold">SUCCESS</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 border-t border-[#190b35]/[0.08] pt-4">
+                        <p className="text-xs font-black uppercase tracking-wider text-violet">Interactive Mockup Highlights</p>
+                        <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-[#3d3157]/[0.78]">
+                          <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-violet shrink-0" /> <span>Real-time transaction flow</span></div>
+                          <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-violet shrink-0" /> <span>Reconciliation chart</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Reporting & Operational Workflows */}
+              <section className="py-20 bg-soft border-b border-[#190b35]/5">
+                <div className="container-px mx-auto max-w-7xl">
+                  <h2 className="heading-section">Reporting Workflows, Reconciliation, & Monitoring</h2>
+                  <p className="mt-4 max-w-2xl text-body">How the platform consolidates transaction pipelines, matches ledgers, and detects anomalies dynamically.</p>
+                  
+                  <div className="mt-12 grid gap-6 md:grid-cols-3">
+                    {[
+                      {
+                        title: "Reconciliation",
+                        copy: "Automated matching engine that ties physical sales outputs, card deposits, and cash collections directly with bank ledger records to minimize auditing hours."
+                      },
+                      {
+                        title: "Monitoring",
+                        copy: "Dynamic transaction velocity monitoring, risk score evaluation, and automatic AML compliance checks happening synchronously as items are rung up."
+                      },
+                      {
+                        title: "Analytics & Reporting UI",
+                        copy: "Bespoke enterprise analytics detailing gross sales, margin distributions, cash-in-transit states, and operational health summaries in elegant downloadable forms."
+                      }
+                    ].map((step, index) => (
+                      <div key={step.title} className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-sm">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet/10 text-sm font-black text-violet">
+                          {index + 1}
+                        </span>
+                        <h3 className="mt-4 text-xl font-black">{step.title}</h3>
+                        <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">{step.copy}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* PROBLEMS & SOLUTIONS SECONDS GRID (FOR EACH PRODUCT) */}
+          {/* ========================================================= */}
+          {challenges.length > 0 && (
+            <section className="py-16 bg-soft border-b border-[#190b35]/5">
+              <div className="container-px mx-auto max-w-7xl">
+                <div className="border-t border-[#190b35]/[0.08] pt-12">
+                  <div className="mb-10 text-center lg:text-left">
+                    <h3 className="text-2xl font-black text-[#190b35]">Operational Challenges & Solutions</h3>
+                    <p className="text-sm text-[#3d3157]/70 mt-2">
+                      Explore the most common hurdles for this product and how the BEST ecosystem resolves them.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {challenges.map((challenge) => (
+                      <ChallengeCard 
+                        key={challenge.problemId}
+                        problemTitle={challenge.problemTitle}
+                        problemDesc={challenge.problemDesc}
+                        solutionTitle={challenge.solutionTitle}
+                        solutionDesc={challenge.solutionDesc}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ========================================================= */}
+          {/* UNIFIED CALL-TO-ACTION (CTA) */}
+          {/* ========================================================= */}
+          <section className="py-20 bg-soft text-[#190b35]">
+            <div className="container-px mx-auto max-w-3xl text-center">
+              <div className="rounded-[2.5rem] border border-violet/14 bg-white p-10 shadow-lg">
+                <h2 className="text-3xl font-black">Tailored for your business ecosystem.</h2>
+                <p className="mt-4 text-sm leading-relaxed text-[#3d3157]/70">
+                  BEST Financial Technologies designs custom payment solutions tailored to your unique operations. Whether you are building card programs, e-wallets, giving platforms, or POS solutions, our team delivers high-compliance integrations designed to scale.
+                </p>
+                <div className="mt-8 flex justify-center">
+                  <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                    Let’s Connect <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </motion.div>
+      </AnimatePresence>
     </>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-soft animate-pulse flex items-center justify-center text-violet font-black">Loading products dashboard...</div>}>
+      <ProductsPageContent />
+    </Suspense>
   );
 }

@@ -103,7 +103,7 @@ function NavDropdown({
     if (!anchorRef.current) return;
     const rect = anchorRef.current.getBoundingClientRect();
     setMenuPos({
-      top: rect.bottom + 12,
+      top: rect.bottom,
       right: Math.max(12, window.innerWidth - rect.right)
     });
   }, []);
@@ -146,7 +146,7 @@ function NavDropdown({
       {typeof document !== "undefined" && open && menuPos
         ? createPortal(
             <div
-              className="fixed z-[9999]"
+              className="fixed z-[9999] pt-3"
               style={{ top: menuPos.top, right: menuPos.right }}
               onMouseEnter={openMenu}
               onMouseLeave={close}

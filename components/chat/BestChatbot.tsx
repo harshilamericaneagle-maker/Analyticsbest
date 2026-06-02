@@ -9,10 +9,10 @@ const greeting =
   "Hi, I can help you explore BEST Financial Technologies’ payment solutions. Are you interested in card programs, Custom Donation Platforms, DubHub E-Wallet, or POS/reporting systems?";
 
 const quickReplies = [
-  { label: "Custom Card Programs", href: "/products/custom-card-programs" },
-  { label: "Custom Donation Platforms", href: "/products/custom-donation-platforms" },
-  { label: "DubHub E-Wallet", href: "/products/dubhub-ewallet" },
-  { label: "POS & Reporting", href: "/products/pos-reporting-systems" },
+  { label: "Custom Card Programs", href: "/products?tab=cards" },
+  { label: "Custom Donation Platforms", href: "/products?tab=donations" },
+  { label: "DubHub E-Wallet", href: "/products?tab=wallet" },
+  { label: "POS & Reporting", href: "/products?tab=reporting" },
   { label: "Let’s Connect", href: "/contact" }
 ];
 

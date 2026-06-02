@@ -88,14 +88,35 @@ export function HeroSlideshow() {
               key={activeIndex}
               custom={direction}
               variants={{
-                enter: (dir: number) => ({ x: dir > 0 ? "100%" : "-100%", opacity: 0.6 }),
-                center: { x: 0, opacity: 1 },
-                exit:  (dir: number) => ({ x: dir > 0 ? "-100%" : "100%",  opacity: 0.6 }),
+                enter: (dir: number) => ({
+                  x: dir > 0 ? "110%" : "-110%",
+                  opacity: 0,
+                  filter: "blur(16px)"
+                }),
+                center: {
+                  x: 0,
+                  opacity: 1,
+                  filter: ["blur(16px)", "blur(12px)", "blur(0px)"],
+                  transition: {
+                    x: { duration: 0.8, ease: [0.25, 1, 0.5, 1] },
+                    filter: { times: [0, 0.4, 1], duration: 0.8, ease: "easeOut" },
+                    opacity: { duration: 0.6, ease: "easeOut" }
+                  }
+                },
+                exit: (dir: number) => ({
+                  x: [0, 0, dir > 0 ? "-110%" : "110%"],
+                  opacity: [1, 0.8, 0],
+                  filter: ["blur(0px)", "blur(16px)", "blur(16px)"],
+                  transition: {
+                    x: { times: [0, 0.35, 1], duration: 0.8, ease: "easeInOut" },
+                    filter: { times: [0, 0.35, 1], duration: 0.8, ease: "easeIn" },
+                    opacity: { times: [0, 0.35, 1], duration: 0.8, ease: "easeIn" }
+                  }
+                })
               }}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={SLIDE_TRANSITION}
               className="absolute inset-0 w-full h-full"
             >
               <Image

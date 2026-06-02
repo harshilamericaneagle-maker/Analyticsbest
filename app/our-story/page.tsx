@@ -16,11 +16,11 @@ export default function OurStoryPage() {
         description="BEST Financial Technologies brings together card program knowledge, digital payment thinking, donation platform concepts, and compliance-aware execution."
       />
 
-      {/* Who We Work With Section */}
+      {/* Some of Our Partners Section */}
       <section className="bg-white py-16 text-[#190b35]">
         <div className="container-px mx-auto max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="heading-section">Who We Work With</h2>
+            <h2 className="heading-section">Some of Our Partners</h2>
             <p className="mt-4 text-body max-w-2xl mx-auto">
               We integrate directly with industry-leading payment rails, compliance systems, core processors, and banking networks.
             </p>

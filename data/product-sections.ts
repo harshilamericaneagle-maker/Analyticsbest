@@ -17,7 +17,7 @@ export const productSections: ProductSection[] = [
     title: "Card Programs with Flexibility",
     description:
       "Launch branded prepaid and debit programs with configurable limits, card art, fulfillment workflows, and processor-ready APIs.",
-    href: "/products/custom-card-programs",
+    href: "/products?tab=cards",
     cta: "Explore card programs",
     scene: "cards"
   },
@@ -27,7 +27,7 @@ export const productSections: ProductSection[] = [
     title: "Donations with Impact.",
     description:
       "Support recurring gifts, campaign pages, and donor-friendly checkout with reporting that keeps finance and fundraising aligned.",
-    href: "/products/custom-donation-platforms",
+    href: "/products?tab=donations",
     cta: "Explore donation platforms",
     scene: "donations"
   },
@@ -37,7 +37,7 @@ export const productSections: ProductSection[] = [
     title: "A minimalist wallet with power",
     description:
       "Create virtual cards on the fly, send and receive funds, and link accounts instantly for web or wallet platforms.",
-    href: "/products/dubhub-ewallet",
+    href: "/products?tab=wallet",
     cta: "Explore DubHub E-Wallet",
     scene: "wallet"
   },
@@ -47,7 +47,7 @@ export const productSections: ProductSection[] = [
     title: "Compliance-ready reporting and operational intelligence.",
     description:
       "Connect in-store activity to dashboards, CTR workflows, reconciliation views, and exception queues for cannabis, C-stores, and regulated operators.",
-    href: "/products/pos-reporting-systems",
+    href: "/products?tab=reporting",
     cta: "Explore POS & reporting",
     scene: "pos"
   }
