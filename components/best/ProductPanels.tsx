@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
@@ -103,7 +104,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         whileHover="hover"
         animate="rest"
         variants={cardVariants}
-        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border transition-colors ${
+        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-colors ${
           isCardProgram
             ? "border-white/10 bg-[#0f0a21] hover:border-white/25"
             : "border-violet/14 bg-white hover:border-violet/45"
@@ -130,12 +131,12 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
               loop
               playsInline
               poster="/videos/card-poster.jpg"
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              className="absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover pointer-events-none rounded-[2rem]"
             >
               <source src="/videos/card-bg.mp4" type="video/mp4" />
               <source src="/videos/card-bg.mov" type="video/quicktime" />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
+            <div className="absolute -inset-[1px] bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none rounded-[2rem]" />
           </>
         )}
         <motion.div
@@ -145,6 +146,16 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         />
 
         <div className="relative flex flex-1 flex-col z-10">
+          {/* Top-Left Branded Card Logo */}
+          {isCardProgram && (
+            <div className="absolute left-0 top-1.5 z-20 flex items-center gap-2 select-none opacity-90">
+              <div className="relative h-5 w-5">
+                <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain invert brightness-0" />
+              </div>
+              <span className="font-black text-xs tracking-wider uppercase text-white">BEST</span>
+            </div>
+          )}
+
           {/* Monzo-Style Top-Right Circular Arrow Icon */}
           <div className="absolute right-0 top-0 z-20">
             <motion.div
