@@ -295,8 +295,22 @@ function ProductsPageContent() {
           {activeTab === "cards" && (
             <div className="relative">
               {/* Card Overview */}
-              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
-                <div className="container-px mx-auto max-w-7xl">
+              <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
+                {/* Background Video */}
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster="/videos/card-poster.jpg"
+                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-20 blur-[2px]"
+                >
+                  <source src="/videos/card-bg.mp4" type="video/mp4" />
+                  <source src="/videos/card-bg.mov" type="video/quicktime" />
+                </video>
+                <div className="absolute inset-0 bg-white/80 z-0" />
+
+                <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
                     <div className="space-y-6">
                       <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Physical & Virtual Cards</span>

@@ -11,30 +11,34 @@ const panels = [
   {
     title: "Custom Card Programs",
     description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
-    href: "/products?tab=cards",
+    href: "/products/custom-card-programs",
     accent: "from-aqua via-violet to-brand-700",
-    visual: "cards" as const
+    visual: "cards" as const,
+    ctaText: "Explore Card Programs"
   },
   {
     title: "Custom Donation Platform",
     description: "Digital giving experiences for houses of worship and nonprofits, with reporting and donor engagement in mind.",
     href: "/products?tab=donations",
     accent: "from-plasma via-violet to-[#c084fc]",
-    visual: "donations" as const
+    visual: "donations" as const,
+    ctaText: "Explore product"
   },
   {
     title: "DubHub E-Wallet",
     description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
     href: "/products?tab=wallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
-    visual: "wallet" as const
+    visual: "wallet" as const,
+    ctaText: "Explore product"
   },
   {
     title: "POS & Reporting Systems",
     description: "Complete point of sale solutions for cannabis, retail and compliance (CTR) reporting.",
     href: "/products?tab=reporting",
     accent: "from-brand-700 via-violet to-plasma",
-    visual: "reporting" as const
+    visual: "reporting" as const,
+    ctaText: "Explore product"
   }
 ];
 
@@ -90,6 +94,8 @@ export function ProductPanels() {
 }
 
 function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
+  const isCardProgram = panel.title === "Custom Card Programs";
+
   return (
     <Link href={panel.href} className="block h-full outline-none">
       <motion.div
@@ -99,6 +105,23 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         variants={cardVariants}
         className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
       >
+        {isCardProgram && (
+          <>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/videos/card-poster.jpg"
+              className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-20 blur-[1px]"
+            >
+              <source src="/videos/card-bg.mp4" type="video/mp4" />
+              <source src="/videos/card-bg.mov" type="video/quicktime" />
+            </video>
+            <div className="absolute inset-0 bg-white/80 z-0" />
+          </>
+        )}
+
         <motion.div
           variants={glowVariants}
           className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
@@ -115,7 +138,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           aria-hidden
         />
 
-        <div className="relative flex flex-1 flex-col">
+        <div className="relative flex flex-1 flex-col z-10">
           {/* Monzo-Style Top-Right Circular Arrow Icon */}
           <div className="absolute right-0 top-0 z-20">
             <motion.div
@@ -144,7 +167,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             <p className="mt-2 text-sm leading-6 text-[#3d3157]/70">{panel.description}</p>
             <motion.div variants={ctaVariants} className="mt-3">
               <span className="inline-flex items-center gap-2 text-sm font-black text-violet">
-                Explore product <ArrowRight className="h-4 w-4" />
+                {panel.ctaText || "Explore product"} <ArrowRight className="h-4 w-4" />
               </span>
             </motion.div>
           </motion.div>

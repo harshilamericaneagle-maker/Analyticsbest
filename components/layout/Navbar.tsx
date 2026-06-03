@@ -3,6 +3,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -17,6 +18,10 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  const isHome = pathname === "/";
+  const isDarkHeader = isHome && !scrolled;
 
   useLayoutEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -28,14 +33,21 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed left-0 top-0 z-[200] w-full overflow-visible text-[#190b35] transition-all duration-300 ${
+        className={`fixed left-0 top-0 z-[200] w-full overflow-visible transition-all duration-300 ${
           scrolled
-            ? "bg-white/75 backdrop-blur-xl shadow-sm shadow-violet/5"
-            : "bg-transparent backdrop-blur-none"
+            ? "bg-white/75 backdrop-blur-xl shadow-sm shadow-violet/5 text-[#190b35]"
+            : isDarkHeader
+              ? "bg-transparent backdrop-blur-none text-white"
+              : "bg-transparent backdrop-blur-none text-[#190b35]"
         }`}
       >
         <nav className="container-px relative mx-auto flex h-20 max-w-7xl items-center justify-between overflow-visible">
-          <Link href="/" className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full">
+          <Link
+            href="/"
+            className={`focus-ring flex min-w-0 shrink items-center gap-3 rounded-full transition-all duration-300 ${
+              isDarkHeader ? "bg-white/95 px-4 py-1.5 shadow-md border border-violet/10" : ""
+            }`}
+          >
             <BrandLogo size={50} showLabel />
           </Link>
 
@@ -49,10 +61,15 @@ export function Navbar() {
               items={navigation.whoWeAre}
               ctaHref="/our-story"
               ctaText="Read our story"
+              isDark={isDarkHeader}
             />
             <Link
               href="/contact"
-              className="focus-ring rounded-full px-5 py-2 text-sm font-bold text-[#190b35]/80 transition hover:bg-violet/8 hover:text-violet"
+              className={`focus-ring rounded-full px-5 py-2 text-sm font-bold transition ${
+                isDarkHeader
+                  ? "text-white/80 hover:bg-white/10 hover:text-white"
+                  : "text-[#190b35]/80 hover:bg-violet/8 hover:text-violet"
+              }`}
             >
               Let&apos;s Connect
             </Link>
@@ -63,7 +80,11 @@ export function Navbar() {
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-violet/14 bg-white/50 text-[#190b35] lg:hidden"
+            className={`focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border transition lg:hidden ${
+              isDarkHeader
+                ? "border-white/20 bg-white/10 text-white"
+                : "border-violet/14 bg-white/50 text-[#190b35]"
+            }`}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -84,7 +105,8 @@ function NavDropdown({
   setActiveMenu,
   items,
   ctaHref,
-  ctaText
+  ctaText,
+  isDark
 }: {
   label: string;
   href: string;
@@ -94,6 +116,7 @@ function NavDropdown({
   items: any[];
   ctaHref: string;
   ctaText: string;
+  isDark: boolean;
 }) {
   const anchorRef = useRef<HTMLDivElement>(null);
   const [menuPos, setMenuPos] = useState<MenuPosition | null>(null);
@@ -137,7 +160,11 @@ function NavDropdown({
     >
       <Link
         href={href}
-        className="focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-[#190b35]/75 transition hover:bg-violet/8 hover:text-[#190b35]"
+        className={`focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold transition ${
+          isDark
+            ? "text-white/75 hover:bg-white/10 hover:text-white"
+            : "text-[#190b35]/75 hover:bg-violet/8 hover:text-[#190b35]"
+        }`}
       >
         {label}
         <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} />

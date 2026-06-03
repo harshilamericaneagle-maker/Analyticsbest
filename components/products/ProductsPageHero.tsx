@@ -12,8 +12,20 @@ import { twMerge } from "tailwind-merge";
 export function ProductsPageHero() {
   return (
     <section className="hero-surface relative overflow-x-clip overflow-y-visible pb-16 text-[#190b35] sm:pb-20 lg:pb-24">
-      <HeroSweepBackground />
-      <motion.div className="container-px nav-clearance relative z-[1] mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/videos/product-poster.jpg"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-sm"
+      >
+        <source src="/videos/product-bg.mp4" type="video/mp4" />
+        <source src="/videos/product-bg.mov" type="video/quicktime" />
+      </video>
+
+      <motion.div className="container-px nav-clearance relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}

@@ -5,11 +5,13 @@ import { SECTION_WAVE_PATH, SECTION_WAVE_VIEWBOX, type SectionWaveTone, sectionW
 export function SectionWave({
   tone,
   height = "h-28 sm:h-36",
-  className
+  className,
+  style
 }: {
   tone: SectionWaveTone;
   height?: string;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   return (
     <svg
@@ -19,6 +21,7 @@ export function SectionWave({
         sectionWaveToneClass[tone],
         className
       )}
+      style={style}
       viewBox={SECTION_WAVE_VIEWBOX}
       preserveAspectRatio="none"
       aria-hidden="true"

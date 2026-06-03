@@ -12,19 +12,29 @@ import { site } from "@/data/site";
 
 export function AnimatedHero() {
   return (
-    <section className="relative min-h-[70svh] overflow-x-clip overflow-y-visible bg-[#fcfaff] text-white">
-      <HeroSweepBackground gridOpacity={24} sweepOpacity={30} />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(155,92,255,0.18),transparent_30%),radial-gradient(circle_at_82%_18%,rgba(34,242,255,0.22),transparent_38%),linear-gradient(105deg,#fcfaff_0%,#f5f0ff_45%,#e8dfff_100%)]" />
+    <section className="relative min-h-[70svh] overflow-x-clip overflow-y-visible bg-[#090514] text-white">
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/videos/hero-poster.jpg"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm"
+      >
+        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        <source src="/videos/hero-bg.mov" type="video/quicktime" />
+      </video>
 
-      <div className="container-px nav-clearance relative z-0 mx-auto grid min-h-[70svh] max-w-7xl grid-cols-1 items-center gap-8 pb-28 lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="container-px nav-clearance relative z-10 mx-auto grid min-h-[70svh] max-w-7xl grid-cols-1 items-center gap-8 pb-28 lg:grid-cols-[0.95fr_1.05fr]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <h1 className="mt-6 heading-hero text-balance text-[#190b35]">Where Modern Payment Solutions Converge</h1>
-          <p className="mt-5 max-w-2xl text-pretty text-body">
+          <h1 className="mt-6 heading-hero text-balance text-white">Where Modern Payment Solutions Converge</h1>
+          <p className="mt-5 max-w-2xl text-pretty text-purple-100/80 text-lg leading-relaxed">
             A full suite of payment platforms including custom card programs, donation platforms, custom POS systems,
             gaming e-wallets, and compliance reporting tools under one roof.
           </p>
-          <p className="mt-4 max-w-2xl text-pretty text-body font-semibold text-violet">
-            Built on experience, ready to scale.
+          <p className="mt-4 max-w-2xl text-pretty text-lg font-bold text-violet-300">
+            Built on Experience. Ready to Scale.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <HeroButton href="/products" variant="solid">
@@ -47,7 +57,7 @@ function HeroButton({ href, children, variant }: { href: string; children: React
   const classes =
     variant === "solid"
       ? twMerge(premiumButtonLayout, premiumButtonSizes.lg, "w-full sm:w-auto")
-      : "focus-ring inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-violet/24 bg-white/70 px-7 text-sm font-bold text-violet shadow-soft backdrop-blur-xl transition hover:bg-white sm:w-auto";
+      : "focus-ring inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 text-sm font-bold text-white shadow-soft backdrop-blur-xl transition hover:bg-white/20 sm:w-auto";
 
   return (
     <Link href={href} className={classes}>
