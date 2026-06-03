@@ -30,10 +30,11 @@ const panels = [
   {
     title: "DubHub E-Wallet",
     description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
-    href: "/products?tab=wallet",
+    href: "/products/dubhub-ewallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const,
-    ctaText: "Explore product"
+    ctaText: "Explore DubHub E-Wallet",
+    video: "wallet"
   },
   {
     title: "POS & Reporting Systems",
