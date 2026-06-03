@@ -104,18 +104,41 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         whileHover="hover"
         animate="rest"
         variants={cardVariants}
-        className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
+        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-colors ${
+          isCardProgram
+            ? "border-white/10 bg-[#0f0a21] hover:border-white/25"
+            : "border-violet/14 bg-white hover:border-violet/45"
+        }`}
       >
         <motion.div
           variants={glowVariants}
           className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
           aria-hidden
         />
-        <motion.div
-          variants={gradientVariants}
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(244,239,255,0.88)_45%,rgba(124,58,237,0.14)_100%)]"
-          aria-hidden
-        />
+        {!isCardProgram && (
+          <motion.div
+            variants={gradientVariants}
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(244,239,255,0.88)_45%,rgba(124,58,237,0.14)_100%)]"
+            aria-hidden
+          />
+        )}
+
+        {isCardProgram && (
+          <>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/videos/card-poster.jpg"
+              className="absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover pointer-events-none rounded-[2rem]"
+            >
+              <source src="/videos/card-bg.mp4" type="video/mp4" />
+              <source src="/videos/card-bg.mov" type="video/quicktime" />
+            </video>
+            <div className="absolute -inset-[1px] bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none rounded-[2rem]" />
+          </>
+        )}
         <motion.div
           variants={{ rest: { opacity: 0.7 }, hover: { opacity: 1, transition: { duration: 0.3 } } }}
           className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${panel.accent}`}
@@ -127,10 +150,23 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           <div className="absolute right-0 top-0 z-20">
             <motion.div
               variants={{
-                rest: { scale: 1, backgroundColor: "rgba(124, 58, 237, 0.08)", color: "rgb(124, 58, 237)", borderColor: "rgba(124, 58, 237, 0.15)" },
-                hover: { scale: 1.1, backgroundColor: "rgb(124, 58, 237)", color: "rgb(255, 255, 255)", borderColor: "rgb(124, 58, 237)", transition: { type: "spring", stiffness: 300, damping: 20 } }
+                rest: {
+                  scale: 1,
+                  backgroundColor: isCardProgram ? "rgba(255, 255, 255, 0.12)" : "rgba(124, 58, 237, 0.08)",
+                  color: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  borderColor: isCardProgram ? "rgba(255, 255, 255, 0.2)" : "rgba(124, 58, 237, 0.15)"
+                },
+                hover: {
+                  scale: 1.1,
+                  backgroundColor: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  color: isCardProgram ? "rgb(15, 10, 33)" : "rgb(255, 255, 255)",
+                  borderColor: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  transition: { type: "spring", stiffness: 300, damping: 20 }
+                }
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-full border text-violet transition-colors duration-200"
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ${
+                isCardProgram ? "text-white" : "text-violet"
+              }`}
             >
               <motion.span
                 variants={{
@@ -144,29 +180,17 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             </motion.div>
           </div>
 
-          {isCardProgram ? (
-            <div className="relative mb-4 h-48 w-full overflow-hidden rounded-2xl border border-violet/10 shadow-sm bg-black">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                poster="/videos/card-poster.jpg"
-                className="w-full h-full object-cover pointer-events-none"
-              >
-                <source src="/videos/card-bg.mp4" type="video/mp4" />
-                <source src="/videos/card-bg.mov" type="video/quicktime" />
-              </video>
-            </div>
-          ) : (
-            <ProductPanelVisual visual={panel.visual} />
-          )}
+          {!isCardProgram && <ProductPanelVisual visual={panel.visual} />}
 
           <motion.div variants={contentVariants} className="relative mt-auto">
-            <h3 className="text-2xl font-black leading-tight text-[#190b35]">{panel.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#3d3157]/70">{panel.description}</p>
+            <h3 className={`text-2xl font-black leading-tight ${isCardProgram ? "text-white" : "text-[#190b35]"}`}>
+              {panel.title}
+            </h3>
+            <p className={`mt-2 text-sm leading-6 ${isCardProgram ? "text-purple-100/80" : "text-[#3d3157]/70"}`}>
+              {panel.description}
+            </p>
             <motion.div variants={ctaVariants} className="mt-3">
-              <span className="inline-flex items-center gap-2 text-sm font-black text-violet">
+              <span className={`inline-flex items-center gap-2 text-sm font-black ${isCardProgram ? "text-[#a78bfa] hover:text-[#c084fc]" : "text-violet"}`}>
                 {panel.ctaText || "Explore product"} <ArrowRight className="h-4 w-4" />
               </span>
             </motion.div>
