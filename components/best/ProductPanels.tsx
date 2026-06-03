@@ -138,7 +138,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
               poster={`/videos/${videoKey}-poster.jpg`}
               className={`absolute pointer-events-none rounded-[2rem] ${
                 videoKey === "donation"
-                  ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[135%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
+                  ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[210%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
                   : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
               }`}
             >
