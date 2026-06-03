@@ -10,15 +10,6 @@ import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad 
 
 const panels = [
   {
-    title: "Custom Card Programs",
-    description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
-    href: "/products/custom-card-programs",
-    accent: "from-aqua via-violet to-brand-700",
-    visual: "cards" as const,
-    ctaText: "Explore Card Programs",
-    video: "card"
-  },
-  {
     title: "Custom Donation Platform",
     description: "Built with reporting and donor engagement in mind.",
     href: "/products/custom-donation-platform",
@@ -26,6 +17,15 @@ const panels = [
     visual: "donations" as const,
     ctaText: "Explore Donation Platform",
     video: "donation"
+  },
+  {
+    title: "Custom Card Programs",
+    description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
+    href: "/products/custom-card-programs",
+    accent: "from-aqua via-violet to-brand-700",
+    visual: "cards" as const,
+    ctaText: "Explore Card Programs",
+    video: "card"
   },
   {
     title: "DubHub E-Wallet",
