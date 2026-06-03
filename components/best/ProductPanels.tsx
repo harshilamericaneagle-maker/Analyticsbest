@@ -105,23 +105,6 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         variants={cardVariants}
         className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 transition-colors hover:border-violet/45"
       >
-        {isCardProgram && (
-          <>
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/videos/card-poster.jpg"
-              className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-20 blur-[1px]"
-            >
-              <source src="/videos/card-bg.mp4" type="video/mp4" />
-              <source src="/videos/card-bg.mov" type="video/quicktime" />
-            </video>
-            <div className="absolute inset-0 bg-white/80 z-0" />
-          </>
-        )}
-
         <motion.div
           variants={glowVariants}
           className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
@@ -132,6 +115,23 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(244,239,255,0.88)_45%,rgba(124,58,237,0.14)_100%)]"
           aria-hidden
         />
+
+        {isCardProgram && (
+          <>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/videos/card-poster.jpg"
+              className="absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none opacity-85 blur-[1px]"
+            >
+              <source src="/videos/card-bg.mp4" type="video/mp4" />
+              <source src="/videos/card-bg.mov" type="video/quicktime" />
+            </video>
+            <div className="absolute inset-0 bg-white/30 z-[1]" />
+          </>
+        )}
         <motion.div
           variants={{ rest: { opacity: 0.7 }, hover: { opacity: 1, transition: { duration: 0.3 } } }}
           className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${panel.accent}`}

@@ -303,12 +303,12 @@ function ProductsPageContent() {
                   loop
                   playsInline
                   poster="/videos/card-poster.jpg"
-                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-20 blur-[2px]"
+                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
                 >
                   <source src="/videos/card-bg.mp4" type="video/mp4" />
                   <source src="/videos/card-bg.mov" type="video/quicktime" />
                 </video>
-                <div className="absolute inset-0 bg-white/80 z-0" />
+                <div className="absolute inset-0 bg-white/30 z-0" />
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
