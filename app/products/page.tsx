@@ -731,8 +731,22 @@ function ProductsPageContent() {
           {activeTab === "reporting" && (
             <div className="relative">
               {/* Product overview grid */}
-              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
-                <div className="container-px mx-auto max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+              <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
+                {/* Background Video */}
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster="/videos/pos-poster.jpg"
+                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
+                >
+                  <source src="/videos/pos-bg.mp4" type="video/mp4" />
+                  <source src="/videos/pos-bg.mov" type="video/quicktime" />
+                </video>
+                <div className="absolute inset-0 bg-white/30 z-0" />
+
+                <div className="container-px relative z-10 mx-auto max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
                   <div className="space-y-10">
                     <div>
                       <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Retail POS & Compliance</span>

@@ -37,12 +37,13 @@ const panels = [
     video: "wallet"
   },
   {
-    title: "POS & Reporting Systems",
-    description: "Complete point of sale solutions for cannabis, retail and compliance (CTR) reporting.",
-    href: "/products?tab=reporting",
+    title: "Complete Point of Sale Systems",
+    description: "POS solutions for cannabis, retail, compliance workflows, and CTR reporting.",
+    href: "/products/complete-point-of-sale-systems",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const,
-    ctaText: "Explore product"
+    ctaText: "Explore POS Systems",
+    video: "pos"
   }
 ];
 
