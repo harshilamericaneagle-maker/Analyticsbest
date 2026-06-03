@@ -555,8 +555,22 @@ function ProductsPageContent() {
           {activeTab === "donations" && (
             <div className="relative">
               {/* Detail section */}
-              <section className="py-16 sm:py-20 border-b border-[#190b35]/5 bg-white">
-                <div className="container-px mx-auto max-w-7xl">
+              <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
+                {/* Background Video */}
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster="/videos/donation-poster.jpg"
+                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
+                >
+                  <source src="/videos/donation-bg.mp4" type="video/mp4" />
+                  <source src="/videos/donation-bg.mov" type="video/quicktime" />
+                </video>
+                <div className="absolute inset-0 bg-white/30 z-0" />
+
+                <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <p className="max-w-2xl text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
                   
                   <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -607,6 +621,16 @@ function ProductsPageContent() {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-8">
+                      <a
+                        href="https://www.paymydonation.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
+                      >
+                        View PayMyDonation <ArrowRight className="h-4 w-4" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </section>

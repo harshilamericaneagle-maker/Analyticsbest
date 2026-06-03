@@ -15,15 +15,17 @@ const panels = [
     href: "/products/custom-card-programs",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const,
-    ctaText: "Explore Card Programs"
+    ctaText: "Explore Card Programs",
+    video: "card"
   },
   {
     title: "Custom Donation Platform",
-    description: "Digital giving experiences for houses of worship and nonprofits, with reporting and donor engagement in mind.",
-    href: "/products?tab=donations",
+    description: "Built with reporting and donor engagement in mind.",
+    href: "/products/custom-donation-platform",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const,
-    ctaText: "Explore product"
+    ctaText: "Explore Donation Platform",
+    video: "donation"
   },
   {
     title: "DubHub E-Wallet",
@@ -95,7 +97,8 @@ export function ProductPanels() {
 }
 
 function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
-  const isCardProgram = panel.title === "Custom Card Programs";
+  const hasVideo = "video" in panel && !!panel.video;
+  const videoKey = hasVideo ? (panel as any).video : null;
 
   return (
     <Link href={panel.href} className="block h-full outline-none">
@@ -105,7 +108,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         animate="rest"
         variants={cardVariants}
         className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-colors ${
-          isCardProgram
+          hasVideo
             ? "border-white/10 bg-[#0f0a21] hover:border-white/25"
             : "border-violet/14 bg-white hover:border-violet/45"
         }`}
@@ -115,7 +118,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
           aria-hidden
         />
-        {!isCardProgram && (
+        {!hasVideo && (
           <motion.div
             variants={gradientVariants}
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.98)_0%,rgba(244,239,255,0.88)_45%,rgba(124,58,237,0.14)_100%)]"
@@ -123,18 +126,18 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           />
         )}
 
-        {isCardProgram && (
+        {hasVideo && videoKey && (
           <>
             <video
               autoPlay
               muted
               loop
               playsInline
-              poster="/videos/card-poster.jpg"
+              poster={`/videos/${videoKey}-poster.jpg`}
               className="absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover pointer-events-none rounded-[2rem]"
             >
-              <source src="/videos/card-bg.mp4" type="video/mp4" />
-              <source src="/videos/card-bg.mov" type="video/quicktime" />
+              <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
+              <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
             </video>
             <div className="absolute -inset-[1px] bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none rounded-[2rem]" />
           </>
@@ -152,20 +155,20 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
               variants={{
                 rest: {
                   scale: 1,
-                  backgroundColor: isCardProgram ? "rgba(255, 255, 255, 0.12)" : "rgba(124, 58, 237, 0.08)",
-                  color: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
-                  borderColor: isCardProgram ? "rgba(255, 255, 255, 0.2)" : "rgba(124, 58, 237, 0.15)"
+                  backgroundColor: hasVideo ? "rgba(255, 255, 255, 0.12)" : "rgba(124, 58, 237, 0.08)",
+                  color: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  borderColor: hasVideo ? "rgba(255, 255, 255, 0.2)" : "rgba(124, 58, 237, 0.15)"
                 },
                 hover: {
                   scale: 1.1,
-                  backgroundColor: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
-                  color: isCardProgram ? "rgb(15, 10, 33)" : "rgb(255, 255, 255)",
-                  borderColor: isCardProgram ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  backgroundColor: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
+                  color: hasVideo ? "rgb(15, 10, 33)" : "rgb(255, 255, 255)",
+                  borderColor: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
                   transition: { type: "spring", stiffness: 300, damping: 20 }
                 }
               }}
               className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ${
-                isCardProgram ? "text-white" : "text-violet"
+                hasVideo ? "text-white" : "text-violet"
               }`}
             >
               <motion.span
@@ -180,17 +183,17 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             </motion.div>
           </div>
 
-          {!isCardProgram && <ProductPanelVisual visual={panel.visual} />}
+          {!hasVideo && <ProductPanelVisual visual={panel.visual} />}
 
           <motion.div variants={contentVariants} className="relative mt-auto">
-            <h3 className={`text-2xl font-black leading-tight ${isCardProgram ? "text-white" : "text-[#190b35]"}`}>
+            <h3 className={`text-2xl font-black leading-tight ${hasVideo ? "text-white" : "text-[#190b35]"}`}>
               {panel.title}
             </h3>
-            <p className={`mt-2 text-sm leading-6 ${isCardProgram ? "text-purple-100/80" : "text-[#3d3157]/70"}`}>
+            <p className={`mt-2 text-sm leading-6 ${hasVideo ? "text-purple-100/80" : "text-[#3d3157]/70"}`}>
               {panel.description}
             </p>
             <motion.div variants={ctaVariants} className="mt-3">
-              <span className={`inline-flex items-center gap-2 text-sm font-black ${isCardProgram ? "text-[#a78bfa] hover:text-[#c084fc]" : "text-violet"}`}>
+              <span className={`inline-flex items-center gap-2 text-sm font-black ${hasVideo ? "text-[#a78bfa] hover:text-[#c084fc]" : "text-violet"}`}>
                 {panel.ctaText || "Explore product"} <ArrowRight className="h-4 w-4" />
               </span>
             </motion.div>
