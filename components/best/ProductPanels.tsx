@@ -10,15 +10,6 @@ import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad 
 
 const panels = [
   {
-    title: "Custom Donation Platform",
-    description: "Built with reporting and donor engagement in mind.",
-    href: "/products/custom-donation-platform",
-    accent: "from-plasma via-violet to-[#c084fc]",
-    visual: "donations" as const,
-    ctaText: "Explore Donation Platform",
-    video: "donation"
-  },
-  {
     title: "Custom Card Programs",
     description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
     href: "/products/custom-card-programs",
@@ -26,6 +17,15 @@ const panels = [
     visual: "cards" as const,
     ctaText: "Explore Card Programs",
     video: "card"
+  },
+  {
+    title: "Custom Donation Platform",
+    description: "Built with reporting and donor engagement in mind.",
+    href: "/products/custom-donation-platform",
+    accent: "from-plasma via-violet to-[#c084fc]",
+    visual: "donations" as const,
+    ctaText: "Explore Donation Platform",
+    video: "donation"
   },
   {
     title: "DubHub E-Wallet",
@@ -109,7 +109,9 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         variants={cardVariants}
         className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-colors ${
           hasVideo
-            ? "border-white/10 bg-[#0f0a21] hover:border-white/25"
+            ? videoKey === "donation"
+              ? "border-white/10 bg-[#1c2b48] hover:border-white/25"
+              : "border-white/10 bg-[#0f0a21] hover:border-white/25"
             : "border-violet/14 bg-white hover:border-violet/45"
         }`}
       >
@@ -134,12 +136,18 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
               loop
               playsInline
               poster={`/videos/${videoKey}-poster.jpg`}
-              className="absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover pointer-events-none rounded-[2rem]"
+              className={`absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] pointer-events-none rounded-[2rem] ${
+                videoKey === "donation" ? "object-contain bg-[#1c2b48]" : "object-cover"
+              }`}
             >
               <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
               <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
             </video>
-            <div className="absolute -inset-[1px] bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none rounded-[2rem]" />
+            <div className={`absolute -inset-[1px] pointer-events-none rounded-[2rem] bg-gradient-to-t ${
+              videoKey === "donation"
+                ? "from-black/75 via-black/15 to-transparent"
+                : "from-black/90 via-black/40 to-transparent"
+            }`} />
           </>
         )}
         <motion.div
