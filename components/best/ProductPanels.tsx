@@ -136,8 +136,10 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
               loop
               playsInline
               poster={`/videos/${videoKey}-poster.jpg`}
-              className={`absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] pointer-events-none rounded-[2rem] ${
-                videoKey === "donation" ? "object-contain bg-[#1c2b48]" : "object-cover"
+              className={`absolute pointer-events-none rounded-[2rem] ${
+                videoKey === "donation"
+                  ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[135%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
+                  : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
               }`}
             >
               <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
