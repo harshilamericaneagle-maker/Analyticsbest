@@ -307,24 +307,24 @@ function ProductsPageContent() {
                       </p>
                       
                       <div className="grid gap-4 mt-6">
-                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:border-violet/24 transition-colors">
+                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(124,58,237,0.12)] hover:border-violet-400/40 transition-all duration-300">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/10 text-violet">
                             <Sparkles className="h-5 w-5" />
                           </span>
                           <div>
-                            <h4 className="text-sm font-black">Highly Configurable Loyalty</h4>
+                            <h4 className="text-sm font-black text-[#190b35]">Highly Configurable Loyalty</h4>
                             <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
                               Tailor custom benefits, incentive systems, GPR prepaid payouts, and branded company cards.
                             </p>
                           </div>
                         </div>
                         
-                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:border-violet/24 transition-colors">
+                        <div className="flex gap-4 p-4 bg-white rounded-2xl border border-violet/14 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(124,58,237,0.12)] hover:border-violet-400/40 transition-all duration-300">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/10 text-violet">
                             <Lock className="h-5 w-5" />
                           </span>
                           <div>
-                            <h4 className="text-sm font-black">CAMS Compliance-Proofing</h4>
+                            <h4 className="text-sm font-black text-[#190b35]">CAMS Compliance-Proofing</h4>
                             <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
                               Integrates automatically with KYC, regulatory banking, and secure card processor compliance paths.
                             </p>
@@ -333,8 +333,8 @@ function ProductsPageContent() {
                       </div>
                     </div>
 
-                    <div className="space-y-4">
-                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Core Program Highlights</span>
+                    <div className="space-y-6">
+                      <h3 className="text-2xl font-black text-[#190b35]">Core Program Highlights</h3>
                       <ul className="grid gap-3">
                         {[
                           "Branded card strategy & execution launchboards",
@@ -342,11 +342,17 @@ function ProductsPageContent() {
                           "Direct processor integration & issuing bank paths",
                           "Unified transaction analytics & operational dashboarding"
                         ].map((highlight) => (
-                          <li key={highlight} className="rounded-2xl border border-violet/14 bg-white px-5 py-4 text-xs font-semibold leading-6 text-[#3d3157]/[0.78]">
-                            {highlight}
+                          <li key={highlight} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 text-sm font-semibold text-[#3d3157]/[0.78] shadow-sm hover:border-violet/24 transition-colors">
+                            <Check className="h-4 w-4 text-[#4bcd3e] shrink-0 stroke-[3px]" />
+                            <span>{highlight}</span>
                           </li>
                         ))}
                       </ul>
+                      <div className="mt-8">
+                        <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                          Launch Card Program <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -545,34 +551,48 @@ function ProductsPageContent() {
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
-                  <p className="max-w-2xl text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
+                  <div className="space-y-4 max-w-3xl">
+                    <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Digital Giving Platforms</span>
+                    <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Custom Donation Tools & Non-Profit Ecosystems</h2>
+                    <p className="text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
+                  </div>
                   
                   <div className="mt-10 grid gap-5 md:grid-cols-3">
                     {[
                       {
                         title: "Giving at the speed of light",
-                        copy: "Your payment to your house of worship or not-for-profit is processed quickly and securely."
+                        copy: "Your payment to your house of worship or not-for-profit is processed quickly and securely.",
+                        icon: Sparkles
                       },
                       {
                         title: "Includes the power of communication",
-                        copy: "Not only can one make a donation, they can communicate via our powerful instant SMS service whether it be for prayer or to blast out a message to the membership."
+                        copy: "Not only can one make a donation, they can communicate via our powerful instant SMS service whether it be for prayer or to blast out a message to the membership.",
+                        icon: HeartHandshake
                       },
                       {
                         title: "Complete Reporting",
-                        copy: "Online dashboards featuring custom donation categories, brand logos, comprehensive reconciliation, and automated tax receipt generation."
+                        copy: "Online dashboards featuring custom donation categories, brand logos, comprehensive reconciliation, and automated tax receipt generation.",
+                        icon: BarChart3
                       }
-                    ].map((step, index) => (
-                      <div
-                        key={step.title}
-                        className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28"
-                      >
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet/10 text-sm font-black text-violet">
-                          {index + 1}
-                        </span>
-                        <h3 className="mt-4 text-xl font-black">{step.title}</h3>
-                        <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">{step.copy}</p>
-                      </div>
-                    ))}
+                    ].map((step) => {
+                      const IconComponent = step.icon;
+                      return (
+                        <div
+                          key={step.title}
+                          className="flex gap-4 p-6 bg-white rounded-[1.5rem] border border-violet/14 shadow-sm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(236,72,153,0.12)] hover:border-pink-400/40 transition-all duration-300"
+                        >
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-600">
+                            <IconComponent className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="text-base font-black text-[#190b35] leading-tight">{step.title}</h4>
+                            <p className="text-xs text-[#3d3157]/70 mt-2 leading-relaxed">
+                              {step.copy}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </section>
@@ -581,17 +601,18 @@ function ProductsPageContent() {
               <section className="py-20 bg-white border-b border-[#190b35]/5">
                 <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
                   <ProductMockup variant="donations" />
-                  <div>
-                    <h3 className="text-2xl font-black mb-4">Ecosystem Highlights</h3>
-                    <ul className="grid gap-4">
+                  <div className="space-y-6">
+                    <h3 className="text-2xl font-black text-[#190b35]">Ecosystem Highlights</h3>
+                    <ul className="grid gap-3">
                       {[
                         "High-conversion donation flows and giving pages",
                         "Donor trust signals and transparent reporting",
                         "Recurring and campaign-based giving models",
                         "Settlement and reconciliation visibility for nonprofits and churches"
                       ].map((item) => (
-                        <li key={item} className="rounded-2xl border border-violet/14 bg-soft px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]">
-                          {item}
+                        <li key={item} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 text-sm font-semibold text-[#3d3157]/[0.78] shadow-sm hover:border-violet/24 transition-colors">
+                          <Check className="h-4 w-4 text-[#4bcd3e] shrink-0 stroke-[3px]" />
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -620,34 +641,48 @@ function ProductsPageContent() {
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
-                  <p className="max-w-2xl text-body relative z-20">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
+                  <div className="space-y-4 max-w-3xl relative z-20">
+                    <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Programmable E-Wallets</span>
+                    <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Minimalist Virtual Wallets & Push Payouts</h2>
+                    <p className="text-body">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
+                  </div>
                   
                   <div className="mt-10 grid gap-5 md:grid-cols-3">
                     {[
                       {
                         title: "Create virtual cards on the fly",
-                        copy: "Instantly generate virtual cards with custom balance limits for immediate transactions and secure online payments."
+                        copy: "Instantly generate virtual cards with custom balance limits for immediate transactions and secure online payments.",
+                        icon: CreditCard
                       },
                       {
                         title: "Link accounts with ease",
-                        copy: "Integrate bank accounts and cards to smoothly move balances between consumer and digital wallet accounts."
+                        copy: "Integrate bank accounts and cards to smoothly move balances between consumer and digital wallet accounts.",
+                        icon: RefreshCw
                       },
                       {
                         title: "Secure and versatile",
-                        copy: "Enjoy a secure, intuitive digital wallet designed with gaming ecosystems in mind but engineered for any broader application."
+                        copy: "Enjoy a secure, intuitive digital wallet designed with gaming ecosystems in mind but engineered for any broader application.",
+                        icon: ShieldCheck
                       }
-                    ].map((step, index) => (
-                      <div
-                        key={step.title}
-                        className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-[0_12px_40px_rgba(124,58,237,0.08)] transition hover:-translate-y-1 hover:border-violet/28"
-                      >
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet/10 text-sm font-black text-violet">
-                          {index + 1}
-                        </span>
-                        <h3 className="mt-4 text-xl font-black">{step.title}</h3>
-                        <p className="mt-3 text-sm leading-7 text-[#3d3157]/75">{step.copy}</p>
-                      </div>
-                    ))}
+                    ].map((step) => {
+                      const IconComponent = step.icon;
+                      return (
+                        <div
+                          key={step.title}
+                          className="flex gap-4 p-6 bg-white rounded-[1.5rem] border border-violet/14 shadow-sm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(6,182,212,0.12)] hover:border-cyan-400/40 transition-all duration-300"
+                        >
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600">
+                            <IconComponent className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="text-base font-black text-[#190b35] leading-tight">{step.title}</h4>
+                            <p className="text-xs text-[#3d3157]/70 mt-2 leading-relaxed">
+                              {step.copy}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </section>
@@ -656,17 +691,18 @@ function ProductsPageContent() {
               <section className="py-20 bg-white border-b border-[#190b35]/5">
                 <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
                   <ProductMockup variant="wallet" />
-                  <div>
-                    <h3 className="text-2xl font-black mb-4">Ecosystem Highlights</h3>
-                    <ul className="grid gap-4">
+                  <div className="space-y-6">
+                    <h3 className="text-2xl font-black text-[#190b35]">Ecosystem Highlights</h3>
+                    <ul className="grid gap-3">
                       {[
                         "Create virtual cards on the fly for web or wallet platforms",
                         "Send and receive funds with a clean mobile wallet experience",
                         "Link accounts instantly for faster onboarding",
                         "Program controls for scale, compliance, and operational confidence"
                       ].map((item) => (
-                        <li key={item} className="rounded-2xl border border-violet/14 bg-soft px-5 py-4 text-sm font-semibold leading-7 text-[#3d3157]/[0.78]">
-                          {item}
+                        <li key={item} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 text-sm font-semibold text-[#3d3157]/[0.78] shadow-sm hover:border-violet/24 transition-colors">
+                          <Check className="h-4 w-4 text-[#4bcd3e] shrink-0 stroke-[3px]" />
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -705,40 +741,40 @@ function ProductsPageContent() {
                     </div>
 
                     {/* Cannabis Retail POS Support */}
-                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(99,102,241,0.12)] hover:border-indigo-400/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600">
                           <Layers className="h-5 w-5" />
                         </span>
-                        <h3 className="text-lg font-black">Cannabis Retail POS Support</h3>
+                        <h3 className="text-lg font-black text-[#190b35]">Cannabis Retail POS Support</h3>
                       </div>
-                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                      <p className="mt-4 text-xs leading-6 text-[#3d3157]/70">
                         Robust frameworks for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep dispensaries compliant at the checkout line.
                       </p>
                     </div>
 
                     {/* C-Stores Card */}
-                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(99,102,241,0.12)] hover:border-indigo-400/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600">
                           <Store className="h-5 w-5" />
                         </span>
-                        <h3 className="text-lg font-black">Convenience Store (C-Stores) Systems</h3>
+                        <h3 className="text-lg font-black text-[#190b35]">Convenience Store (C-Stores) Systems</h3>
                       </div>
-                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                      <p className="mt-4 text-xs leading-6 text-[#3d3157]/70">
                         Solutions engineered for fast card transactions, cash management reconciliation, multi-station terminal reporting, and high-frequency store reporting dashboards.
                       </p>
                     </div>
 
                     {/* Compliance & CTR Card */}
-                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-8 shadow-sm hover:border-violet/24 transition-all">
+                    <div className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(99,102,241,0.12)] hover:border-indigo-400/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/10 text-violet">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600">
                           <ShieldCheck className="h-5 w-5" />
                         </span>
-                        <h3 className="text-lg font-black">Compliance & Automatic CTR Filing</h3>
+                        <h3 className="text-lg font-black text-[#190b35]">Compliance & Automatic CTR Filing</h3>
                       </div>
-                      <p className="mt-4 text-sm leading-7 text-[#3d3157]/[0.78]">
+                      <p className="mt-4 text-xs leading-6 text-[#3d3157]/70">
                         Real-time Currency Transaction Report (CTR) automation, BSA monitoring, and risk indicators to manage regulatory filings dynamically and prevent operational bottlenecks.
                       </p>
                     </div>

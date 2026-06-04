@@ -7,38 +7,88 @@ import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium
 import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 
+type BadgeTheme = "violet" | "aqua" | "emerald" | "plasma";
+
 function FloatingBadge({
   className,
   delay = 0,
   icon,
   label,
-  sub
+  sub,
+  theme = "violet"
 }: {
   className: string;
   delay?: number;
   icon: React.ReactNode;
   label: string;
   sub?: string;
+  theme?: BadgeTheme;
 }) {
+  const styles = {
+    violet: {
+      shadow: "shadow-[0_16px_40px_rgba(124,58,237,0.22)] hover:shadow-[0_20px_48px_rgba(124,58,237,0.32)]",
+      border: "border-violet/24 hover:border-violet/40",
+      iconBg: "bg-violet/10 text-violet",
+      subText: "text-violet/85",
+      accentBg: "from-violet/5 via-white/95 to-white"
+    },
+    aqua: {
+      shadow: "shadow-[0_16px_40px_rgba(6,182,212,0.22)] hover:shadow-[0_20px_48px_rgba(6,182,212,0.32)]",
+      border: "border-cyan-400/28 hover:border-cyan-400/50",
+      iconBg: "bg-cyan-500/10 text-cyan-600",
+      subText: "text-cyan-600/85",
+      accentBg: "from-cyan-500/5 via-white/95 to-white"
+    },
+    emerald: {
+      shadow: "shadow-[0_16px_40px_rgba(16,185,129,0.22)] hover:shadow-[0_20px_48px_rgba(16,185,129,0.32)]",
+      border: "border-emerald-400/28 hover:border-emerald-400/50",
+      iconBg: "bg-emerald-500/10 text-emerald-600",
+      subText: "text-emerald-600/85",
+      accentBg: "from-emerald-500/5 via-white/95 to-white"
+    },
+    plasma: {
+      shadow: "shadow-[0_16px_40px_rgba(236,72,153,0.22)] hover:shadow-[0_20px_48px_rgba(236,72,153,0.32)]",
+      border: "border-pink-400/28 hover:border-pink-400/50",
+      iconBg: "bg-pink-500/10 text-pink-600",
+      subText: "text-pink-600/85",
+      accentBg: "from-pink-500/5 via-white/95 to-white"
+    }
+  }[theme];
+
   return (
     <motion.div
-      animate={{ y: [0, -12, 0] }}
+      animate={{ y: [0, -22, 0] }}
       transition={{
-        duration: 4.5 + delay,
+        duration: 3.0 + delay * 0.5,
         repeat: Infinity,
         ease: "easeInOut"
       }}
       className={twMerge(
-        "pointer-events-none absolute z-20 flex items-center gap-2.5 rounded-2xl border border-violet/18 bg-white/95 px-4 py-3 shadow-[0_12px_32px_rgba(124,58,237,0.12)] backdrop-blur-sm",
+        "pointer-events-auto absolute z-20 flex items-center gap-3 rounded-2xl border bg-gradient-to-br px-4 py-3 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden",
+        styles.border,
+        styles.shadow,
+        styles.accentBg,
         className
       )}
     >
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet/10 text-violet">
+      {/* Shimmer reflection swipe */}
+      <motion.div
+        animate={{ x: ["-150%", "150%"] }}
+        transition={{
+          duration: 3.5,
+          repeat: Infinity,
+          repeatDelay: 2.2 + delay,
+          ease: "easeInOut"
+        }}
+        className="absolute inset-y-0 w-1/2 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none"
+      />
+
+      <div className={twMerge("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl", styles.iconBg)}>
         {icon}
       </div>
       <div>
         <span className="block text-xs font-black text-[#190b35] leading-none">{label}</span>
-        {sub && <span className="block text-[10px] font-black text-violet/70 mt-1.5 leading-none">{sub}</span>}
+        {sub && <span className={twMerge("block text-[10px] font-black mt-1.5 leading-none", styles.subText)}>{sub}</span>}
       </div>
     </motion.div>
   );
@@ -64,6 +114,7 @@ export function ProductsPageHero() {
       <FloatingBadge 
         className="right-[14%] top-[16%] -rotate-6 hidden lg:flex"
         delay={0}
+        theme="violet"
         icon={<CreditCard className="h-4 w-4" />}
         label="Custom Cards"
         sub="Active Rails"
@@ -71,6 +122,7 @@ export function ProductsPageHero() {
       <FloatingBadge 
         className="right-[4%] top-[34%] rotate-6 hidden lg:flex"
         delay={0.8}
+        theme="aqua"
         icon={<Wallet className="h-4 w-4" />}
         label="DubHub E-Wallet"
         sub="$8,420.00"
@@ -78,6 +130,7 @@ export function ProductsPageHero() {
       <FloatingBadge 
         className="right-[14%] bottom-[38%] rotate-3 hidden lg:flex"
         delay={1.5}
+        theme="emerald"
         icon={<ShieldCheck className="h-4 w-4" />}
         label="Compliance OK"
         sub="AML Audited"
@@ -85,6 +138,7 @@ export function ProductsPageHero() {
       <FloatingBadge 
         className="right-[6%] bottom-[16%] -rotate-6 hidden lg:flex"
         delay={2.1}
+        theme="plasma"
         icon={<BarChart3 className="h-4 w-4" />}
         label="POS Reconciliation"
         sub="100% Audited"

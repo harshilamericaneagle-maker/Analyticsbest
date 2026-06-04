@@ -16,7 +16,10 @@ const panels = [
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const,
     ctaText: "Explore Card Programs",
-    video: "card"
+    video: "card",
+    glowClass: "shadow-[0_0_0_1.5px_rgba(6,182,212,0.45),0_0_40px_rgba(6,182,212,0.32)]",
+    shadowColor: "rgba(6, 182, 212, 0.28)",
+    borderHoverClass: "hover:border-cyan-400/40"
   },
   {
     title: "Custom Donation Platform",
@@ -25,7 +28,10 @@ const panels = [
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const,
     ctaText: "Explore Donation Platform",
-    video: "donation"
+    video: "donation",
+    glowClass: "shadow-[0_0_0_1.5px_rgba(236,72,153,0.45),0_0_40px_rgba(236,72,153,0.32)]",
+    shadowColor: "rgba(236, 72, 153, 0.28)",
+    borderHoverClass: "hover:border-pink-400/40"
   },
   {
     title: "DubHub E-Wallet",
@@ -34,7 +40,10 @@ const panels = [
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const,
     ctaText: "Explore DubHub E-Wallet",
-    video: "wallet"
+    video: "wallet",
+    glowClass: "shadow-[0_0_0_1.5px_rgba(139,92,246,0.45),0_0_40px_rgba(139,92,246,0.32)]",
+    shadowColor: "rgba(139, 92, 246, 0.28)",
+    borderHoverClass: "hover:border-violet-400/40"
   },
   {
     title: "Complete Point of Sale Systems",
@@ -43,19 +52,22 @@ const panels = [
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const,
     ctaText: "Explore POS Systems",
-    video: "pos"
+    video: "pos",
+    glowClass: "shadow-[0_0_0_1.5px_rgba(99,102,241,0.45),0_0_40px_rgba(99,102,241,0.32)]",
+    shadowColor: "rgba(99, 102, 241, 0.28)",
+    borderHoverClass: "hover:border-indigo-400/40"
   }
 ];
 
-const cardVariants = {
-  rest: { y: 0, scale: 1, boxShadow: "0 0 0 rgba(124, 58, 237, 0)" },
+const getCardVariants = (shadowColor: string) => ({
+  rest: { y: 0, scale: 1, boxShadow: "0 0 0 rgba(0, 0, 0, 0)" },
   hover: {
     y: -14,
     scale: 1.03,
-    boxShadow: "0 28px 70px rgba(124, 58, 237, 0.22)",
+    boxShadow: `0 28px 70px ${shadowColor}`,
     transition: { type: "spring", stiffness: 340, damping: 26 }
   }
-};
+});
 
 const glowVariants = {
   rest: { opacity: 0 },
@@ -101,6 +113,7 @@ export function ProductPanels() {
 function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const hasVideo = "video" in panel && !!panel.video;
   const videoKey = hasVideo ? (panel as any).video : null;
+  const dynamicCardVariants = getCardVariants(panel.shadowColor);
 
   return (
     <Link href={panel.href} className="block h-full outline-none">
@@ -108,18 +121,18 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         initial="rest"
         whileHover="hover"
         animate="rest"
-        variants={cardVariants}
-        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-colors ${
+        variants={dynamicCardVariants}
+        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-all duration-300 ${
           hasVideo
             ? videoKey === "donation"
-              ? "border-white/10 bg-[#1c2b48] hover:border-white/25"
-              : "border-white/10 bg-[#0f0a21] hover:border-white/25"
-            : "border-violet/14 bg-white hover:border-violet/45"
+              ? `bg-[#1c2b48] border-white/10 ${panel.borderHoverClass}`
+              : `bg-[#0f0a21] border-white/10 ${panel.borderHoverClass}`
+            : `bg-white border-violet/14 ${panel.borderHoverClass}`
         }`}
       >
         <motion.div
           variants={glowVariants}
-          className="pointer-events-none absolute -inset-px rounded-[2rem] shadow-[0_0_0_1px_rgba(124,58,237,0.35),0_0_40px_rgba(124,58,237,0.28)]"
+          className={`pointer-events-none absolute -inset-px rounded-[2rem] ${panel.glowClass}`}
           aria-hidden
         />
         {!hasVideo && (
