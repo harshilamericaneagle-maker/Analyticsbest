@@ -296,19 +296,6 @@ function ProductsPageContent() {
             <div className="relative">
               {/* Card Overview */}
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
-                {/* Background Video */}
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster="/videos/card-poster.jpg"
-                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
-                >
-                  <source src="/videos/card-bg.mp4" type="video/mp4" />
-                  <source src="/videos/card-bg.mov" type="video/quicktime" />
-                </video>
-                <div className="absolute inset-0 bg-white/30 z-0" />
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
@@ -556,19 +543,6 @@ function ProductsPageContent() {
             <div className="relative">
               {/* Detail section */}
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
-                {/* Background Video */}
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster="/videos/donation-poster.jpg"
-                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
-                >
-                  <source src="/videos/donation-bg.mp4" type="video/mp4" />
-                  <source src="/videos/donation-bg.mov" type="video/quicktime" />
-                </video>
-                <div className="absolute inset-0 bg-white/30 z-0" />
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <p className="max-w-2xl text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
@@ -644,19 +618,6 @@ function ProductsPageContent() {
             <div className="relative">
               {/* Detail section */}
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
-                {/* Background Video */}
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster="/videos/wallet-poster.jpg"
-                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
-                >
-                  <source src="/videos/wallet-bg.mp4" type="video/mp4" />
-                  <source src="/videos/wallet-bg.mov" type="video/quicktime" />
-                </video>
-                <div className="absolute inset-0 bg-white/30 z-0" />
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <p className="max-w-2xl text-body relative z-20">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
@@ -732,19 +693,6 @@ function ProductsPageContent() {
             <div className="relative">
               {/* Product overview grid */}
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
-                {/* Background Video */}
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster="/videos/pos-poster.jpg"
-                  className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 blur-[1px]"
-                >
-                  <source src="/videos/pos-bg.mp4" type="video/mp4" />
-                  <source src="/videos/pos-bg.mov" type="video/quicktime" />
-                </video>
-                <div className="absolute inset-0 bg-white/30 z-0" />
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
                   <div className="space-y-10">

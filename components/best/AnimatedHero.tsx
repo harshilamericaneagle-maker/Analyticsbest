@@ -4,15 +4,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 import { ArrowRight } from "lucide-react";
-import { HeroSlideshow } from "@/components/best/HeroSlideshow";
-import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { SectionWave } from "@/components/best/SectionWave";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { site } from "@/data/site";
 
 export function AnimatedHero() {
   return (
-    <section className="relative min-h-[70svh] overflow-x-clip overflow-y-visible bg-[#090514] text-white">
+    <section className="relative min-h-[70vh] overflow-x-clip overflow-y-visible bg-[#090514] text-white">
       {/* Background Video */}
       <video
         autoPlay
@@ -26,14 +24,19 @@ export function AnimatedHero() {
         <source src="/videos/hero-bg.mov" type="video/quicktime" />
       </video>
 
-      <div className="container-px nav-clearance relative z-10 mx-auto grid min-h-[70svh] max-w-7xl grid-cols-1 items-center gap-8 pb-28 lg:grid-cols-[0.95fr_1.05fr]">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+      <div className="container-px nav-clearance relative z-10 mx-auto flex flex-col justify-center min-h-[70vh] max-w-7xl pb-28">
+        <motion.div 
+          className="max-w-6xl w-full"
+          initial={{ opacity: 0, y: 24 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ duration: 0.7 }}
+        >
           <h1 className="mt-6 heading-hero text-balance text-white">Where Modern Payment Solutions Converge</h1>
-          <p className="mt-5 max-w-2xl text-pretty text-purple-100/80 text-lg leading-relaxed">
+          <p className="mt-5 max-w-6xl text-pretty text-purple-100/80 text-lg leading-relaxed">
             A full suite of payment platforms including custom card programs, donation platforms, custom POS systems,
             gaming e-wallets, and compliance reporting tools under one roof.
           </p>
-          <p className="mt-4 max-w-2xl text-pretty text-lg font-bold text-violet-300">
+          <p className="mt-4 max-w-6xl text-pretty text-lg font-bold text-violet-300">
             Built on Experience. Ready to Scale.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -45,8 +48,6 @@ export function AnimatedHero() {
             </HeroButton>
           </div>
         </motion.div>
-
-        <HeroSlideshow />
       </div>
       <SectionWave tone="band-pink" height="h-32 sm:h-40 lg:h-44" className="z-[6]" />
     </section>
