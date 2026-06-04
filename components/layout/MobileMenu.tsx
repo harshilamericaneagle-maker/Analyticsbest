@@ -45,6 +45,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               </div>
 
               <div className="mt-8 space-y-8">
+                <MenuGroup title="Products" items={navigation.products} onClose={onClose} />
                 <MenuGroup title="Who We Are" items={navigation.whoWeAre} onClose={onClose} />
               </div>
             </div>

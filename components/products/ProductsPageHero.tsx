@@ -158,7 +158,7 @@ export function ProductsPageHero() {
             Floating card processing, programmable wallets, donation flows, POS intelligence, and compliance-ready
             controls — all in one platforms.
           </p>
-          <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8 inline-flex")}>
+          <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8 inline-flex")}>
             {site.contactLabel} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>

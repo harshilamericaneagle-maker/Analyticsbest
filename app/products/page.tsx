@@ -349,7 +349,7 @@ function ProductsPageContent() {
                         ))}
                       </ul>
                       <div className="mt-8">
-                        <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                        <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
                           Launch Card Program <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
@@ -931,7 +931,7 @@ function ProductsPageContent() {
                   BEST Financial Technologies designs custom payment solutions tailored to your unique operations. Whether you are building card programs, e-wallets, giving platforms, or POS solutions, our team delivers high-compliance integrations designed to scale.
                 </p>
                 <div className="mt-8 flex justify-center">
-                  <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                  <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
                     Let’s Connect <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
