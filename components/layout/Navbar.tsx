@@ -35,22 +35,18 @@ export function Navbar() {
       <header
         className={`fixed left-0 top-0 z-[200] w-full overflow-visible transition-all duration-300 ${
           scrolled
-            ? "bg-white/75 backdrop-blur-xl shadow-sm shadow-violet/5 text-[#190b35]"
-            : isDarkHeader
-              ? "bg-transparent backdrop-blur-none text-white"
-              : "bg-transparent backdrop-blur-none text-[#190b35]"
+            ? "bg-white/95 backdrop-blur-xl shadow-sm shadow-violet/5 text-[#190b35]"
+            : "bg-white/85 backdrop-blur-md border-b border-[#190b35]/8 text-[#190b35]"
         }`}
       >
         <nav className="container-px relative mx-auto flex h-20 max-w-7xl items-center justify-between overflow-visible">
           <Link
             href="/"
-            className={`focus-ring flex min-w-0 shrink items-center gap-3 rounded-full transition-all duration-300 ${
-              isDarkHeader ? "bg-white/95 px-4 py-1.5 shadow-md border border-violet/10" : ""
-            }`}
+            className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full transition-all duration-300"
           >
             <BrandLogo size={50} showLabel />
           </Link>
-
+ 
           <div className="hidden items-center gap-2 overflow-visible lg:flex">
             <NavDropdown
               label="Who We Are"
@@ -61,30 +57,22 @@ export function Navbar() {
               items={navigation.whoWeAre}
               ctaHref="/our-story"
               ctaText="Read our story"
-              isDark={isDarkHeader}
+              isDark={false}
             />
             <Link
               href="/contact"
-              className={`focus-ring rounded-full px-5 py-2 text-sm font-bold transition ${
-                isDarkHeader
-                  ? "text-white/80 hover:bg-white/10 hover:text-white"
-                  : "text-[#190b35]/80 hover:bg-violet/8 hover:text-violet"
-              }`}
+              className="focus-ring rounded-full px-5 py-2 text-sm font-bold transition text-[#190b35]/80 hover:bg-violet/8 hover:text-violet"
             >
               Let&apos;s Connect
             </Link>
           </div>
-
+ 
           <button
             type="button"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className={`focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border transition lg:hidden ${
-              isDarkHeader
-                ? "border-white/20 bg-white/10 text-white"
-                : "border-violet/14 bg-white/50 text-[#190b35]"
-            }`}
+            className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border transition lg:hidden border-violet/14 bg-white/50 text-[#190b35]"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

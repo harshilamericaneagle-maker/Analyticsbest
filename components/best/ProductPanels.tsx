@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -114,6 +115,13 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const hasVideo = "video" in panel && !!panel.video;
   const videoKey = hasVideo ? (panel as any).video : null;
   const dynamicCardVariants = getCardVariants(panel.shadowColor);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.75;
+    }
+  }, []);
 
   return (
     <Link href={panel.href} className="block h-full outline-none">
@@ -146,6 +154,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         {hasVideo && videoKey && (
           <>
             <video
+              ref={videoRef}
               autoPlay
               muted
               loop

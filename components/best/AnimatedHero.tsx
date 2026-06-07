@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
@@ -9,16 +10,25 @@ import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium
 import { site } from "@/data/site";
 
 export function AnimatedHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.75;
+    }
+  }, []);
+
   return (
     <section className="relative min-h-[70vh] overflow-x-clip overflow-y-visible bg-[#090514] text-white">
       {/* Background Video */}
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
         playsInline
         poster="/videos/hero-poster.jpg"
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-[4px]"
       >
         <source src="/videos/hero-bg.mp4" type="video/mp4" />
         <source src="/videos/hero-bg.mov" type="video/quicktime" />
@@ -32,7 +42,7 @@ export function AnimatedHero() {
           transition={{ duration: 0.7 }}
         >
           <h1 className="mt-6 heading-hero text-balance text-white">Where Modern Payment Solutions Converge</h1>
-          <p className="mt-5 max-w-6xl text-pretty text-purple-100/80 text-lg leading-relaxed">
+          <p className="mt-5 max-w-6xl text-pretty text-white font-semibold text-lg leading-relaxed">
             A full suite of payment platforms including custom card programs, donation platforms, custom POS systems,
             gaming e-wallets, and compliance reporting tools under one roof.
           </p>

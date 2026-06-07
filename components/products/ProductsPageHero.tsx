@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, CreditCard, Wallet, ShieldCheck, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -95,16 +96,25 @@ function FloatingBadge({
 }
 
 export function ProductsPageHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.75;
+    }
+  }, []);
+
   return (
     <section className="hero-surface relative min-h-[70vh] overflow-x-clip overflow-y-visible text-[#190b35]">
       {/* Background Video */}
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
         playsInline
         poster="/videos/product-poster.jpg"
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-sm"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-[4px]"
       >
         <source src="/videos/product-bg.mp4" type="video/mp4" />
         <source src="/videos/product-bg.mov" type="video/quicktime" />
