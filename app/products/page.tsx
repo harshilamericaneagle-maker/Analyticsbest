@@ -242,9 +242,9 @@ function ProductsPageContent() {
       <ProductsPageHero />
 
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div className="sticky top-20 z-40 w-full bg-white/80 backdrop-blur-xl border-b border-[#190b35]/5 shadow-sm">
+      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
-          <div className="flex overflow-x-auto gap-4 py-4 justify-start md:justify-center scrollbar-none">
+          <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
             {TABS.map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -254,20 +254,26 @@ function ProductsPageContent() {
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
                   className={twMerge(
-                    "relative flex items-center gap-2 px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none whitespace-nowrap",
+                    "relative flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none whitespace-nowrap select-none",
                     isActive 
-                      ? "text-[#190b35]" 
-                      : "text-[#3d3157]/60 hover:text-violet"
+                      ? "text-white" 
+                      : "text-[#3d3157]/65 hover:text-violet hover:bg-violet/[0.04]"
                   )}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 rounded-full border border-violet/20 bg-violet/8 shadow-inner"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_6px_20px_rgba(155,92,255,0.35)]"
+                      transition={{ type: "spring", stiffness: 350, damping: 28 }}
                     />
                   )}
-                  <TabIcon className="h-4 w-4 relative z-10" />
+                  <motion.span
+                    animate={isActive ? { scale: [1, 1.15, 1], rotate: [0, -6, 6, 0] } : { scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    className="relative z-10 flex items-center justify-center"
+                  >
+                    <TabIcon className="h-4 w-4" />
+                  </motion.span>
                   <span className="relative z-10">{tab.label}</span>
                 </button>
               );
@@ -300,7 +306,6 @@ function ProductsPageContent() {
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
                     <div className="space-y-6">
-                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Physical & Virtual Cards</span>
                       <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Physical & Virtual Issuer Infrastructure</h2>
                       <p className="text-body max-w-xl">
                         BEST Financial Technologies designs end-to-end card programs tailored specifically to your unique business operations. Connect physical, virtual, single-load, and reloadable card processing rails under absolute, CAMS-compliant security guardrails.
@@ -552,7 +557,6 @@ function ProductsPageContent() {
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="space-y-4 max-w-3xl">
-                    <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Digital Giving Platforms</span>
                     <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Custom Donation Tools & Non-Profit Ecosystems</h2>
                     <p className="text-body">Digital giving journeys built for trust, conversion, transparent reporting, and donor confidence — with PayMyDonation-ready experiences.</p>
                   </div>
@@ -619,8 +623,6 @@ function ProductsPageContent() {
                     <div className="mt-8">
                       <a
                         href="https://www.paymydonation.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
                       >
                         View PayMyDonation <ArrowRight className="h-4 w-4" />
@@ -642,7 +644,6 @@ function ProductsPageContent() {
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
                   <div className="space-y-4 max-w-3xl relative z-20">
-                    <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Programmable E-Wallets</span>
                     <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Minimalist Virtual Wallets & Push Payouts</h2>
                     <p className="text-body">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
                   </div>
@@ -709,8 +710,6 @@ function ProductsPageContent() {
                     <div className="mt-8">
                       <a
                         href="https://www.dubhubwallet.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
                       >
                         Visit dubhubwallet.com <ArrowRight className="h-4 w-4" />
@@ -733,8 +732,7 @@ function ProductsPageContent() {
                 <div className="container-px relative z-10 mx-auto max-w-7xl grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
                   <div className="space-y-10">
                     <div>
-                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet">Retail POS & Compliance</span>
-                      <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight mt-2">Custom POS & Highly-Regulated Integrations</h2>
+                      <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Custom POS & Highly-Regulated Integrations</h2>
                       <p className="mt-4 text-body">
                         Flexible data frameworks designed to connect cash-intensive retail setups directly with robust banking and automated compliance workflows.
                       </p>

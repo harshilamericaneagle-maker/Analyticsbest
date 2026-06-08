@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, CreditCard, Wallet, ShieldCheck, BarChart3 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { site } from "@/data/site";
@@ -119,40 +119,6 @@ export function ProductsPageHero() {
         <source src="/videos/product-bg.mp4" type="video/mp4" />
         <source src="/videos/product-bg.mov" type="video/quicktime" />
       </video>
-
-      {/* Floating Badges (clustered on the right to avoid overlapping left-aligned text) */}
-      <FloatingBadge 
-        className="right-[14%] top-[16%] -rotate-6 hidden lg:flex"
-        delay={0}
-        theme="violet"
-        icon={<CreditCard className="h-4 w-4" />}
-        label="Custom Cards"
-        sub="Active Rails"
-      />
-      <FloatingBadge 
-        className="right-[4%] top-[34%] rotate-6 hidden lg:flex"
-        delay={0.8}
-        theme="aqua"
-        icon={<Wallet className="h-4 w-4" />}
-        label="DubHub E-Wallet"
-        sub="$8,420.00"
-      />
-      <FloatingBadge 
-        className="right-[14%] bottom-[38%] rotate-3 hidden lg:flex"
-        delay={1.5}
-        theme="emerald"
-        icon={<ShieldCheck className="h-4 w-4" />}
-        label="Compliance OK"
-        sub="AML Audited"
-      />
-      <FloatingBadge 
-        className="right-[6%] bottom-[16%] -rotate-6 hidden lg:flex"
-        delay={2.1}
-        theme="plasma"
-        icon={<BarChart3 className="h-4 w-4" />}
-        label="POS Reconciliation"
-        sub="100% Audited"
-      />
 
       <div className="container-px nav-clearance relative z-10 mx-auto flex flex-col justify-center min-h-[70vh] max-w-7xl pb-28">
         <motion.div
