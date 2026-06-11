@@ -116,6 +116,7 @@ export function ProductsPageHero() {
         poster="/videos/product-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-[4px]"
       >
+        <source src="/videos/products-loop.webm" type="video/webm" />
         <source src="/videos/product-bg.mp4" type="video/mp4" />
         <source src="/videos/product-bg.mov" type="video/quicktime" />
       </video>

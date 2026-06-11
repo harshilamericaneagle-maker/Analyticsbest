@@ -376,8 +376,8 @@ function ProductsPageContent() {
                 <div className="container-px mx-auto max-w-5xl">
                   <div className="text-center space-y-4 max-w-2xl mx-auto mb-12">
                     <div className="flex justify-center items-center gap-3 select-none">
-                      <div className="relative h-10 w-10">
-                        <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain" priority />
+                      <div className="h-10 w-10">
+                        <Image src="/brand/best-logo-mark.png" alt="BEST" width={40} height={40} className="object-contain" priority />
                       </div>
                       <div className="text-left leading-none">
                         <span className="block font-black text-xl tracking-tight text-[#190b35]">BEST</span>
