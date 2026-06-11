@@ -103,16 +103,37 @@ export function ProductsPageHero() {
     if (video) {
       video.playbackRate = 1.25;
       video.defaultMuted = true;
-      const playVideo = () => {
-        video.play().catch(() => {
-          const forcePlay = () => {
-            video.play().catch(() => {});
-            window.removeEventListener("touchstart", forcePlay);
-          };
-          window.addEventListener("touchstart", forcePlay);
-        });
-      };
-      playVideo();
+      video.muted = true;
+
+      // Defer loading of video sources until page load/hydration is complete to prevent main-thread/network freezing
+      const loadTimer = setTimeout(() => {
+        if (!videoRef.current) return;
+
+        const mp4 = document.createElement("source");
+        mp4.src = "/videos/product-bg.mp4";
+        mp4.type = "video/mp4";
+
+        const mov = document.createElement("source");
+        mov.src = "/videos/product-bg.mov";
+        mov.type = "video/quicktime";
+
+        videoRef.current.appendChild(mp4);
+        videoRef.current.appendChild(mov);
+        videoRef.current.load();
+
+        const playVideo = () => {
+          videoRef.current?.play().catch(() => {
+            const forcePlay = () => {
+              videoRef.current?.play().catch(() => {});
+              window.removeEventListener("touchstart", forcePlay);
+            };
+            window.addEventListener("touchstart", forcePlay);
+          });
+        };
+        playVideo();
+      }, 1000);
+
+      return () => clearTimeout(loadTimer);
     }
   }, []);
 
@@ -121,16 +142,12 @@ export function ProductsPageHero() {
       {/* Background Video */}
       <video
         ref={videoRef}
-        autoPlay
         muted
         loop
         playsInline
         poster="/videos/product-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-[4px]"
-      >
-        <source src="/videos/product-bg.mp4" type="video/mp4" />
-        <source src="/videos/product-bg.mov" type="video/quicktime" />
-      </video>
+      />
 
       <div className="container-px nav-clearance relative z-10 mx-auto flex flex-col justify-center min-h-[70vh] max-w-7xl pb-28">
         <motion.div

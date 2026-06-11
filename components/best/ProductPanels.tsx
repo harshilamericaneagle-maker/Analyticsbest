@@ -145,16 +145,37 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
     if (video) {
       video.playbackRate = 0.75;
       video.defaultMuted = true;
-      const playVideo = () => {
-        video.play().catch(() => {
-          const forcePlay = () => {
-            video.play().catch(() => {});
-            window.removeEventListener("touchstart", forcePlay);
-          };
-          window.addEventListener("touchstart", forcePlay);
-        });
-      };
-      playVideo();
+      video.muted = true;
+
+      // Defer loading of video sources until scrolling/rendering is idle to prevent page freezing
+      const loadTimer = setTimeout(() => {
+        if (!videoRef.current) return;
+
+        const mp4 = document.createElement("source");
+        mp4.src = `/videos/${videoKey}-bg.mp4`;
+        mp4.type = "video/mp4";
+
+        const mov = document.createElement("source");
+        mov.src = `/videos/${videoKey}-bg.mov`;
+        mov.type = "video/quicktime";
+
+        videoRef.current.appendChild(mp4);
+        videoRef.current.appendChild(mov);
+        videoRef.current.load();
+
+        const playVideo = () => {
+          videoRef.current?.play().catch(() => {
+            const forcePlay = () => {
+              videoRef.current?.play().catch(() => {});
+              window.removeEventListener("touchstart", forcePlay);
+            };
+            window.addEventListener("touchstart", forcePlay);
+          });
+        };
+        playVideo();
+      }, 1000);
+
+      return () => clearTimeout(loadTimer);
     }
   }, [inView]);
 
@@ -192,7 +213,6 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             {inView ? (
               <video
                 ref={videoRef}
-                autoPlay
                 muted
                 loop
                 playsInline
@@ -202,10 +222,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
                     ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[210%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
                     : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
                 }`}
-              >
-                <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
-                <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
-              </video>
+              />
             ) : (
               <Image
                 src={`/videos/${videoKey}-poster.jpg`}
