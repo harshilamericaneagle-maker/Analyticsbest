@@ -100,13 +100,17 @@ export function ProductsPageHero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.playbackRate = 1.25;
-      video.defaultMuted = true;
-      video.muted = true;
+    if (!video) return;
 
-      // Defer loading of video sources until page load/hydration is complete to prevent main-thread/network freezing
-      const loadTimer = setTimeout(() => {
+    video.playbackRate = 1.25;
+    video.defaultMuted = true;
+    video.muted = true;
+
+    let loadTimer: NodeJS.Timeout;
+
+    const startVideoLoading = () => {
+      // Settle CPU/layout for 200ms after load finishes
+      loadTimer = setTimeout(() => {
         if (!videoRef.current) return;
 
         const mp4 = document.createElement("source");
@@ -131,10 +135,19 @@ export function ProductsPageHero() {
           });
         };
         playVideo();
-      }, 1000);
+      }, 200);
+    };
 
-      return () => clearTimeout(loadTimer);
+    if (document.readyState === "complete") {
+      startVideoLoading();
+    } else {
+      window.addEventListener("load", startVideoLoading);
     }
+
+    return () => {
+      window.removeEventListener("load", startVideoLoading);
+      if (loadTimer) clearTimeout(loadTimer);
+    };
   }, []);
 
   return (
@@ -145,6 +158,7 @@ export function ProductsPageHero() {
         muted
         loop
         playsInline
+        preload="none"
         poster="/videos/product-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-[4px]"
       />

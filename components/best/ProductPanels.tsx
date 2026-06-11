@@ -142,13 +142,17 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.playbackRate = 0.75;
-      video.defaultMuted = true;
-      video.muted = true;
+    if (!video) return;
 
-      // Defer loading of video sources until scrolling/rendering is idle to prevent page freezing
-      const loadTimer = setTimeout(() => {
+    video.playbackRate = 0.75;
+    video.defaultMuted = true;
+    video.muted = true;
+
+    let loadTimer: NodeJS.Timeout;
+
+    const startVideoLoading = () => {
+      // Settle CPU/layout for 200ms after load finishes
+      loadTimer = setTimeout(() => {
         if (!videoRef.current) return;
 
         const mp4 = document.createElement("source");
@@ -173,10 +177,19 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
           });
         };
         playVideo();
-      }, 1000);
+      }, 200);
+    };
 
-      return () => clearTimeout(loadTimer);
+    if (document.readyState === "complete") {
+      startVideoLoading();
+    } else {
+      window.addEventListener("load", startVideoLoading);
     }
+
+    return () => {
+      window.removeEventListener("load", startVideoLoading);
+      if (loadTimer) clearTimeout(loadTimer);
+    };
   }, [inView]);
 
   return (
@@ -216,6 +229,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
                 muted
                 loop
                 playsInline
+                preload="none"
                 poster={`/videos/${videoKey}-poster.jpg`}
                 className={`absolute pointer-events-none rounded-[2rem] ${
                   videoKey === "donation"
