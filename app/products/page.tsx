@@ -191,12 +191,38 @@ function ProductsPageContent() {
   const router = useRouter();
   const tabParam = searchParams.get("tab");
 
-  // Determine active tab
-  const activeTab: TabId = TABS.some(t => t.id === tabParam) 
-    ? (tabParam as TabId) 
-    : "cards";
+  // Determine initial active tab
+  const getInitialTab = (): TabId => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get("tab");
+      if (tab && TABS.some(t => t.id === tab)) {
+        return tab as TabId;
+      }
+    }
+    if (tabParam && TABS.some(t => t.id === tabParam)) {
+      return tabParam as TabId;
+    }
+    return "cards";
+  };
+
+  const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
+
+  // Sync state if search params change externally (e.g. back navigation or chat link)
+  useEffect(() => {
+    const currentTab = searchParams.get("tab");
+    if (currentTab && TABS.some(t => t.id === currentTab)) {
+      setActiveTab(currentTab as TabId);
+    } else if (!currentTab) {
+      setActiveTab("cards");
+    }
+  }, [searchParams]);
 
   const handleTabChange = (tab: TabId) => {
+    // Instantly update state for 0ms lag UI feedback
+    setActiveTab(tab);
+
+    // Update URL query params in background
     const params = new URLSearchParams(window.location.search);
     params.set("tab", tab);
     router.replace(`/products?${params.toString()}`, { scroll: false });
@@ -263,7 +289,7 @@ function ProductsPageContent() {
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_6px_20px_rgba(155,92,255,0.35)]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_6px_20px_rgba(155,92,255,0.35)] pointer-events-none"
                       transition={{ type: "spring", stiffness: 350, damping: 28 }}
                     />
                   )}
