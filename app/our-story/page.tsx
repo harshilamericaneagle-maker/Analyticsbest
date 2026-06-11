@@ -237,15 +237,23 @@ function InteractiveTimeline() {
 function OurStoryPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const tabParam = searchParams.get("tab");
+  
+  // Local state for active tab to guarantee instant client-side rendering
+  const [activeTab, setActiveTab] = useState<TabId>("story");
 
-  // Determine active tab
-  const activeTab: TabId = TABS.some(t => t.id === tabParam)
-    ? (tabParam as TabId)
-    : "story";
+  // Sync tab state with URL search parameters on mount/change
+  useEffect(() => {
+    const tabParam = searchParams.get("tab");
+    if (tabParam && TABS.some(t => t.id === tabParam)) {
+      setActiveTab(tabParam as TabId);
+    } else {
+      setActiveTab("story");
+    }
+  }, [searchParams]);
 
   const handleTabChange = (tab: TabId) => {
-    const params = new URLSearchParams(window.location.search);
+    setActiveTab(tab);
+    const params = new URLSearchParams(searchParams.toString());
     params.set("tab", tab);
     router.replace(`/our-story?${params.toString()}`, { scroll: false });
   };
