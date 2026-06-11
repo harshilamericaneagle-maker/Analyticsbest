@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body className="bg-band-pink font-sans antialiased">
         <ScrollProgress />
         <Navbar />

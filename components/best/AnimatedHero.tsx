@@ -30,7 +30,6 @@ export function AnimatedHero() {
         poster="/videos/hero-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-[4px]"
       >
-        <source src="/videos/hero-neon.webm" type="video/webm" />
         <source src="/videos/hero-bg.mp4" type="video/mp4" />
         <source src="/videos/hero-bg.mov" type="video/quicktime" />
       </video>

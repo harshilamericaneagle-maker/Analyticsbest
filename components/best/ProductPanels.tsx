@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -116,13 +116,12 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const videoKey = hasVideo ? (panel as any).video : null;
   const dynamicCardVariants = getCardVariants(panel.shadowColor);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.playbackRate = 0.75;
     }
-  }, [isHovered]);
+  }, []);
 
   return (
     <Link href={panel.href} className="block h-full outline-none">
@@ -130,8 +129,6 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         initial="rest"
         whileHover="hover"
         animate="rest"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         variants={dynamicCardVariants}
         className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-all duration-300 ${
           hasVideo
@@ -156,34 +153,22 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
 
         {hasVideo && videoKey && (
           <>
-            <Image
-              src={`/videos/${videoKey}-poster.jpg`}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, 300px"
-              priority={videoKey === "card"}
-              className={`absolute -inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] pointer-events-none rounded-[2rem] ${
-                videoKey === "donation" ? "object-contain bg-[#1c2b48]" : "object-cover"
-              } opacity-40`}
-            />
-
-            {isHovered && (
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className={`absolute pointer-events-none rounded-[2rem] ${
-                  videoKey === "donation"
-                    ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[210%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
-                    : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
-                }`}
-              >
-                <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
-                <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
-              </video>
-            )}
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={`/videos/${videoKey}-poster.jpg`}
+              className={`absolute pointer-events-none rounded-[2rem] ${
+                videoKey === "donation"
+                  ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[210%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
+                  : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
+              }`}
+            >
+              <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
+              <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
+            </video>
             <div className={`absolute -inset-[1px] pointer-events-none rounded-[2rem] bg-gradient-to-t ${
               videoKey === "donation"
                 ? "from-black/75 via-black/15 to-transparent"

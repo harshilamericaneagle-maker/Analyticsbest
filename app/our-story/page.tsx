@@ -237,23 +237,15 @@ function InteractiveTimeline() {
 function OurStoryPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  
-  // Local state for active tab to guarantee instant client-side rendering
-  const [activeTab, setActiveTab] = useState<TabId>("story");
+  const tabParam = searchParams.get("tab");
 
-  // Sync tab state with URL search parameters on mount/change
-  useEffect(() => {
-    const tabParam = searchParams.get("tab");
-    if (tabParam && TABS.some(t => t.id === tabParam)) {
-      setActiveTab(tabParam as TabId);
-    } else {
-      setActiveTab("story");
-    }
-  }, [searchParams]);
+  // Determine active tab
+  const activeTab: TabId = TABS.some(t => t.id === tabParam)
+    ? (tabParam as TabId)
+    : "story";
 
   const handleTabChange = (tab: TabId) => {
-    setActiveTab(tab);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.set("tab", tab);
     router.replace(`/our-story?${params.toString()}`, { scroll: false });
   };
@@ -308,8 +300,8 @@ function OurStoryPageContent() {
                     />
 
                     <div className="flex justify-between items-start z-10">
-                      <div className="h-10 w-10">
-                        <Image src="/brand/best-logo-mark.png" alt="BEST" width={40} height={40} className="object-contain invert brightness-200" />
+                      <div className="h-10 w-10 relative">
+                        <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain invert brightness-200" />
                       </div>
                       <span className="text-[10px] font-black uppercase tracking-wider text-violet bg-violet/10 border border-violet/20 px-2 py-0.5 rounded">
                         EST. 1982
@@ -549,30 +541,27 @@ function OurStoryPageContent() {
                   <div className="flex flex-col items-center justify-center gap-y-8 mt-12">
                     {/* First Row: FIS, Plaid, Mastercard */}
                     <div className="flex flex-row flex-wrap items-center justify-center gap-x-16 gap-y-8">
-                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 w-48">
+                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 relative w-48">
                         <Image 
                           src="/brand/fis_official.svg" 
                           alt="FIS" 
-                          width={192}
-                          height={128}
+                          fill 
                           className="object-contain" 
                         />
                       </div>
-                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 w-48">
+                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 relative w-48">
                         <Image 
                           src="/brand/plaid_official.svg" 
                           alt="Plaid" 
-                          width={192}
-                          height={128}
+                          fill 
                           className="object-contain" 
                         />
                       </div>
-                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 w-36">
+                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 relative w-36">
                         <Image 
                           src="/brand/mastercard_official.svg" 
                           alt="Mastercard" 
-                          width={144}
-                          height={128}
+                          fill 
                           className="object-contain" 
                         />
                       </div>
@@ -580,21 +569,19 @@ function OurStoryPageContent() {
 
                     {/* Second Row: Thomson Reuters, Persona */}
                     <div className="flex flex-row flex-wrap items-center justify-center gap-x-16 gap-y-8">
-                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 w-64">
+                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 relative w-64">
                         <Image 
                           src="/brand/thomsonreuters_official.svg" 
                           alt="Thomson Reuters" 
-                          width={256}
-                          height={128}
+                          fill 
                           className="object-contain" 
                         />
                       </div>
-                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 w-44">
+                      <div className="select-none cursor-default flex shrink-0 items-center justify-center h-32 relative w-44">
                         <Image 
                           src="/brand/persona_official.png" 
                           alt="Persona" 
-                          width={176}
-                          height={128}
+                          fill 
                           className="object-contain" 
                         />
                       </div>
