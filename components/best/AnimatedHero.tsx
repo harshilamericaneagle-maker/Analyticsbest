@@ -13,8 +13,20 @@ export function AnimatedHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.75;
+    const video = videoRef.current;
+    if (video) {
+      video.playbackRate = 0.75;
+      video.defaultMuted = true;
+      const playVideo = () => {
+        video.play().catch(() => {
+          const forcePlay = () => {
+            video.play().catch(() => {});
+            window.removeEventListener("touchstart", forcePlay);
+          };
+          window.addEventListener("touchstart", forcePlay);
+        });
+      };
+      playVideo();
     }
   }, []);
 
