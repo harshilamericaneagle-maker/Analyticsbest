@@ -117,18 +117,17 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const dynamicCardVariants = getCardVariants(panel.shadowColor);
   const videoRef = useRef<HTMLVideoElement>(null);
   
-  const [inView, setInView] = useState(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      return true;
-    }
-    return false;
-  });
+  const [inView, setInView] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      return;
+    if (typeof window === "undefined") return;
+
+    if (!("IntersectionObserver" in window)) {
+      const timer = setTimeout(() => setInView(true), 0);
+      return () => clearTimeout(timer);
     }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
