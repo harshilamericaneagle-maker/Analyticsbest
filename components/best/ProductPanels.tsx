@@ -117,12 +117,16 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const dynamicCardVariants = getCardVariants(panel.shadowColor);
   const videoRef = useRef<HTMLVideoElement>(null);
   
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      return true;
+    }
+    return false;
+  });
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      setInView(true);
       return;
     }
     const observer = new IntersectionObserver(
@@ -190,7 +194,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
       window.removeEventListener("load", startVideoLoading);
       if (loadTimer) clearTimeout(loadTimer);
     };
-  }, [inView]);
+  }, [inView, videoKey]);
 
   return (
     <Link href={panel.href} className="block h-full outline-none">

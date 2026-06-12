@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -23,8 +23,13 @@ export function HeroSlideshow() {
   const [direction,   setDirection]   = useState<1 | -1>(1);
   const [isHovered,   setIsHovered]   = useState(false);
   const [progress,    setProgress]    = useState(0);
-  const startTimeRef = useRef<number>(Date.now());
+  const startTimeRef = useRef<number>(0);
   const rafRef       = useRef<number>(0);
+
+  // Initialize start time on client mount to remain pure during render
+  useEffect(() => {
+    startTimeRef.current = Date.now();
+  }, []);
 
   /* ── Smooth progress bar via rAF ── */
   useEffect(() => {
@@ -51,13 +56,15 @@ export function HeroSlideshow() {
     return () => clearInterval(id);
   }, [isHovered]);
 
-  const goTo = (index: number) => {
-    if (index === activeIndex) return;
-    setDirection(index > activeIndex ? 1 : -1);
-    setActiveIndex(index);
-    setProgress(0);
-    startTimeRef.current = Date.now();
-  };
+  const goTo = useCallback((index: number) => {
+    setActiveIndex((currentActiveIndex) => {
+      if (index === currentActiveIndex) return currentActiveIndex;
+      setDirection(index > currentActiveIndex ? 1 : -1);
+      setProgress(0);
+      startTimeRef.current = Date.now();
+      return index;
+    });
+  }, []);
 
   return (
     <div

@@ -206,17 +206,19 @@ function ProductsPageContent() {
     return "cards";
   };
 
-  const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
+  const currentTabParam = searchParams.get("tab");
+  const expectedTab = (currentTabParam && TABS.some(t => t.id === currentTabParam))
+    ? (currentTabParam as TabId)
+    : "cards";
+
+  const [activeTab, setActiveTab] = useState<TabId>(expectedTab);
+  const [prevTabParam, setPrevTabParam] = useState<string | null>(currentTabParam);
 
   // Sync state if search params change externally (e.g. back navigation or chat link)
-  useEffect(() => {
-    const currentTab = searchParams.get("tab");
-    if (currentTab && TABS.some(t => t.id === currentTab)) {
-      setActiveTab(currentTab as TabId);
-    } else if (!currentTab) {
-      setActiveTab("cards");
-    }
-  }, [searchParams]);
+  if (currentTabParam !== prevTabParam) {
+    setPrevTabParam(currentTabParam);
+    setActiveTab(expectedTab);
+  }
 
   const handleTabChange = (tab: TabId) => {
     // Instantly update state for 0ms lag UI feedback
