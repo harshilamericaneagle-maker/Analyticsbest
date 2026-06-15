@@ -367,7 +367,7 @@ function OurStoryPageContent() {
                 <div className="container-px mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-2 items-center">
                     <div>
-                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built For Real-World Payments</h2>
+                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built For Real-World of Payments</h2>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
                         BEST’s financial technology is specifically engineered to support high-volume, high-demand environments, from instant-issue virtual card programs to physical programs issued at a kiosk or over the counter. Our technology operates under peak loads.
                       </p>
