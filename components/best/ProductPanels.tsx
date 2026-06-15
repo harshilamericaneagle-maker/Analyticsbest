@@ -97,7 +97,7 @@ export function ProductPanels() {
         <div className="max-w-3xl">
           <h2 className="heading-section text-balance">Explore the platforms that power modern payments.</h2>
           <p className="mt-4 text-body">
-            Each product opens into a focused page with context, visuals, and the payment capabilities behind the offering.
+            Click to explore.
           </p>
         </div>
         <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
