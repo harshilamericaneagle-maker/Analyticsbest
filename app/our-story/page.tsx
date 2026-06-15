@@ -7,19 +7,10 @@ import {
   ArrowRight, 
   ShieldCheck, 
   Sparkles, 
-  Cpu, 
-  CreditCard, 
-  Wallet, 
-  Layers, 
-  Zap, 
-  Award, 
-  TrendingUp,
   UserRoundCheck,
-  Waypoints,
-  Store,
-  RefreshCw
+  Waypoints
 } from "lucide-react";
-import { motion, AnimatePresence, useScroll } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { site } from "@/data/site";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
@@ -63,171 +54,223 @@ const leaders: Leader[] = [
   }
 ];
 
-// ── Timeline Milestones Data ──
-const milestones = [
-  {
-    year: "1982",
-    title: "Computing Foundations",
-    subtitle: "40+ Year Foundation",
-    copy: "Began assembling personal computer systems and hardware networks for commercial operators, laying the technical foundation for financial platforms.",
-    icon: Cpu,
-    accent: "from-brand-700 to-violet"
-  },
-  {
-    year: "1988",
-    title: "Money Services Business Software",
-    subtitle: "Financial Access Software",
-    copy: "Designed and launched custom database platforms for currency exchanges and MSBs to manage check cashing, money orders, and remittance operations.",
-    icon: Store,
-    accent: "from-violet to-plasma"
-  },
-  {
-    year: "2013",
-    title: "TPP Card Program Management",
-    subtitle: "Prepaid debit & card programs",
-    copy: "Co-founded The Perfect Processor (TPP), serving as program manager and processor issuing over 1,000,000 physical and virtual prepaid debit cards.",
-    icon: CreditCard,
-    accent: "from-plasma to-brand-600"
-  },
-  {
-    year: "2016",
-    title: "Cash-to-Digital Kiosk Platforms",
-    subtitle: "Kiosk-based platforms",
-    copy: "Developed state-of-the-art cash-to-digital hardware kiosk software, enabling seamless cash conversion in high-volume hospitality venues.",
-    icon: Layers,
-    accent: "from-brand-600 to-aqua"
-  },
-  {
-    year: "2021",
-    title: "Real-World Venue Deployments",
-    subtitle: "Hospitality & sports venues",
-    copy: "Deployed unified cash-to-prepaid card kiosk networks in major stadiums, arenas, and theme parks to eliminate physical cash handling risks.",
-    icon: ShieldCheck,
-    accent: "from-aqua to-brand-700"
-  },
-  {
-    year: "2026",
-    title: "BEST Financial Technologies",
-    subtitle: "Unified Payment Infrastructure",
-    copy: "Rebranded and consolidated our decades of experience in card programs, digital e-wallets, POS software, and compliance networks under a single fintech gateway.",
-    icon: Sparkles,
-    accent: "from-brand-700 to-violet"
-  }
-];
-
 // ── Timeline Scroll Component ──
 function InteractiveTimeline() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 80%", "end 60%"]
-  });
+  const journeyMilestones = [
+    {
+      year: "1982",
+      title: "Started in 1982",
+      copy: "building personal computers for commercial customers.",
+      color: "#3b82f6", // blue
+      titleColor: "#38bdf8",
+      glowColor: "rgba(59, 130, 246, 0.4)",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-8 w-8">
+          <rect x="2" y="3" width="16" height="11" rx="1" />
+          <path d="M6 14v4M14 14v4M2 18h20" />
+          <rect x="19" y="3" width="3" height="15" rx="0.5" />
+          <circle cx="20.5" cy="5" r="0.5" fill="currentColor" />
+          <circle cx="20.5" cy="7" r="0.5" fill="currentColor" />
+          <path d="M5 21h10M6 21h1M9 21h1M12 21h1" />
+        </svg>
+      )
+    },
+    {
+      year: "1988",
+      title: "Pivoted to building software",
+      copy: "to help Currency Exchanges manage their business, e.g. Check Cashing, Money Orders, etc. Installations peaked at around 400 and the business line continues to this day.",
+      color: "#84cc16", // green/lime
+      titleColor: "#a3e635",
+      glowColor: "rgba(132, 204, 22, 0.4)",
+      icon: (
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" className="h-9 w-9">
+          <circle cx="50" cy="50" r="45" strokeWidth="2" strokeDasharray="3 3" />
+          <text x="50" y="38" textAnchor="middle" fill="currentColor" fontSize="7" fontWeight="bold" fontFamily="sans-serif">CURRENCY</text>
+          <text x="50" y="48" textAnchor="middle" fill="currentColor" fontSize="7" fontWeight="bold" fontFamily="sans-serif">EXCHANGE</text>
+          <rect x="30" y="58" width="18" height="12" rx="1" strokeWidth="2" />
+          <path d="M34 64h10" strokeWidth="1.5" />
+          <circle cx="64" cy="64" r="8" strokeWidth="2" />
+          <text x="64" y="67" textAnchor="middle" fill="currentColor" fontSize="9" fontWeight="bold" fontFamily="sans-serif">$</text>
+        </svg>
+      )
+    },
+    {
+      year: "2013",
+      title: "Merged with multiple business partners to form The Perfect Processor (aka TPP)",
+      copy: "which focused on the Prepaid Card industry as Card Program Manager and Card Issuing Processor. 1 million cards have been issued since then.",
+      color: "#0ea5e9", // light blue
+      titleColor: "#38bdf8",
+      glowColor: "rgba(14, 165, 233, 0.4)",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-8 w-8">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" strokeWidth="2" />
+          <rect x="5" y="14" width="3" height="2" />
+          <rect x="10" y="14" width="4" height="2" />
+        </svg>
+      )
+    },
+    {
+      year: "2016",
+      title: "Created a new entity TandP LLC (dba Track-N-Pay)",
+      copy: "to build innovative and unique payment solutions for high risk industries. At its peak, processed in excess of $10M per month.",
+      color: "#a855f7", // purple
+      titleColor: "#c084fc",
+      glowColor: "rgba(168, 85, 247, 0.4)",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-8 w-8">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <rect x="9" y="11" width="6" height="5" rx="1" />
+          <path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11" />
+        </svg>
+      )
+    },
+    {
+      year: "2021",
+      title: "Created a new entity Dub Hub LLC",
+      copy: "to operate an ewallet payment solution for the skilled games industry.",
+      color: "#0d9488", // teal
+      titleColor: "#2dd4bf",
+      glowColor: "rgba(13, 148, 136, 0.4)",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-8 w-8">
+          <path d="M19 7h-3V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z" />
+          <path d="M21 11.5H17a1.5 1.5 0 0 0 0 3h4" />
+        </svg>
+      )
+    },
+    {
+      year: "2026",
+      title: "A new direction",
+      copy: "Continuing our mission to innovate, empower, and deliver payment solutions that drive success and create new possibilities.",
+      color: "#3b82f6", // blue
+      titleColor: "#93c5fd",
+      glowColor: "rgba(59, 130, 246, 0.4)",
+      icon: (
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4" className="h-9 w-9">
+          <path d="M15 65h70" strokeLinecap="round" />
+          <path d="M35 65a15 15 0 0 1 30 0" strokeLinecap="round" />
+          <path d="M50 42v-8M36 50l-6-6M64 50l6-6M24 60h-6M76 60h6" strokeLinecap="round" />
+          <path d="M48 65c-2 8-8 16-18 25M52 65c2 8 8 16 18 25" strokeLinecap="round" />
+          <path d="M50 67v21" strokeDasharray="3 3" strokeLinecap="round" />
+        </svg>
+      )
+    }
+  ];
 
   return (
-    <div className="relative mt-12" ref={containerRef}>
-      {/* Faint BEST Logo Watermark behind timeline cards - 8% Opacity */}
-      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none overflow-hidden">
-        <Image
-          src="/brand/best-logo-mark.png"
-          alt=""
-          width={600}
-          height={600}
-          className="opacity-[0.08] object-contain"
-        />
+    <div className="relative overflow-hidden rounded-[2.5rem] bg-[#060a16] border border-white/5 p-8 sm:p-12 shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
+      {/* Background visual glows */}
+      {/* Bottom-left blue sweep */}
+      <div 
+        className="absolute bottom-[-50px] left-[-50px] w-[350px] h-[150px] rounded-tr-[120px] border-t-2 border-r-2 pointer-events-none blur-[2px] rotate-[15deg] z-0"
+        style={{
+          borderColor: "rgba(59, 130, 246, 0.3)",
+          boxShadow: "0 0 20px rgba(59, 130, 246, 0.4), inset 0 0 10px rgba(59, 130, 246, 0.1)"
+        }}
+      />
+      <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-blue-600/15 blur-[100px] rounded-full pointer-events-none z-0" />
+
+      {/* Bottom-right green sweep */}
+      <div 
+        className="absolute bottom-[-50px] right-[-50px] w-[350px] h-[150px] rounded-tl-[120px] border-t-2 border-l-2 pointer-events-none blur-[2px] rotate-[-15deg] z-0"
+        style={{
+          borderColor: "rgba(132, 204, 22, 0.3)",
+          boxShadow: "0 0 20px rgba(132, 204, 22, 0.4), inset 0 0 10px rgba(132, 204, 22, 0.1)"
+        }}
+      />
+      <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-emerald-500/15 blur-[100px] rounded-full pointer-events-none z-0" />
+      
+      <div className="absolute inset-0 bg-grid-fade opacity-[0.02] pointer-events-none z-0" />
+
+      {/* Header section inside the box */}
+      <div className="text-center relative z-10 mb-12">
+        <div className="flex items-center justify-center gap-6">
+          <span className="flex-1 max-w-[200px] h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-cyan-400 opacity-80" />
+          <h3 className="font-heading text-2xl sm:text-3xl font-black uppercase tracking-[0.25em] text-white">The Journey</h3>
+          <span className="flex-1 max-w-[200px] h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-cyan-400 opacity-80" />
+        </div>
+        <p className="mt-4 text-xs sm:text-sm font-semibold text-white/70">
+          Decades of innovation. One mission: Building solutions that{" "}
+          <span className="text-emerald-400 font-bold">power payments.</span>
+        </p>
       </div>
 
-      {/* Timeline Progress Center Line - Glowing progress indicator */}
-      <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-violet/14 rounded-full overflow-hidden">
-        <motion.div 
-          className="w-full bg-gradient-to-b from-violet to-brand-700 rounded-full shadow-[0_0_15px_rgba(124,58,237,0.65)] origin-top h-full"
-          style={{ scaleY: scrollYProgress }}
-        />
-      </div>
+      {/* Horizontal timeline viewport */}
+      <div className="relative z-10 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+        <div className="min-w-[1050px] relative px-4 py-8">
+          
+          {/* Path Line */}
+          <div 
+            className="absolute top-[76px] left-[2.5%] right-[2.5%] h-[1.5px] z-0"
+            style={{
+              background: "linear-gradient(to right, rgba(59, 130, 246, 0.3), rgba(34, 211, 238, 0.6), rgba(59, 130, 246, 0.3))",
+              boxShadow: "0 0 8px rgba(34, 211, 238, 0.4)"
+            }}
+          >
+            {/* Arrowhead */}
+            <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.6)]" />
+          </div>
 
-      {/* Timeline Milestones Cards */}
-      <div className="space-y-12 md:space-y-16">
-        {milestones.map((milestone, index) => {
-          const Icon = milestone.icon;
-          const isEven = index % 2 === 0;
+          {/* Start Dot */}
+          <div
+            className="absolute top-[76px] -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-[#060a16] border-2 border-cyan-400 z-10 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+            style={{ left: "2.5%" }}
+          />
 
-          return (
-            <div key={milestone.year} className="relative grid gap-8 md:grid-cols-2 items-center">
-              
-              {/* Glowing Node Dot in Center Line */}
-              <div className="absolute left-4 md:left-1/2 top-6 -translate-x-1/2 z-10">
-                <motion.div 
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.45, delay: 0.1 }}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border-4 border-white bg-violet shadow-[0_0_12px_rgba(124,58,237,0.8)]"
+          {/* Path Dots */}
+          {[16.67, 33.33, 50, 66.67, 83.33].map((pct, idx) => (
+            <div
+              key={idx}
+              className="absolute top-[76px] -translate-y-1/2 h-2 w-2 rounded-full bg-[#060a16] border border-cyan-400 z-10 shadow-[0_0_6px_rgba(34,211,238,0.6)]"
+              style={{ left: `${pct}%` }}
+            />
+          ))}
+
+          {/* Milestones Grid */}
+          <div className="grid grid-cols-6 gap-4 relative z-20">
+            {journeyMilestones.map((m, index) => (
+              <div key={m.year} className="flex flex-col items-center text-center group">
+                
+                {/* Node Ring */}
+                <div 
+                  className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full bg-[#060a16] border-2 transition-all duration-300 group-hover:scale-105 relative"
+                  style={{
+                    borderColor: m.color,
+                    boxShadow: `0 0 16px ${m.glowColor}, inset 0 0 10px ${m.color}30`
+                  }}
                 >
-                  {/* Pulsing Dot Core */}
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
-                  </span>
-                </motion.div>
-              </div>
-
-              {/* Milestone Card Content */}
-              <motion.div 
-                initial={{ opacity: 0, x: isEven ? -40 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.65, ease: "easeOut" }}
-                className={twMerge(
-                  "relative pl-12 md:pl-0 md:max-w-[500px]",
-                  isEven ? "md:mr-auto md:text-right md:pr-10 md:pl-0" : "md:ml-auto md:col-start-2 md:pl-10"
-                )}
-              >
-                <div className="group relative overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-8 shadow-[0_12px_40px_rgba(124,58,237,0.04)] transition-all duration-300 hover:border-violet/24 hover:shadow-[0_20px_50px_rgba(124,58,237,0.08)] hover:-translate-y-1.5 text-left">
-                  {/* Card Year Floating Watermark in Background */}
-                  <span className={twMerge(
-                    "absolute top-4 text-6xl font-black tracking-tighter tabular-nums text-violet select-none opacity-[0.06] transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1 group-hover:opacity-[0.14] z-0",
-                    isEven ? "md:left-8 md:right-auto right-8" : "right-8"
-                  )}>
-                    {milestone.year}
-                  </span>
-
-                  {/* Sweeping skewed diagonal gloss reflection overlay on hover */}
-                  <div className="pointer-events-none absolute -inset-y-0 -left-[100%] w-[50%] skew-x-12 bg-gradient-to-r from-transparent via-violet/15 to-transparent transition-all duration-1000 group-hover:left-[150%]" />
-                  
-                  {/* Milestone card header */}
-                  <div className={twMerge(
-                    "flex items-center gap-4 mb-4 relative z-10",
-                    isEven ? "md:flex-row-reverse" : ""
-                  )}>
-                    <span className={twMerge(
-                      "flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md bg-gradient-to-br shrink-0",
-                      milestone.accent
-                    )}>
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <div className={twMerge(
-                      "flex flex-col flex-1",
-                      isEven ? "md:items-end" : "items-start"
-                    )}>
-                      <span className="inline-flex items-center justify-center rounded-md bg-violet/10 border border-violet/20 px-2.5 py-0.5 text-[10px] font-black text-violet select-none mb-1 shrink-0">
-                        {milestone.year}
-                      </span>
-                      <span className="text-xs font-black uppercase tracking-[0.16em] text-violet leading-none">
-                        {milestone.subtitle}
-                      </span>
-                      <h3 className="text-xl font-black text-[#190b35] mt-1">{milestone.title}</h3>
-                    </div>
+                  {/* Inner border ring */}
+                  <div 
+                    className="absolute inset-[3px] rounded-full border opacity-50"
+                    style={{ borderColor: m.color }}
+                  />
+                  <div className="text-white flex items-center justify-center relative z-10">
+                    {m.icon}
                   </div>
+                </div>
 
-                  {/* Milestone card body */}
-                  <p className="text-sm leading-7 text-[#3d3157]/[0.78] relative z-10">
-                    {milestone.copy}
+                {/* Text Block */}
+                <div className="mt-5 space-y-2 flex flex-col items-center min-h-[150px] justify-start">
+                  <span className="text-xl font-black tracking-tight" style={{ color: m.color }}>
+                    {m.year}
+                  </span>
+                  <span className="text-[11px] font-black leading-snug px-1 text-center" style={{ color: m.titleColor }}>
+                    {m.title}
+                  </span>
+                  <p className="text-[10px] leading-relaxed text-white/60 max-w-[155px] font-medium">
+                    {m.copy}
                   </p>
                 </div>
-              </motion.div>
 
-            </div>
-          );
-        })}
+                {/* Underline Dash */}
+                <span className="mt-5 h-[3px] w-8 rounded-full opacity-80" style={{ backgroundColor: m.color }} />
+
+              </div>
+            ))}
+          </div>
+
+        </div>
       </div>
     </div>
   );
