@@ -10,9 +10,6 @@ const ProductPanels = dynamic(() => import("@/components/best/ProductPanels").th
 const ContactTrustSection = dynamic(() => import("@/components/contact/ContactTrustSection").then((mod) => mod.ContactTrustSection), {
   ssr: true,
 });
-const FinalCta = dynamic(() => import("@/components/sections/FinalCta").then((mod) => mod.FinalCta), {
-  ssr: true,
-});
 
 export default function HomePage() {
   return (
@@ -21,7 +18,6 @@ export default function HomePage() {
       <AboutBestSection />
       <ProductPanels />
       <ContactTrustSection />
-      <FinalCta />
     </>
   );
 }

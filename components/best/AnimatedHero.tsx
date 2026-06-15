@@ -86,8 +86,8 @@ export function AnimatedHero() {
         >
           <h1 className="mt-6 heading-hero text-balance text-white">Where Modern Payment Solutions Converge</h1>
           <p className="mt-5 max-w-6xl text-pretty text-white font-semibold text-lg leading-relaxed">
-            A full suite of payment platforms including custom card programs, donation platforms, custom POS systems,
-            gaming e-wallets, and compliance reporting tools under one roof.
+            A full suite of payment technology solutions designed around program needs, including custom card programs,
+            donation platforms, custom POS systems, gaming e-wallets, and compliance reporting tools under one roof.
           </p>
           <p className="mt-4 max-w-6xl text-pretty text-lg font-bold text-violet-300">
             Built on Experience. Ready to Scale.

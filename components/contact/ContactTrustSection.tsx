@@ -1,29 +1,24 @@
 "use client";
-
-import { BarChart3, Layers3, ShieldCheck, Workflow } from "lucide-react";
+ 
+import { BarChart3, ShieldCheck, Workflow } from "lucide-react";
 import { motion } from "framer-motion";
 import { bandContentWrap, bandLight, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const topics = [
   {
     icon: ShieldCheck,
-    title: "CAMS-led compliance awareness",
-    copy: "Program design aligned with AML controls, risk visibility, and compliance-minded operations."
-  },
-  {
-    icon: Layers3,
-    title: "Payment infrastructure experience",
-    copy: "Card, wallet, donation, and reporting systems built on decades of payment program delivery."
+    title: "Compliance as a Culture",
+    copy: "Our programs are created with compliance in mind. With decades of compliance experience and CAMS-certified team members, we build to ensure that your program meets all regulatory requirements and frameworks."
   },
   {
     icon: Workflow,
-    title: "Scalable program support",
-    copy: "Infrastructure that adapts as card volumes, wallet activity, and reporting needs grow."
+    title: "Scale When It Counts",
+    copy: "Whether a small or large project, BEST has the team in place with true fintech know-how to scale to your needs. We can adapt to meet the requirements of card programs, wallets, or POS systems with complete flexibility."
   },
   {
     icon: BarChart3,
-    title: "Reporting & compliance workflows",
-    copy: "Operational views that help teams monitor activity, reconcile programs, and present with confidence."
+    title: "Reporting and Controls",
+    copy: "We offer detailed reporting, controls, and monitoring to meet your program needs and transact with confidence."
   }
 ];
 
@@ -38,13 +33,9 @@ export function ContactTrustSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <h2 className="heading-section text-balance">Payment programs backed by experience and control.</h2>
-          <p className="mt-5 text-body">
-            We will review your payment flows, compliance constraints, user experience goals, integration model, and launch
-            timeline so you leave with a clear next step.
-          </p>
+          <h2 className="heading-section text-balance">Trust Driven by Experience</h2>
         </motion.div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((item, index) => {
             const Icon = item.icon;
             return (

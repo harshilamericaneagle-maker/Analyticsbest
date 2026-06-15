@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/data/site";
 import { footerAboutLinks, footerContactLinks, footerProductLinks } from "@/data/footer";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -7,21 +8,18 @@ export function Footer() {
   return (
     <footer className="bg-soft-muted text-[#190b35]">
       <div className="container-px mx-auto max-w-7xl py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
-          {/* Column 1: BEST brand and description */}
-          <div>
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr] items-center">
+          {/* Column 1: BEST brand logo */}
+          <div className="flex items-center justify-center w-full py-4">
             <Link href="/">
-              <BrandLogo size={46} showLabel />
-            </Link>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-[#3d3157]/[0.68]">
-              Payment infrastructure for custom card programs, digital wallets, donation platforms, POS reporting, and
-              compliance-minded ecosystems.
-            </p>
-            <Link
-              href={site.contactHref}
-              className="mt-5 inline-flex text-sm font-black text-violet transition hover:text-[#6d28d9]"
-            >
-              Let’s Connect
+              <Image
+                src="/brand/best-logo-full.png"
+                alt="BEST Financial Technologies"
+                width={320}
+                height={80}
+                className="h-[64px] sm:h-[80px] w-auto object-contain"
+                priority
+              />
             </Link>
           </div>
           {/* Columns 2-4: Who We Are, Products, Let's Connect */}

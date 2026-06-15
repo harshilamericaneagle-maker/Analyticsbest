@@ -12,7 +12,7 @@ import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad 
 const panels = [
   {
     title: "Custom Card Programs",
-    description: "Virtual, physical, GPR, and single-load card programs designed around flexible payment program needs.",
+    description: "Custom solutions built around your program needs, including virtual, physical, GPR, and single-load card programs.",
     href: "/products/custom-card-programs",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const,
@@ -24,7 +24,7 @@ const panels = [
   },
   {
     title: "Custom Donation Platform",
-    description: "Built with reporting and donor engagement in mind.",
+    description: "A robust donations platform with built-in text capabilities and reporting to track your donations across multiple campaigns.",
     href: "/products/custom-donation-platform",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const,
@@ -36,7 +36,7 @@ const panels = [
   },
   {
     title: "DubHub E-Wallet",
-    description: "A simple wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
+    description: "A streamlined wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
     href: "/products/dubhub-ewallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const,
@@ -47,8 +47,8 @@ const panels = [
     borderHoverClass: "hover:border-violet-400/40"
   },
   {
-    title: "Complete Point of Sale Systems",
-    description: "POS solutions for cannabis, retail, compliance workflows, and CTR reporting.",
+    title: "Comprehensive Point of Sale Solutions",
+    description: "POS solutions for cannabis, retail, MSB's and Currency Transaction Reporting.",
     href: "/products/complete-point-of-sale-systems",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const,
@@ -97,10 +97,10 @@ export function ProductPanels() {
         <div className="max-w-3xl">
           <h2 className="heading-section text-balance">Explore the platforms that power modern payments.</h2>
           <p className="mt-4 text-body">
-            Each product opens into a focused page with the context, visuals, and payment capabilities behind the offering.
+            Each product opens into a focused page with context, visuals, and the payment capabilities behind the offering.
           </p>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {panels.map((panel) => (
             <ProductPanelCard key={panel.title} panel={panel} />
           ))}

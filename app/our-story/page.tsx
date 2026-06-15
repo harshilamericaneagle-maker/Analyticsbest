@@ -238,11 +238,20 @@ function OurStoryPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
+  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   // Determine active tab
   const activeTab: TabId = TABS.some(t => t.id === tabParam)
     ? (tabParam as TabId)
     : "story";
+
+  useEffect(() => {
+    if (tabParam && tabContainerRef.current) {
+      setTimeout(() => {
+        tabContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, [tabParam]);
 
   const handleTabChange = (tab: TabId) => {
     const params = new URLSearchParams(window.location.search);
@@ -258,102 +267,29 @@ function OurStoryPageContent() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-violet/8 via-[#ab7bfd]/5 to-plasma/8 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-fade opacity-30 pointer-events-none" />
 
-        <div className="container-px nav-clearance relative z-10 mx-auto max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-center">
-            <div className="space-y-6">
+        <div className="container-px nav-clearance relative z-10 mx-auto max-w-4xl text-center flex flex-col items-center justify-center">
+          <div className="space-y-6 max-w-3xl">
 
-              <h1 className="heading-hero text-[#190b35] leading-[0.9] tracking-tighter">
-                Our Story
-              </h1>
-              <h2 className="text-2xl sm:text-3xl font-black text-violet leading-tight">
-                Modernizing how cash moves in a digital economy.
-              </h2>
-              <p className="text-body max-w-2xl text-pretty font-semibold text-[#190b35]/85">
-                BEST Financial Technologies LLC, formerly BEST, is a fintech innovator focused on bridging the gap between cash and digital financial ecosystems. With decades of experience in payments, compliance, financial access, and money services, the company designs and deploys secure solutions that help businesses accept, convert, and manage cash in a digital economy.
-              </p>
-              <div className="pt-4">
-                <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
-                  Let&apos;s Connect <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Side Visual Component */}
-            <div className="relative group">
-              <div className="absolute -inset-4 rounded-[2.5rem] bg-violet/10 blur-3xl opacity-60" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-violet/14 bg-white p-6 shadow-xl">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-violet/10 bg-soft-muted">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#190b35] to-[#3d3157] flex flex-col justify-between p-6 overflow-hidden">
-                    {/* Grid Overlay */}
-                    <div className="absolute inset-0 bg-grid-fade opacity-10" />
-                    
-                    {/* Animated Floating Glows */}
-                    <motion.div 
-                      animate={{ scale: [1, 1.2, 1], x: [0, 20, 0], y: [0, -20, 0] }}
-                      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-violet/20 blur-2xl" 
-                    />
-                    <motion.div 
-                      animate={{ scale: [1, 1.3, 1], x: [0, -30, 0], y: [0, 30, 0] }}
-                      transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                      className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-plasma/20 blur-2xl" 
-                    />
-
-                    <div className="flex justify-between items-start z-10">
-                      <div className="h-10 w-10 relative">
-                        <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain invert brightness-200" />
-                      </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-violet bg-violet/10 border border-violet/20 px-2 py-0.5 rounded">
-                        EST. 1982
-                      </span>
-                    </div>
-
-                    {/* Cash-to-Digital Flow Visual */}
-                    <div className="my-auto flex items-center justify-between px-8 relative z-10">
-                      <div className="flex flex-col items-center gap-2">
-                        <span className="h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white font-bold">
-                          $
-                        </span>
-                        <span className="text-[8px] font-black text-white/60 uppercase tracking-widest">Cash</span>
-                      </div>
-
-                      <div className="flex-1 mx-4 relative h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <motion.div 
-                          animate={{ x: ["-100%", "100%"] }}
-                          transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
-                          className="absolute inset-y-0 w-12 bg-gradient-to-r from-transparent via-violet to-transparent"
-                        />
-                      </div>
-
-                      <div className="flex flex-col items-center gap-2">
-                        <span className="h-10 w-10 rounded-full bg-violet/20 backdrop-blur-md border border-violet/40 flex items-center justify-center text-violet-300">
-                          <CreditCard className="h-4 w-4" />
-                        </span>
-                        <span className="text-[8px] font-black text-white/60 uppercase tracking-widest">Digital</span>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between items-end z-10">
-                      <div>
-                        <span className="block text-[8px] font-bold text-white/40 uppercase tracking-wider">Gateway Platform</span>
-                        <span className="block text-xs font-black text-white mt-0.5">BEST FinTech Solutions</span>
-                      </div>
-                      <div className="flex gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#10b981]" />
-                        <span className="h-2 w-2 rounded-full bg-violet" />
-                        <span className="h-2 w-2 rounded-full bg-plasma" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <h1 className="heading-hero text-[#190b35] leading-[0.9] tracking-tighter">
+              Our Story
+            </h1>
+            <h2 className="text-2xl sm:text-3xl font-black text-violet leading-tight">
+              Modernizing traditional processing in a digital economy.
+            </h2>
+            <p className="text-body text-pretty font-semibold text-[#190b35]/85 mx-auto">
+              BEST Financial Technologies, a Division of BEST, is a fintech innovator focused on bridging the gap between cash and digital payments. With long-standing expertise in payments, compliance, financial access, and money service businesses, the company designs and deploys secure solutions that help businesses accept, convert, and manage cash in a digital economy.
+            </p>
+            <div className="pt-4 flex justify-center">
+              <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+                Let&apos;s Connect <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
+      <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
           <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
             {TABS.map((tab) => {
@@ -424,104 +360,41 @@ function OurStoryPageContent() {
                 </div>
               </section>
 
-              {/* What We Do Section */}
-              <section className="bg-white py-20 text-[#190b35]">
-                <div className="container-px mx-auto max-w-7xl">
-                  <div className="text-center max-w-3xl mx-auto mb-16">
 
-                    <h2 className="heading-section mt-2">What We Do</h2>
-                    <p className="mt-4 text-body">
-                      We design and deploy secure, compliant solutions that bridge the gap between cash processing and digital payment rails.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {[
-                      {
-                        title: "Cash-to-Digital Conversion Technologies",
-                        copy: "State-of-the-art kiosk technologies designed to convert physical cash into digital prepaid debit accounts instantly, streamlining checkouts and reducing physical cash handling risks.",
-                        icon: RefreshCw,
-                        color: "bg-violet/10 text-violet"
-                      },
-                      {
-                        title: "Prepaid & Card Program Management",
-                        copy: "End-to-end card program management tailored to specialized operations, providing custom physical, virtual, single-load, and reloadable prepaid debit card solutions.",
-                        icon: CreditCard,
-                        color: "bg-plasma/10 text-plasma"
-                      },
-                      {
-                        title: "POS Systems for Specialized Industries",
-                        copy: "Point-of-sale reporting architectures and cash-reconciliation pipelines built specifically for high-throughput venues, dispensaries, convenience stores, and specialized retail setups.",
-                        icon: Store,
-                        color: "bg-indigo-500/10 text-indigo-600"
-                      },
-                      {
-                        title: "Payment Infrastructure & Integrations",
-                        copy: "Robust API-driven payment integration channels connecting physical checkouts, legacy cash software, and bank core ledgers to major processing networks.",
-                        icon: Layers,
-                        color: "bg-cyan-500/10 text-cyan-600"
-                      },
-                      {
-                        title: "Compliance-Focused Financial Solutions",
-                        copy: "CAMS-compliant financial framework featuring automated Currency Transaction Reporting (CTR) filing, BSA compliance monitoring, and real-time risk indicator auditing.",
-                        icon: ShieldCheck,
-                        color: "bg-[#4bcd3e]/10 text-[#4bcd3e]"
-                      }
-                    ].map((card) => {
-                      const CardIcon = card.icon;
-                      return (
-                        <div
-                          key={card.title}
-                          className="group rounded-[2rem] border border-violet/12 bg-surface p-8 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[280px]"
-                        >
-                          <div className="space-y-4">
-                            <span className={twMerge("flex h-12 w-12 items-center justify-center rounded-2xl shadow-inner", card.color)}>
-                              <CardIcon className="h-6 w-6" />
-                            </span>
-                            <h4 className="text-lg font-black text-[#190b35]">{card.title}</h4>
-                            <p className="text-xs leading-6 text-[#3d3157]/75">{card.copy}</p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
 
               {/* Built for Real-World Transactions Section */}
               <section className="py-20 bg-surface border-t border-b border-violet/10">
                 <div className="container-px mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-2 items-center">
                     <div>
-
-                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built for Real-World Transactions</h2>
+                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built For Real-World Payments</h2>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
-                        BEST’s financial technology is specifically engineered to support high-volume, high-demand environments. From major sports stadiums and large entertainment venues to high-throughput hospitality hubs, our technology operates under peak loads.
+                        BEST’s financial technology is specifically engineered to support high-volume, high-demand environments, from instant-issue virtual card programs to physical programs issued at a kiosk or over the counter. Our technology operates under peak loads.
                       </p>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
-                        Where reliability, data security, fast checkout speed, and seamless user experiences are critical to daily operations, BEST delivers absolute uptime and transaction integrity.
+                        Our platforms can support thousands of locations and tens of thousands of transactions with ease. We are PCI Level 4 certified and meet the most stringent requirements of both our financial institutions and Mastercard. Our donation platforms and E-Wallets comply with regulatory requirements and provide for Enterprise-Scale Transaction Processing.
                       </p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
-                        <span className="text-2xl font-black text-violet block">100%</span>
+                        <span className="text-2xl font-black text-violet block">98%</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Uptime Reliability</span>
                         <p className="text-[11px] text-[#3d3157]/70 mt-2">Engineered with redundant transaction nodes for continuous operations in high-traffic areas.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Instant</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Conversion Speed</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Cash-to-card processing completes in seconds, preventing bottlenecks at checkout counters.</p>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Transactions process in real time, regardless of whether it is card issuance or platform-centric.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
-                        <span className="text-2xl font-black text-violet block">CAMS</span>
-                        <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Security Standards</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Regulatory-first security guardrails protecting user balances and transaction data.</p>
+                        <span className="text-2xl font-black text-violet block">Regulatory</span>
+                        <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Certification Standards</span>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">PCI Level 4 and SOC2 compliance certified with constant testing processes in place to meet and exceed program standards.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Seamless</span>
-                        <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Venue Integration</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Direct POS connectivity allowing immediate acceptance of virtual and physical cards.</p>
+                        <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Comprehensive Integrations</span>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Backed by proven industry expertise, we deliver integrated solutions designed for seamless implementation, intuitive usability, and reliable support throughout every stage of your project.</p>
                       </div>
                     </div>
                   </div>
@@ -532,7 +405,7 @@ function OurStoryPageContent() {
               <section className="bg-white py-16 text-[#190b35]">
                 <div className="container-px mx-auto max-w-7xl">
                   <div className="text-center mb-12">
-                    <h2 className="heading-section">Some of Our Partners</h2>
+                    <h2 className="heading-section">Who We Partner With</h2>
                     <p className="mt-4 text-body max-w-2xl mx-auto">
                       We integrate directly with industry-leading payment rails, compliance systems, core processors, and banking networks.
                     </p>
@@ -593,9 +466,9 @@ function OurStoryPageContent() {
               {/* Bottom CTA */}
               <section className="bg-white py-20 text-[#190b35] text-center border-t border-[#190b35]/5">
                 <div className="container-px mx-auto max-w-4xl">
-                  <h2 className="heading-section">Ready to modernize your payment infrastructure?</h2>
+                  <h2 className="heading-section">Ready to Launch a Robust Card Program, E-Wallet, or Platform?</h2>
                   <p className="mt-4 text-body max-w-2xl mx-auto">
-                    Consolidate your card programs, donation gateways, customer wallets, and POS reconciliation grids under a single, compliance-first, highly robust ecosystem.
+                    Contact us today and experience the value that proven industry expertise and personalized service bring to every project.
                   </p>
                   <div className="mt-8 flex justify-center">
                     <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
@@ -663,20 +536,31 @@ function OurStoryPageContent() {
 
                       <h2 className="heading-section mt-2">Leading the Vision</h2>
                       <h3 className="text-xl sm:text-2xl font-black text-violet mt-1">Robert &ldquo;Bob&rdquo; Frimet, CEO of BEST Financial Technologies</h3>
-                      <p className="mt-4 text-body text-base leading-7">
-                        Robert &ldquo;Bob&rdquo; Frimet is a recognized leader in cash-to-digital financial solutions, with a career dedicated to expanding financial access and deploying secure transaction technology.
-                      </p>
-                      <p className="mt-4 text-body text-base leading-7">
-                        Over the past three decades, Bob has built, owned, and operated more than 100 financial service locations nationwide. His extensive operational experience spans providing critical consumer financial access products, including check cashing and money remittance networks.
-                      </p>
-                      <p className="mt-4 text-body text-base leading-7">
-                        Known for forward-thinking technology innovation, Bob designed and deployed integrated kiosk platforms combining check cashing, utility bill pay, cryptocurrency transactions, and prepaid card programs. Following COVID-19, he led the creation of an innovative cash-to-prepaid debit card kiosk model designed to reduce physical cash handling, combat fraud, minimize theft, and optimize operational risk for venue operators. This platform is now widely deployed in major hospitality, entertainment, and sports venues across the nation.
-                      </p>
+                      <div className="mt-4 space-y-4 text-body text-base leading-7 text-[#3d3157]/80">
+                        <p>
+                          Robert &ldquo;Bob&rdquo; Frimet is a recognized leader in financial solutions, with a career dedicated to expanding financial access and advancing secure transaction technology.
+                        </p>
+                        <p>
+                          Over the past three decades, Bob has built, owned, and operated more than 100 financial service centers nationwide. His hands-on experience spans consumer financial access products, check cashing, money remittance, prepaid card programs, and other innovative financial solutions.
+                        </p>
+                        <p>
+                          Known for his forward-thinking approach to technology, Bob has designed and deployed integrated kiosk platforms that bring branch-based financial services traditionally—including check cashing, bill payment, and prepaid card issuance—into convenient self-service environments.
+                        </p>
+                        <p>
+                          Following COVID-19, Bob spearheaded the development of an innovative cash-in/prepaid debit-card-out kiosk solution designed to reduce physical cash handling, combat fraud, minimize theft, and mitigate operational risk for venue operators.
+                        </p>
+                        <p>
+                          Today, the platform is widely deployed across major hospitality, entertainment, and sports venues nationwide, helping operators deliver safer, more efficient, and more secure transaction experiences.
+                        </p>
+                        <p>
+                          Building on this success, Bob acquired BEST, a multifaceted fintech company that provides card programs, digital wallet solutions, donation platforms, and payment technologies, continuing to expand access to modern financial services.
+                        </p>
+                      </div>
                     </div>
 
                     <div className="rounded-[1.5rem] bg-violet/5 border border-violet/14 p-6">
                       <p className="text-sm font-semibold italic text-violet leading-7">
-                        &ldquo;A compliance-minded architecture is not a barrier to growth—it is the very infrastructure that allows a financial technology product to scale sustainably in any marketplace.&rdquo;
+                        &ldquo;Compliance-minded architecture is not a constraint on growth; it is the foundation that enables financial technology products to scale sustainably across markets.&rdquo;
                       </p>
                       <p className="mt-3 text-xs font-black uppercase tracking-wider text-[#190b35]">— Bob Frimet, CEO</p>
                     </div>
@@ -722,9 +606,9 @@ function OurStoryPageContent() {
               {/* Bottom CTA */}
               <section className="bg-white py-20 text-[#190b35] text-center border-t border-[#190b35]/5 mt-20">
                 <div className="container-px mx-auto max-w-4xl">
-                  <h2 className="heading-section">Ready to modernize your payment infrastructure?</h2>
+                  <h2 className="heading-section">Ready to Launch a Robust Card Program, E-Wallet, or Platform?</h2>
                   <p className="mt-4 text-body max-w-2xl mx-auto">
-                    Consolidate your card programs, donation gateways, customer wallets, and POS reconciliation grids under a single, compliance-first, highly robust ecosystem.
+                    Contact us today and experience the value that proven industry expertise and personalized service bring to every project.
                   </p>
                   <div className="mt-8 flex justify-center">
                     <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
@@ -745,7 +629,7 @@ function OurStoryPageContent() {
 
                 <h2 className="heading-section mt-2">40+ Years of Financial Innovation</h2>
                 <p className="mt-4 text-body">
-                  How BEST Financial Technologies has evolved over four decades to bridge traditional cash processing and compliant digital payment networks.
+                  How BEST Financial Technologies has evolved over four decades to bridge traditional processing and compliant digital payment networks.
                 </p>
               </div>
 
@@ -754,9 +638,9 @@ function OurStoryPageContent() {
               {/* Bottom CTA */}
               <section className="bg-white py-20 text-[#190b35] text-center border-t border-[#190b35]/5 mt-20">
                 <div className="container-px mx-auto max-w-4xl">
-                  <h2 className="heading-section">Ready to modernize your payment infrastructure?</h2>
+                  <h2 className="heading-section">Ready to Launch a Robust Card Program, E-Wallet, or Platform?</h2>
                   <p className="mt-4 text-body max-w-2xl mx-auto">
-                    Consolidate your card programs, donation gateways, customer wallets, and POS reconciliation grids under a single, compliance-first, highly robust ecosystem.
+                    Contact us today and experience the value that proven industry expertise and personalized service bring to every project.
                   </p>
                   <div className="mt-8 flex justify-center">
                     <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
