@@ -197,8 +197,8 @@ function InteractiveTimeline() {
       </div>
 
       {/* Horizontal timeline viewport */}
-      <div className="relative z-10 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-        <div className="min-w-[1050px] relative px-4 py-8">
+      <div className="relative z-10 overflow-x-auto pb-4 scrollbar-none lg:overflow-x-visible">
+        <div className="min-w-[950px] lg:min-w-0 lg:w-full relative px-4 py-8">
           
           {/* Path Line */}
           <div 
