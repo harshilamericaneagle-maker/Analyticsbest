@@ -49,7 +49,7 @@ function FooterGroup({ title, links }: { title: string; links: { title: string; 
           <Link
             key={`${title}-${link.title}-${link.href}`}
             href={link.href}
-            className="text-sm text-[#3d3157]/[0.62] transition hover:text-violet"
+            className="link-hover text-sm text-[#3d3157]/[0.62] transition-colors duration-300 hover:translate-x-0.5"
           >
             {link.title}
           </Link>

@@ -34,7 +34,12 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 22px 80px rgba(0, 0, 0, 0.28)",
-        glow: "0 24px 90px rgba(24, 215, 255, 0.28)"
+        glow: "0 24px 90px rgba(24, 215, 255, 0.28)",
+        premium: "0 12px 32px rgba(124, 58, 237, 0.12)",
+        "card-hover": "0 18px 45px rgba(0, 0, 0, 0.12)"
+      },
+      transitionDuration: {
+        premium: "300ms"
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],

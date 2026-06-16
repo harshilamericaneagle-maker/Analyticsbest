@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ClipboardList, Mail, CalendarClock, CheckCircle2, AlertTriangle, ArrowDown } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { HeroEntrance } from "@/components/animations/HeroEntrance";
 import { site } from "@/data/site";
 import { SURVEY_EMBED_URL } from "@/components/chat/BestChatbot";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
@@ -21,12 +22,7 @@ export default function ContactPage() {
 
         <div className="container-px nav-clearance relative z-10 mx-auto max-w-5xl">
           {/* Main Copy & Headers */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center"
-          >
+          <HeroEntrance className="text-center">
             <span className="inline-flex rounded-full border border-violet/20 bg-white/70 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-violet shadow-[0_0_34px_rgba(124,58,237,0.12)] backdrop-blur">
               Let’s Connect
             </span>
@@ -36,7 +32,7 @@ export default function ContactPage() {
             <p className="mx-auto mt-6 max-w-3xl text-body leading-relaxed text-[#3d3157]/[0.85]">
               Connect with BEST Financial Technologies to explore card programs, donation platforms, DubHub E-Wallet, POS reporting, or compliance-focused payment infrastructure.
             </p>
-          </motion.div>
+          </HeroEntrance>
 
           {/* Centerpiece: Premium Card / Container Around Iframe or Placeholder */}
           <motion.div

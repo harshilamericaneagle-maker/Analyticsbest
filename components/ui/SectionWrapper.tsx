@@ -10,7 +10,7 @@ export function SectionWrapper({
   id?: string;
 }) {
   return (
-    <section id={id} className={twMerge("container-px mx-auto max-w-7xl py-20 sm:py-24", className)}>
+    <section id={id} className={twMerge("container-px mx-auto max-w-7xl py-24 sm:py-28 lg:py-32", className)}>
       {children}
     </section>
   );

@@ -23,11 +23,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
 
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="relative ml-auto h-full w-[min(380px,100%)] overflow-y-auto border-l border-white/10 bg-slate-950/85 p-6 shadow-2xl shadow-black/80 backdrop-blur-2xl flex flex-col justify-between"
+            initial={{ x: "100%", opacity: 0.6 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "100%", opacity: 0.6 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative ml-auto flex h-full w-[min(380px,100%)] flex-col justify-between overflow-y-auto border-l border-white/10 bg-slate-950/85 p-6 shadow-2xl shadow-black/80 backdrop-blur-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
@@ -87,13 +87,18 @@ function MenuGroup({
     <div>
       <p className="text-xs font-black uppercase tracking-[0.18em] text-aqua">{title}</p>
       <div className="mt-4 grid gap-3">
-        {items.map((item) => (
-          <Link
+        {items.map((item, index) => (
+          <motion.div
             key={item.href}
-            href={item.href}
-            onClick={onClose}
-            className="group block rounded-xl border border-white/5 bg-white/[0.03] p-3 transition hover:border-violet/30 hover:bg-white/[0.07]"
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35, delay: 0.08 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
+            <Link
+              href={item.href}
+              onClick={onClose}
+              className="group block rounded-xl border border-white/5 bg-white/[0.03] p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/30 hover:bg-white/[0.07]"
+            >
             <div className="flex items-center justify-between">
               <div>
                 <span className="block text-sm font-bold text-white group-hover:text-aqua transition-colors">
@@ -107,7 +112,8 @@ function MenuGroup({
               </div>
               <ChevronRight className="h-4 w-4 text-white/30 group-hover:text-aqua group-hover:translate-x-0.5 transition-all" />
             </div>
-          </Link>
+            </Link>
+          </motion.div>
         ))}
       </div>
     </div>

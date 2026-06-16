@@ -20,34 +20,32 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  const isHome = pathname === "/";
-  const isDarkHeader = isHome && !scrolled;
-
   useLayoutEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isOurStoryActive = pathname.startsWith("/our-story") || pathname.startsWith("/who-we-are") || pathname.startsWith("/about");
+  const isContactActive = pathname.startsWith("/contact");
+
   return (
     <>
       <header
-        className={`fixed left-0 top-0 z-[200] w-full overflow-visible transition-all duration-300 ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-xl shadow-sm shadow-violet/5 text-[#190b35]"
-            : "bg-white/85 backdrop-blur-md border-b border-[#190b35]/8 text-[#190b35]"
+        className={`glass-header fixed left-0 top-0 z-[200] w-full overflow-visible ${
+          scrolled ? "glass-header-scrolled" : "border-b border-[#190b35]/8 bg-white/85"
         }`}
       >
         <nav className="container-px relative mx-auto flex h-20 max-w-7xl items-center justify-between overflow-visible">
           <Link
             href="/"
-            className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full transition-all duration-300"
+            className="focus-ring flex min-w-0 shrink items-center gap-3 rounded-full transition-all duration-300 hover:opacity-90"
           >
             <BrandLogo size={50} showLabel />
           </Link>
- 
-          <div className="hidden items-center gap-2 overflow-visible lg:flex">
+
+          <div className="hidden items-center gap-1 overflow-visible lg:flex">
             <NavDropdown
               label="Who We Are"
               href="/our-story"
@@ -57,29 +55,30 @@ export function Navbar() {
               items={navigation.whoWeAre}
               ctaHref="/our-story"
               ctaText="Read our story"
-              isDark={false}
+              isActive={isOurStoryActive}
             />
             <Link
               href="/contact"
-              className="focus-ring rounded-full px-5 py-2 text-sm font-bold transition text-[#190b35]/80 hover:bg-violet/8 hover:text-violet"
+              className={`nav-link focus-ring rounded-full px-5 py-2.5 text-sm font-bold text-[#190b35]/80 hover:bg-violet/8 hover:text-violet ${
+                isContactActive ? "nav-link-active text-violet" : ""
+              }`}
             >
               Let&apos;s Connect
             </Link>
           </div>
- 
+
           <button
             type="button"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border transition lg:hidden border-violet/14 bg-white/50 text-[#190b35]"
+            className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-violet/14 bg-white/50 text-[#190b35] transition-all duration-300 hover:border-violet/25 hover:bg-white/80 active:scale-95 lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </nav>
       </header>
 
-      {/* Premium Glassmorphic Mobile Drawer */}
       <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>
   );
@@ -94,7 +93,7 @@ function NavDropdown({
   items,
   ctaHref,
   ctaText,
-  isDark
+  isActive
 }: {
   label: string;
   href: string;
@@ -104,7 +103,7 @@ function NavDropdown({
   items: any[];
   ctaHref: string;
   ctaText: string;
-  isDark: boolean;
+  isActive: boolean;
 }) {
   const anchorRef = useRef<HTMLDivElement>(null);
   const [menuPos, setMenuPos] = useState<MenuPosition | null>(null);
@@ -140,22 +139,17 @@ function NavDropdown({
   };
 
   return (
-    <div
-      ref={anchorRef}
-      className="relative"
-      onMouseEnter={openMenu}
-      onMouseLeave={close}
-    >
+    <div ref={anchorRef} className="relative" onMouseEnter={openMenu} onMouseLeave={close}>
       <Link
         href={href}
-        className={`focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold transition ${
-          isDark
-            ? "text-white/75 hover:bg-white/10 hover:text-white"
+        className={`nav-link focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-bold transition ${
+          isActive
+            ? "nav-link-active text-violet"
             : "text-[#190b35]/75 hover:bg-violet/8 hover:text-[#190b35]"
         }`}
       >
         {label}
-        <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </Link>
 
       {typeof document !== "undefined" && open && menuPos

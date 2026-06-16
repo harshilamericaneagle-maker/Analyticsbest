@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
 import { ProductPanelVisual } from "@/components/best/ProductPanelVisual";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { FintechAmbientBg } from "@/components/ui/FintechAmbientBg";
 import { bandContentPad, bandContentWrap, bandDark, bandSectionBase, bandTopPad } from "@/components/best/section-band";
 
 const panels = [
@@ -63,10 +65,10 @@ const panels = [
 const getCardVariants = (shadowColor: string) => ({
   rest: { y: 0, scale: 1, boxShadow: "0 0 0 rgba(0, 0, 0, 0)" },
   hover: {
-    y: -14,
-    scale: 1.03,
-    boxShadow: `0 28px 70px ${shadowColor}`,
-    transition: { type: "spring", stiffness: 340, damping: 26 }
+    y: -4,
+    scale: 1,
+    boxShadow: `0 18px 45px ${shadowColor}`,
+    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
   }
 });
 
@@ -82,7 +84,7 @@ const gradientVariants = {
 
 const contentVariants = {
   rest: { y: 0 },
-  hover: { y: -10, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  hover: { y: -4, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }
 };
 
 const ctaVariants = {
@@ -93,16 +95,19 @@ const ctaVariants = {
 export function ProductPanels() {
   return (
     <section id="service-offerings" className={`${bandSectionBase} ${bandDark} pb-0 ${bandTopPad}`}>
+      <FintechAmbientBg variant="subtle" />
       <div className={`${bandContentWrap} ${bandContentPad}`}>
-        <div className="max-w-3xl">
+        <ScrollReveal className="max-w-3xl">
           <h2 className="heading-section text-balance">Explore the platforms that power modern payments.</h2>
-          <p className="mt-4 text-body">
+          <p className="mt-5 text-body">
             Click to explore.
           </p>
-        </div>
-        <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {panels.map((panel) => (
-            <ProductPanelCard key={panel.title} panel={panel} />
+        </ScrollReveal>
+        <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {panels.map((panel, index) => (
+            <ScrollReveal key={panel.title} delay={index * 0.1}>
+              <ProductPanelCard panel={panel} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

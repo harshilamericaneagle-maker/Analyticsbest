@@ -4,6 +4,8 @@ import { useRef, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { HeroEntrance } from "@/components/animations/HeroEntrance";
+import { FintechAmbientBg } from "@/components/ui/FintechAmbientBg";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
@@ -152,7 +154,6 @@ export function ProductsPageHero() {
 
   return (
     <section className="hero-surface relative min-h-[70vh] overflow-x-clip overflow-y-visible text-[#190b35]">
-      {/* Background Video */}
       <video
         ref={videoRef}
         muted
@@ -163,24 +164,21 @@ export function ProductsPageHero() {
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-30 blur-[4px]"
       />
 
-      <div className="container-px nav-clearance relative z-10 mx-auto flex flex-col justify-center min-h-[70vh] max-w-7xl pb-28">
-        <motion.div
-          className="max-w-5xl w-full"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <h1 className="heading-hero text-balance text-[#190b35] max-w-5xl">
+      <FintechAmbientBg variant="subtle" />
+
+      <div className="container-px nav-clearance relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center pb-28">
+        <HeroEntrance className="max-w-5xl w-full">
+          <h1 className="heading-hero max-w-5xl text-balance text-[#190b35]">
             A connected payment ecosystem for modern operators.
           </h1>
-          <p className="mt-6 max-w-4xl text-body text-pretty font-bold text-[#190b35]/80">
+          <p className="mt-6 max-w-4xl text-body text-pretty font-bold leading-relaxed text-[#190b35]/80">
             Floating card processing, programmable wallets, donation flows, POS intelligence, and compliance-ready
             controls — all in one platforms.
           </p>
-          <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-8 inline-flex")}>
-            {site.contactLabel} <ArrowRight className="h-4 w-4" />
+          <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm, "mt-10 inline-flex")}>
+            {site.contactLabel} <ArrowRight className="btn-arrow h-4 w-4" />
           </Link>
-        </motion.div>
+        </HeroEntrance>
       </div>
     </section>
   );

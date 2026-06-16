@@ -14,17 +14,17 @@ export function FeatureGrid({
   items: { title: string; description: string; icon: LucideIcon }[];
 }) {
   return (
-    <section className="container-px mx-auto max-w-7xl bg-soft py-20 sm:py-24">
+    <section className="container-px mx-auto max-w-7xl bg-soft py-24 sm:py-28 lg:py-32">
       <ScrollReveal>
         <p className="eyebrow-violet">{eyebrow}</p>
-        <div className="mt-3 grid gap-4 lg:grid-cols-[0.8fr_1fr] lg:items-end">
+        <div className="mt-4 grid gap-6 lg:grid-cols-[0.8fr_1fr] lg:items-end">
           <h2 className="heading-section text-balance">{title}</h2>
-          <p className="text-pretty text-base leading-7 text-muted-theme">{description}</p>
+          <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-theme">{description}</p>
         </div>
       </ScrollReveal>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
-          <ScrollReveal key={item.title} delay={index * 0.04}>
+          <ScrollReveal key={item.title} delay={index * 0.1}>
             <IconCard {...item} />
           </ScrollReveal>
         ))}

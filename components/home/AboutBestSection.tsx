@@ -12,10 +12,10 @@ export function AboutBestSection() {
     <section id="about-best" className={`${bandSectionBase} ${bandLight} pb-20 ${bandTopPad}`}>
       <AnimatedSectionBg />
       <div className={`${bandContentWrap} ${bandContentPad}`}>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
           <ScrollReveal className="max-w-xl">
             <h2 className="heading-section text-balance">A true fintech with experience and flexibility.</h2>
-            <p className="mt-5 text-body sm:text-lg">
+            <p className="mt-6 text-body leading-relaxed sm:text-lg">
               With the experience and flexibility to get the job done, no matter the scale, BEST Financial Technologies delivers and supports a diverse range of payment programs. Backed by decades of hands-on expertise, we empower teams to launch compliant, reliable, and scalable financial products.
             </p>
           </ScrollReveal>

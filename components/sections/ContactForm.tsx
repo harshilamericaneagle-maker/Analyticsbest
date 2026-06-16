@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { EASE_PREMIUM } from "@/components/animations/motion-tokens";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -41,14 +43,38 @@ export function ContactForm() {
           name="message"
           rows={6}
           required
-          className="focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
+          className="form-field focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
           placeholder="Tell us about payment acceptance, payouts, billing, issuing, or platform goals."
         />
       </label>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <Button type="submit">{status === "sending" ? "Sending..." : "Request demo"}</Button>
-        {status === "sent" ? <p className="text-sm font-semibold text-violet">Thanks. We will follow up shortly.</p> : null}
-        {status === "error" ? <p className="text-sm font-semibold text-red-700">Please check your details and try again.</p> : null}
+        <AnimatePresence mode="wait">
+          {status === "sent" ? (
+            <motion.p
+              key="sent"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: EASE_PREMIUM }}
+              className="text-sm font-semibold text-violet"
+            >
+              Thanks. We will follow up shortly.
+            </motion.p>
+          ) : null}
+          {status === "error" ? (
+            <motion.p
+              key="error"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: EASE_PREMIUM }}
+              className="text-sm font-semibold text-red-700"
+            >
+              Please check your details and try again.
+            </motion.p>
+          ) : null}
+        </AnimatePresence>
       </div>
     </form>
   );
@@ -62,7 +88,7 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
         name={name}
         type={type}
         required
-        className="focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
+        className="form-field focus-ring mt-2 w-full rounded-2xl border border-violet/14 bg-white px-4 py-3 text-sm text-ink shadow-none"
       />
     </label>
   );

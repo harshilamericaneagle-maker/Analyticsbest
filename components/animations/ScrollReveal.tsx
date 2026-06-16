@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { fadeUpHidden, fadeUpVisible, fadeUpTransition, viewportReveal } from "@/components/animations/motion-tokens";
+import { useReducedMotion } from "@/components/animations/use-reduced-motion";
 
 export function ScrollReveal({
   children,
@@ -11,12 +13,18 @@ export function ScrollReveal({
   className?: string;
   delay?: number;
 }) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay }}
+      initial={fadeUpHidden}
+      whileInView={fadeUpVisible}
+      viewport={viewportReveal}
+      transition={fadeUpTransition(delay)}
       className={className}
     >
       {children}
