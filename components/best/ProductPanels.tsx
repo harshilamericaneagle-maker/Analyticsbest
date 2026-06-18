@@ -15,7 +15,7 @@ const panels = [
   {
     title: "Custom Card Programs",
     description: "Custom solutions built around your program needs, including virtual, physical, GPR, and single-load card programs.",
-    href: "/products/custom-card-programs",
+    href: "/products?tab=cards",
     accent: "from-aqua via-violet to-brand-700",
     visual: "cards" as const,
     ctaText: "Explore Card Programs",
@@ -27,7 +27,7 @@ const panels = [
   {
     title: "Custom Donation Platforms",
     description: "A robust donations platform with built-in text capabilities and reporting to track your donations across multiple campaigns.",
-    href: "/products/custom-donation-platform",
+    href: "/products?tab=donations",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const,
     ctaText: "Explore Donation Platforms",
@@ -39,7 +39,7 @@ const panels = [
   {
     title: "DubHub E-Wallet",
     description: "A streamlined wallet experience for receiving, sending, linking accounts, and creating virtual cards on the fly.",
-    href: "/products/dubhub-ewallet",
+    href: "/products?tab=wallet",
     accent: "from-violet via-aqua to-[#7dd3fc]",
     visual: "wallet" as const,
     ctaText: "Explore DubHub E-Wallet",
@@ -51,7 +51,7 @@ const panels = [
   {
     title: "Comprehensive Point of Sale Solutions",
     description: "POS solutions for cannabis, retail, MSB's and Currency Transaction Reporting.",
-    href: "/products/complete-point-of-sale-systems",
+    href: "/products?tab=reporting",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const,
     ctaText: "Explore POS Systems",
@@ -151,52 +151,21 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
     if (!video) return;
 
     video.playbackRate = 0.75;
-    video.defaultMuted = true;
-    video.muted = true;
 
-    let loadTimer: NodeJS.Timeout;
-
-    const startVideoLoading = () => {
-      // Settle CPU/layout for 200ms after load finishes
-      loadTimer = setTimeout(() => {
-        if (!videoRef.current) return;
-
-        const mp4 = document.createElement("source");
-        mp4.src = `/videos/${videoKey}-bg.mp4`;
-        mp4.type = "video/mp4";
-
-        const mov = document.createElement("source");
-        mov.src = `/videos/${videoKey}-bg.mov`;
-        mov.type = "video/quicktime";
-
-        videoRef.current.appendChild(mp4);
-        videoRef.current.appendChild(mov);
-        videoRef.current.load();
-
-        const playVideo = () => {
-          videoRef.current?.play().catch(() => {
-            const forcePlay = () => {
-              videoRef.current?.play().catch(() => {});
-              window.removeEventListener("touchstart", forcePlay);
-            };
-            window.addEventListener("touchstart", forcePlay);
-          });
+    const playVideo = () => {
+      video.play().catch(() => {
+        const forcePlay = () => {
+          video.play().catch(() => {});
+          window.removeEventListener("touchstart", forcePlay);
+          window.removeEventListener("click", forcePlay);
         };
-        playVideo();
-      }, 200);
+        window.addEventListener("touchstart", forcePlay);
+        window.addEventListener("click", forcePlay);
+      });
     };
 
-    if (document.readyState === "complete") {
-      startVideoLoading();
-    } else {
-      window.addEventListener("load", startVideoLoading);
-    }
-
-    return () => {
-      window.removeEventListener("load", startVideoLoading);
-      if (loadTimer) clearTimeout(loadTimer);
-    };
-  }, [inView, videoKey]);
+    playVideo();
+  }, [inView]);
 
   return (
     <Link href={panel.href} className="group block h-full outline-none">
@@ -232,17 +201,21 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             {inView ? (
               <video
                 ref={videoRef}
+                autoPlay
                 muted
                 loop
                 playsInline
-                preload="none"
+                preload="auto"
                 poster={`/videos/${videoKey}-poster.jpg`}
                 className={`absolute pointer-events-none rounded-[2rem] ${
                   videoKey === "donation"
                     ? "-inset-y-[1px] left-1/2 -translate-x-1/2 w-[210%] h-[calc(100%+2px)] object-contain bg-[#1c2b48]"
                     : "-inset-[1px] w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
                 }`}
-              />
+              >
+                <source src={`/videos/${videoKey}-bg.mp4`} type="video/mp4" />
+                <source src={`/videos/${videoKey}-bg.mov`} type="video/quicktime" />
+              </video>
             ) : (
               <Image
                 src={`/videos/${videoKey}-poster.jpg`}

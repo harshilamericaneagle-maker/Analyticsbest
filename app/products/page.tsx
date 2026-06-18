@@ -212,13 +212,11 @@ function ProductsPageContent() {
     : "cards";
 
   const [activeTab, setActiveTab] = useState<TabId>(expectedTab);
-  const [prevTabParam, setPrevTabParam] = useState<string | null>(currentTabParam);
 
   // Sync state if search params change externally (e.g. back navigation or chat link)
-  if (currentTabParam !== prevTabParam) {
-    setPrevTabParam(currentTabParam);
-    setActiveTab(expectedTab);
-  }
+  useEffect(() => {
+    setActiveTab((prev) => (prev !== expectedTab ? expectedTab : prev));
+  }, [expectedTab]);
 
   const handleTabChange = (tab: TabId) => {
     // Instantly update state for 0ms lag UI feedback

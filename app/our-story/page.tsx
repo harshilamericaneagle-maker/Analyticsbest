@@ -289,13 +289,11 @@ function OurStoryPageContent() {
       : "story";
 
   const [activeTab, setActiveTab] = useState<TabId>(expectedTab);
-  const [prevTabParam, setPrevTabParam] = useState<string | null>(currentTabParam);
 
   // Keep tab UI in sync when footer/nav links change ?tab= in the URL
-  if (currentTabParam !== prevTabParam) {
-    setPrevTabParam(currentTabParam);
-    setActiveTab(expectedTab);
-  }
+  useEffect(() => {
+    setActiveTab((prev) => (prev !== expectedTab ? expectedTab : prev));
+  }, [expectedTab]);
 
   useEffect(() => {
     if (currentTabParam && tabContainerRef.current) {

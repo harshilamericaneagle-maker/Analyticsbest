@@ -16,63 +16,37 @@ export function AnimatedHero() {
     if (!video) return;
 
     video.playbackRate = 0.75;
-    video.defaultMuted = true;
-    video.muted = true;
 
-    let loadTimer: NodeJS.Timeout;
-
-    const startVideoLoading = () => {
-      loadTimer = setTimeout(() => {
-        if (!videoRef.current) return;
-
-        const mp4 = document.createElement("source");
-        mp4.src = "/videos/hero-bg.mp4";
-        mp4.type = "video/mp4";
-
-        const mov = document.createElement("source");
-        mov.src = "/videos/hero-bg.mov";
-        mov.type = "video/quicktime";
-
-        videoRef.current.appendChild(mp4);
-        videoRef.current.appendChild(mov);
-        videoRef.current.load();
-
-        const playVideo = () => {
-          videoRef.current?.play().catch(() => {
-            const forcePlay = () => {
-              videoRef.current?.play().catch(() => {});
-              window.removeEventListener("touchstart", forcePlay);
-            };
-            window.addEventListener("touchstart", forcePlay);
-          });
+    const playVideo = () => {
+      video.play().catch(() => {
+        const forcePlay = () => {
+          video.play().catch(() => {});
+          window.removeEventListener("touchstart", forcePlay);
+          window.removeEventListener("click", forcePlay);
         };
-        playVideo();
-      }, 200);
+        window.addEventListener("touchstart", forcePlay);
+        window.addEventListener("click", forcePlay);
+      });
     };
 
-    if (document.readyState === "complete") {
-      startVideoLoading();
-    } else {
-      window.addEventListener("load", startVideoLoading);
-    }
-
-    return () => {
-      window.removeEventListener("load", startVideoLoading);
-      if (loadTimer) clearTimeout(loadTimer);
-    };
+    playVideo();
   }, []);
 
   return (
     <section className="relative min-h-[70vh] overflow-x-clip overflow-y-visible bg-[#090514] text-white">
       <video
         ref={videoRef}
+        autoPlay
         muted
         loop
         playsInline
-        preload="none"
+        preload="auto"
         poster="/videos/hero-poster.jpg"
         className="absolute inset-0 z-0 h-full w-full object-cover pointer-events-none blur-[4px]"
-      />
+      >
+        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        <source src="/videos/hero-bg.mov" type="video/quicktime" />
+      </video>
 
       <div className="container-px nav-clearance relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center pb-28">
         <HeroEntrance className="max-w-6xl w-full">
