@@ -297,7 +297,7 @@ function OurStoryPageContent() {
 
   useEffect(() => {
     if (currentTabParam && tabContainerRef.current) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         const element = tabContainerRef.current;
         if (!element) return;
         const rect = element.getBoundingClientRect();
@@ -307,9 +307,10 @@ function OurStoryPageContent() {
           top: targetY,
           behavior: "smooth"
         });
-      }, 100);
+      }, 450);
+      return () => clearTimeout(timer);
     }
-  }, [currentTabParam]);
+  }, [activeTab, currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
     setActiveTab(tab);

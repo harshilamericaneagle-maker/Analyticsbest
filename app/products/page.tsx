@@ -221,7 +221,7 @@ function ProductsPageContent() {
 
   useEffect(() => {
     if (currentTabParam && tabContainerRef.current) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         const element = tabContainerRef.current;
         if (!element) return;
         const rect = element.getBoundingClientRect();
@@ -231,9 +231,10 @@ function ProductsPageContent() {
           top: targetY,
           behavior: "smooth"
         });
-      }, 100);
+      }, 450);
+      return () => clearTimeout(timer);
     }
-  }, [currentTabParam]);
+  }, [activeTab, currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
     // Instantly update state for 0ms lag UI feedback
