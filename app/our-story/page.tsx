@@ -298,7 +298,15 @@ function OurStoryPageContent() {
   useEffect(() => {
     if (currentTabParam && tabContainerRef.current) {
       setTimeout(() => {
-        tabContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const element = tabContainerRef.current;
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const targetY = rect.top + scrollTop - 80; // Offset by 80px for the sticky header
+        window.scrollTo({
+          top: targetY,
+          behavior: "smooth"
+        });
       }, 100);
     }
   }, [currentTabParam]);

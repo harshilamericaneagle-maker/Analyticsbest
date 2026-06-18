@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { 
@@ -190,6 +190,7 @@ function ProductsPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
+  const tabContainerRef = useRef<HTMLDivElement>(null);
 
   // Determine initial active tab
   const getInitialTab = (): TabId => {
@@ -217,6 +218,22 @@ function ProductsPageContent() {
   useEffect(() => {
     setActiveTab((prev) => (prev !== expectedTab ? expectedTab : prev));
   }, [expectedTab]);
+
+  useEffect(() => {
+    if (currentTabParam && tabContainerRef.current) {
+      setTimeout(() => {
+        const element = tabContainerRef.current;
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const targetY = rect.top + scrollTop - 80; // Offset by 80px for the sticky header
+        window.scrollTo({
+          top: targetY,
+          behavior: "smooth"
+        });
+      }, 100);
+    }
+  }, [currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
     // Instantly update state for 0ms lag UI feedback
@@ -268,7 +285,7 @@ function ProductsPageContent() {
       <ProductsPageHero />
 
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
+      <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
           <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
             {TABS.map((tab) => {
