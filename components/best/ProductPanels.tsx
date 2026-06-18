@@ -25,12 +25,12 @@ const panels = [
     borderHoverClass: "hover:border-cyan-400/40"
   },
   {
-    title: "Custom Donation Platform",
+    title: "Custom Donation Platforms",
     description: "A robust donations platform with built-in text capabilities and reporting to track your donations across multiple campaigns.",
     href: "/products/custom-donation-platform",
     accent: "from-plasma via-violet to-[#c084fc]",
     visual: "donations" as const,
-    ctaText: "Explore Donation Platform",
+    ctaText: "Explore Donation Platforms",
     video: "donation",
     glowClass: "shadow-[0_0_0_1.5px_rgba(236,72,153,0.45),0_0_40px_rgba(236,72,153,0.32)]",
     shadowColor: "rgba(236, 72, 153, 0.28)",
@@ -62,13 +62,11 @@ const panels = [
   }
 ];
 
-const getCardVariants = (shadowColor: string) => ({
-  rest: { y: 0, scale: 1, boxShadow: "0 0 0 rgba(0, 0, 0, 0)" },
+const getCardVariants = () => ({
+  rest: { y: 0 },
   hover: {
     y: -4,
-    scale: 1,
-    boxShadow: `0 18px 45px ${shadowColor}`,
-    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
   }
 });
 
@@ -88,8 +86,8 @@ const contentVariants = {
 };
 
 const ctaVariants = {
-  rest: { opacity: 0, y: 18 },
-  hover: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 320, damping: 22, delay: 0.05 } }
+  rest: { opacity: 0, y: 12 },
+  hover: { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1], delay: 0.05 } }
 };
 
 export function ProductPanels() {
@@ -119,7 +117,7 @@ export function ProductPanels() {
 function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   const hasVideo = "video" in panel && !!panel.video;
   const videoKey = hasVideo ? (panel as any).video : null;
-  const dynamicCardVariants = getCardVariants(panel.shadowColor);
+  const dynamicCardVariants = getCardVariants();
   const videoRef = useRef<HTMLVideoElement>(null);
   
   const [inView, setInView] = useState(false);
@@ -201,14 +199,14 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
   }, [inView, videoKey]);
 
   return (
-    <Link href={panel.href} className="block h-full outline-none">
+    <Link href={panel.href} className="group block h-full outline-none">
       <motion.div
         ref={cardRef}
         initial="rest"
         whileHover="hover"
         animate="rest"
         variants={dynamicCardVariants}
-        className={`relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 transition-all duration-300 ${
+        className={`product-panel-card relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[2rem] border p-6 ${
           hasVideo
             ? videoKey === "donation"
               ? `bg-[#1c2b48] border-white/10 ${panel.borderHoverClass}`
@@ -273,36 +271,15 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
         <div className="relative flex flex-1 flex-col z-10">
           {/* Monzo-Style Top-Right Circular Arrow Icon */}
           <div className="absolute right-0 top-0 z-20">
-            <motion.div
-              variants={{
-                rest: {
-                  scale: 1,
-                  backgroundColor: hasVideo ? "rgba(255, 255, 255, 0.12)" : "rgba(124, 58, 237, 0.08)",
-                  color: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
-                  borderColor: hasVideo ? "rgba(255, 255, 255, 0.2)" : "rgba(124, 58, 237, 0.15)"
-                },
-                hover: {
-                  scale: 1.1,
-                  backgroundColor: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
-                  color: hasVideo ? "rgb(15, 10, 33)" : "rgb(255, 255, 255)",
-                  borderColor: hasVideo ? "rgb(255, 255, 255)" : "rgb(124, 58, 237)",
-                  transition: { type: "spring", stiffness: 300, damping: 20 }
-                }
-              }}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ${
-                hasVideo ? "text-white" : "text-violet"
+            <div
+              className={`panel-arrow flex h-10 w-10 items-center justify-center rounded-full border transition-[transform,opacity] duration-200 ${
+                hasVideo
+                  ? "border-white/20 bg-white/12 text-white group-hover:border-white group-hover:bg-white group-hover:text-[#0f0a21]"
+                  : "border-violet/15 bg-violet/8 text-violet group-hover:border-violet group-hover:bg-violet group-hover:text-white"
               }`}
             >
-              <motion.span
-                variants={{
-                  rest: { rotate: 0 },
-                  hover: { rotate: -45, transition: { duration: 0.25, ease: "easeOut" } }
-                }}
-                className="flex items-center justify-center"
-              >
-                <ArrowRight className="h-5 w-5" />
-              </motion.span>
-            </motion.div>
+              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:-rotate-45" />
+            </div>
           </div>
 
           {!hasVideo && <ProductPanelVisual visual={panel.visual} />}

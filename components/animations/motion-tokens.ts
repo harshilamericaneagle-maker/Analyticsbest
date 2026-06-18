@@ -2,10 +2,10 @@ import type { Transition, Variants } from "framer-motion";
 
 export const EASE_PREMIUM = [0.22, 1, 0.36, 1] as const;
 
-export const DURATION_REVEAL = 0.75;
-export const DURATION_ENTRANCE = 0.8;
-export const DURATION_FAST = 0.3;
-export const STAGGER_CHILD = 0.14;
+export const DURATION_REVEAL = 0.65;
+export const DURATION_ENTRANCE = 0.75;
+export const DURATION_FAST = 0.22;
+export const STAGGER_CHILD = 0.12;
 export const STAGGER_CARD = 0.1;
 
 export const viewportReveal = {
@@ -61,6 +61,6 @@ export const reducedMotionVariants: Variants = {
 };
 
 export const cardHoverTransition: Transition = {
-  duration: 0.3,
+  duration: 0.22,
   ease: EASE_PREMIUM
 };

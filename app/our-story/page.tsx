@@ -280,23 +280,33 @@ function InteractiveTimeline() {
 function OurStoryPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const tabParam = searchParams.get("tab");
   const tabContainerRef = useRef<HTMLDivElement>(null);
 
-  // Determine active tab
-  const activeTab: TabId = TABS.some(t => t.id === tabParam)
-    ? (tabParam as TabId)
-    : "story";
+  const currentTabParam = searchParams.get("tab");
+  const expectedTab: TabId =
+    currentTabParam && TABS.some((t) => t.id === currentTabParam)
+      ? (currentTabParam as TabId)
+      : "story";
+
+  const [activeTab, setActiveTab] = useState<TabId>(expectedTab);
+  const [prevTabParam, setPrevTabParam] = useState<string | null>(currentTabParam);
+
+  // Keep tab UI in sync when footer/nav links change ?tab= in the URL
+  if (currentTabParam !== prevTabParam) {
+    setPrevTabParam(currentTabParam);
+    setActiveTab(expectedTab);
+  }
 
   useEffect(() => {
-    if (tabParam && tabContainerRef.current) {
+    if (currentTabParam && tabContainerRef.current) {
       setTimeout(() => {
         tabContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 100);
     }
-  }, [tabParam]);
+  }, [currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
+    setActiveTab(tab);
     const params = new URLSearchParams(window.location.search);
     params.set("tab", tab);
     router.replace(`/our-story?${params.toString()}`, { scroll: false });

@@ -6,7 +6,6 @@ import { twMerge } from "tailwind-merge";
 import { ArrowRight } from "lucide-react";
 import { SectionWave } from "@/components/best/SectionWave";
 import { HeroEntrance } from "@/components/animations/HeroEntrance";
-import { FintechAmbientBg } from "@/components/ui/FintechAmbientBg";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 
 export function AnimatedHero() {
@@ -74,8 +73,6 @@ export function AnimatedHero() {
         poster="/videos/hero-poster.jpg"
         className="absolute inset-0 z-0 h-full w-full object-cover pointer-events-none blur-[4px]"
       />
-
-      <FintechAmbientBg variant="hero" className="z-[1]" />
 
       <div className="container-px nav-clearance relative z-10 mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center pb-28">
         <HeroEntrance className="max-w-6xl w-full">
