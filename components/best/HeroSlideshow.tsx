@@ -14,8 +14,12 @@ export const HERO_SLIDES = [
     alt: "Donations Platform — give with impact at paymydonation.com"
   },
   {
-    src: "/images/hero-slides/dubhub-ewallet-slide.png",
+    src: "/images/hero-slides/dubhub-wallet.png",
     alt: "DubHub E-Wallet — minimalist virtual wallets & push payouts"
+  },
+  {
+    src: "/images/hero-slides/pos-reporting-slide.png",
+    alt: "POS & Reporting Systems — cash reconciliation, retail POS & CTR reporting"
   }
 ] as const;
 
