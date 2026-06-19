@@ -17,11 +17,13 @@ export function MegaMenu({
   items,
   ctaHref,
   ctaText,
+  showCta = false,
   className
 }: {
   items: Item[];
   ctaHref: string;
   ctaText: string;
+  showCta?: boolean;
   className?: string;
 }) {
   return (
@@ -60,17 +62,19 @@ export function MegaMenu({
           );
         })}
       </div>
-      <div className="relative mt-3 rounded-[1.35rem] border border-white/10 bg-white/[0.06] p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-black text-white">Payment ecosystems need motion and clarity.</p>
-            <p className="mt-1 text-sm text-white/65">Explore card, wallet, donation, POS, and reporting paths.</p>
+      {showCta && (
+        <div className="relative mt-3 rounded-[1.35rem] border border-white/10 bg-white/[0.06] p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-black text-white">Payment ecosystems need motion and clarity.</p>
+              <p className="mt-1 text-sm text-white/65">Explore card, wallet, donation, POS, and reporting paths.</p>
+            </div>
+            <Link href={ctaHref} className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
+              {ctaText}
+            </Link>
           </div>
-          <Link href={ctaHref} className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
-            {ctaText}
-          </Link>
         </div>
-      </div>
+      )}
     </motion.div>
   );
 }
