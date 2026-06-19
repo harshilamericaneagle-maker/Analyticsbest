@@ -12,6 +12,10 @@ export const HERO_SLIDES = [
   {
     src: "/images/hero-slides/donations-platform.png",
     alt: "Donations Platform — give with impact at paymydonation.com"
+  },
+  {
+    src: "/images/hero-slides/dubhub-ewallet-slide.png",
+    alt: "DubHub E-Wallet — minimalist virtual wallets & push payouts"
   }
 ] as const;
 

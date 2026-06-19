@@ -629,12 +629,12 @@ function OurStoryPageContent() {
                 </div>
               </div>
 
-              {/* Operational Team Section */}
+              {/* Executive Team Section */}
               <div className="border-t border-[#190b35]/[0.08] pt-16">
                 <div className="text-center mb-12">
-                  <h2 className="heading-section">Core Execution & Operations Team</h2>
+                  <h2 className="heading-section">Executive Leadership Team</h2>
                   <p className="mt-4 text-body max-w-2xl mx-auto">
-                    Our operations, engineering, and compliance experts ensure smooth execution and integration across the BEST gateway.
+                    Our executive leadership team ensures smooth execution, compliance management, and technological innovation across the BEST gateway.
                   </p>
                 </div>
 
