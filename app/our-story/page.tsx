@@ -35,22 +35,28 @@ type Leader = {
 
 const leaders: Leader[] = [
   {
-    initials: "SK",
-    name: "Sarah K.",
-    role: "Operations / Integration",
-    avatar: "/images/best/avatar-sarah.png"
+    initials: "JW",
+    name: "John W.",
+    role: "Director of Operations",
+    avatar: "/images/best/avatar-john.png"
   },
   {
-    initials: "DM",
-    name: "David M.",
-    role: "Technology / Architecture",
-    avatar: "/images/best/avatar-david.png"
+    initials: "LA",
+    name: "Lou A.",
+    role: "Treasury Consultant",
+    avatar: "/images/best/avatar-lou.png"
   },
   {
-    initials: "ER",
-    name: "Elena R.",
-    role: "Program Management / Compliance",
-    avatar: "/images/best/avatar-elena.png"
+    initials: "SR",
+    name: "Shreya R.",
+    role: "Product Manager",
+    avatar: "/images/best/avatar-shreya.png"
+  },
+  {
+    initials: "JK",
+    name: "Joel K.",
+    role: "CISO/CTO, Interim CCO",
+    avatar: "/images/best/avatar-joel.png"
   }
 ];
 
@@ -640,7 +646,7 @@ function OurStoryPageContent() {
                   </p>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
                   {leaders.map((leader) => (
                     <div
                       key={leader.name}
