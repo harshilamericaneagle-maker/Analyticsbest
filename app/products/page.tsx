@@ -61,7 +61,8 @@ const milestones = [
     copy: "We help you launch your card program with ease and confidence.",
     icon: Flag,
     service: "Best Card Solutions Service",
-    delivery: "Program Management & Strategic Consulting"
+    delivery: "Custom, Ready-to-Integrate APIs",
+    deliveryDesc: "Integrate seamlessly with our platforms and achieve the level of customization required for your program."
   },
   {
     num: 2,
@@ -70,7 +71,8 @@ const milestones = [
     copy: "Issue, manage, and control cards in real time.",
     icon: CreditCard,
     service: "Best Card Solutions Service",
-    delivery: "Issuer Processing & Card Management"
+    delivery: "Issuer Processing & Card Management",
+    deliveryDesc: "Integrated directly with our unified API ecosystem for automated compliance auditing."
   },
   {
     num: 3,
@@ -79,7 +81,8 @@ const milestones = [
     copy: "Connect effortlessly with technology platforms and third-party services.",
     icon: Puzzle,
     service: "Best Card Solutions Service",
-    delivery: "API Integration & Partnerships"
+    delivery: "API Integration & Partnerships",
+    deliveryDesc: "Integrated directly with our unified API ecosystem for automated compliance auditing."
   },
   {
     num: 4,
@@ -88,7 +91,8 @@ const milestones = [
     copy: "Built-in compliance, risk management, and fraud prevention.",
     icon: ShieldCheck,
     service: "Best Card Solutions Service",
-    delivery: "Compliance & Risk Management"
+    delivery: "Compliance & Risk Management",
+    deliveryDesc: "Compliance and reporting tools designed to support your project, address your risk requirements, and meet your program needs."
   },
   {
     num: 5,
@@ -97,7 +101,8 @@ const milestones = [
     copy: "Gain real-time insights to make smarter business decisions.",
     icon: BarChart3,
     service: "Best Card Solutions Service",
-    delivery: "Reporting & Intelligence"
+    delivery: "Reporting & Intelligence",
+    deliveryDesc: "Custom reports and analytics designed to provide actionable insights and drive your success."
   },
   {
     num: 6,
@@ -106,7 +111,8 @@ const milestones = [
     copy: "Scale your program with a reliable partner by your side.",
     icon: Rocket,
     service: "Best Card Solutions Service",
-    delivery: "Ongoing Support & Growth"
+    delivery: "Ongoing Support & Growth",
+    deliveryDesc: "We are with you from the very beginning, providing ongoing support to help ensure your long-term success."
   }
 ];
 
@@ -490,7 +496,7 @@ function ProductsPageContent() {
                   <div className="text-center max-w-3xl mx-auto mb-12">
                     <h2 className="heading-section">Your Path to Card Program Launch</h2>
                     <p className="mt-4 text-body">
-                      How BEST Financial Technologies partners with your organization through every milestone—delivering issuer compliance, custom processors, and scalable card networks.
+                      BEST Financial Technologies partners with your organization through every milestone—delivering compliant, custom, and scalable programs.
                     </p>
                   </div>
 
@@ -559,7 +565,7 @@ function ProductsPageContent() {
                                 <div className="w-full text-left md:pl-6 space-y-3">
                                   <span className="block text-[10px] font-black uppercase tracking-[0.15em] text-violet">{ms.service}</span>
                                   <h4 className="text-lg md:text-xl font-black text-[#190b35] leading-snug">{ms.delivery}</h4>
-                                  <p className="text-[11px] text-[#3d3157]/60 leading-relaxed">Integrated directly with our unified API ecosystem for automated compliance auditing.</p>
+                                  <p className="text-[11px] text-[#3d3157]/60 leading-relaxed">{ms.deliveryDesc}</p>
                                 </div>
                               </div>
                             </div>

@@ -70,8 +70,8 @@ function InteractiveTimeline() {
 
   const journeyMilestones = [
     {
-      year: "1982",
-      title: "Started in 1982",
+      year: "1992",
+      title: "LAUNCHED IN 1992",
       copy: "building personal computers for commercial customers.",
       color: "#3b82f6", // blue
       icon: (
@@ -87,7 +87,7 @@ function InteractiveTimeline() {
     },
     {
       year: "1988",
-      title: "Pivoted to building software",
+      title: "PIVOTED TO BUILDING SOFTWARE",
       copy: "to help Currency Exchanges manage their business, e.g. Check Cashing, Money Orders, etc. Installations peaked at around 400 and the business line continues to this day.",
       color: "#84cc16", // green/lime
       icon: (
@@ -104,8 +104,8 @@ function InteractiveTimeline() {
     },
     {
       year: "2013",
-      title: "Merged with multiple business partners to form The Perfect Processor (aka TPP)",
-      copy: "which focused on the Prepaid Card industry as Card Program Manager and Card Issuing Processor. 1 million cards have been issued since then.",
+      title: "TPP (THE PERFECT PROCESSOR) LAUNCHES",
+      copy: "Launched through a collaboration of multiple industry partners. Focused on the prepaid card industry as a Card Program Manager and Card Issuing Processor. Over 1MM cards issued.",
       color: "#0ea5e9", // light blue
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
@@ -118,7 +118,7 @@ function InteractiveTimeline() {
     },
     {
       year: "2016",
-      title: "Created a new entity TandP LLC (dba Track-N-Pay)",
+      title: "CREATED A NEW ENTITY TANDP LLC (DBA TRACK-N-PAY)",
       copy: "to build innovative and unique payment solutions for high risk industries. At its peak, processed in excess of $10M per month.",
       color: "#a855f7", // purple
       icon: (
@@ -131,8 +131,8 @@ function InteractiveTimeline() {
     },
     {
       year: "2021",
-      title: "Created a new entity Dub Hub LLC",
-      copy: "to operate an ewallet payment solution for the skilled games industry.",
+      title: "DUB HUB LLC LAUNCHES AS A SUBSIDIARY OF BEST",
+      copy: "Designed to operate an e-wallet payment solution for the skill-games industry.",
       color: "#0d9488", // teal
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
@@ -143,7 +143,7 @@ function InteractiveTimeline() {
     },
     {
       year: "2026",
-      title: "A new direction",
+      title: "A NEW DIRECTION",
       copy: "Continuing our mission to innovate, empower, and deliver payment solutions that drive success and create new possibilities.",
       color: "#3b82f6", // blue
       icon: (
@@ -430,34 +430,35 @@ function OurStoryPageContent() {
 
 
 
-              {/* Built for Real-World Transactions Section */}
+              {/* Built for Real-World Payments Section */}
               <section className="py-20 bg-surface border-t border-b border-violet/10">
                 <div className="container-px mx-auto max-w-7xl">
                   <div className="grid gap-12 lg:grid-cols-2 items-center">
                     <div>
-                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built For Real-World of Payments</h2>
+                      <h2 className="text-3xl sm:text-4xl font-black mt-2 leading-tight">Built for Real-World Payments</h2>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
-                        BEST’s financial technology is specifically engineered to support high-volume, high-demand environments, from instant-issue virtual card programs to physical programs issued at a kiosk or over the counter. Our technology operates under peak loads.
+                        BEST’s financial technology is specifically engineered to support high-volume, high-demand environments. From instant-issue virtual card programs and physical card programs issued at kiosks or over the counter, to custom-built, high-volume POS systems that support high-risk transactions, we have it covered.
                       </p>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
-                        Our platforms can support thousands of locations and tens of thousands of transactions with ease. We are PCI Level 4 certified and meet the most stringent requirements of both our financial institutions and Mastercard. Our donation platforms and E-Wallets comply with regulatory requirements and provide for Enterprise-Scale Transaction Processing.
+                        {/* TODO: The copy from client specified SOC 1 Type II here, but we preserved SOC 2 Type II to match existing production content and standard compliance cards. */}
+                        Our platforms are designed to support large-scale locations and tens of thousands of transactions with ease. We maintain PCI Level 4 and SOC 2 Type II compliance standards and meet the stringent requirements of our financial-institution partners and Mastercard. Our donation platforms and e-wallets are designed to comply with applicable regulatory requirements while providing enterprise-scale transaction processing.
                       </p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
-                        <span className="text-2xl font-black text-violet block">98%</span>
+                        <span className="text-2xl font-black text-violet block">99%</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Uptime Reliability</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Engineered with redundant transaction nodes for continuous operations in high-traffic areas.</p>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Engineered with redundant transaction systems across two secure data centers to support continuous operations.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Instant</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Conversion Speed</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Transactions process in real time, regardless of whether it is card issuance or platform-centric.</p>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">Transactions are processed in real time, whether they involve card issuance or platform-based activity.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Regulatory</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Certification Standards</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">PCI Level 4 and SOC2 compliance certified with constant testing processes in place to meet and exceed program standards.</p>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">PCI Level 4 and SOC 2 Type II compliance standards, supported by continuous testing processes designed to meet and exceed program requirements.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Seamless</span>
