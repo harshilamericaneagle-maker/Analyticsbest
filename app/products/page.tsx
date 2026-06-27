@@ -132,6 +132,14 @@ const initialCategories: Category[] = [
   { id: "liquor", label: "Liquor Stores", icon: Wine, status: "blocked" }
 ];
 
+const categoryImages: Record<string, string> = {
+  bars: "/images/merchant-categories/bars-restaurants.png",
+  gaming: "/images/merchant-categories/gaming.png",
+  gas: "/images/merchant-categories/gas-stations.png",
+  grocery: "/images/merchant-categories/grocery-stores.png",
+  liquor: "/images/merchant-categories/liquor-stores.png"
+};
+
 // ── Challenge Flip Card Component ──
 function ChallengeCard({ 
   problemTitle, 
@@ -334,15 +342,13 @@ function ProductsPageContent() {
       </div>
 
       {/* ── Animated Tab Content Panel ── */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, filter: "blur(12px)", y: 12 }}
-          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          exit={{ opacity: 0, filter: "blur(12px)", y: -12 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="relative text-[#190b35]"
-        >
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
+        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="relative text-[#190b35]"
+      >
           {/* BACKGROUND BLUR HIGHLIGHTS */}
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet/4 rounded-full blur-[120px] pointer-events-none" />
 
@@ -418,75 +424,55 @@ function ProductsPageContent() {
               <section className="py-20 bg-soft border-b border-[#190b35]/5">
                 <div className="container-px mx-auto max-w-5xl">
                   <div className="text-center space-y-4 max-w-2xl mx-auto mb-12">
-                    <div className="flex justify-center items-center gap-3 select-none">
-                      <div className="relative h-10 w-10">
-                        <Image src="/brand/best-logo-mark.png" alt="BEST" fill className="object-contain" priority />
-                      </div>
-                      <div className="text-left leading-none">
-                        <span className="block font-black text-xl tracking-tight text-[#190b35]">BEST</span>
-                        <span className="block text-[8px] font-black uppercase tracking-[0.25em] text-[#3d3157]/60">Financial Technologies</span>
-                      </div>
-                    </div>
-                    <h2 className="text-3xl font-black tracking-tight text-balance mt-6">
-                      Control exactly where <span className="relative inline-block text-violet font-black">your customers<span className="absolute left-0 bottom-1 w-full h-[6px] bg-violet/15 rounded-full" /></span> use your cards.
+                    <h2 className="text-3xl font-black tracking-tight text-balance">
+                      Control exactly where <span className="relative inline-block text-violet font-black">you<span className="absolute left-0 bottom-1 w-full h-[6px] bg-violet/15 rounded-full" /></span> use your virtual and physical cards.
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#3d3157]/70">
-                      BEST Financial Technologies utilizes a merchant MCC code database for our users, so you can allow or block any type of transaction.
+                    <p className="text-sm leading-relaxed text-[#3d3157]/70 mt-4">
+                      BEST utilizes a merchant MCC code database for our users, so you can allow or block any type of transaction.
                     </p>
                   </div>
 
-                  <div className="relative rounded-[2.5rem] border border-violet/14 bg-white p-8 shadow-md max-w-4xl mx-auto">
-                    <div className="flex border-b border-[#190b35]/[0.08] pb-1">
-                      <div className="relative pb-3 px-6 flex items-center gap-2 select-none cursor-default font-black text-sm text-violet">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet text-white text-[10px]">1</span>
-                        Merchant Codes
-                        <span className="absolute bottom-0 inset-x-4 h-[3px] bg-violet rounded-t-full" />
-                      </div>
-                    </div>
-
-                    <p className="text-center text-[10px] font-black uppercase tracking-wider text-violet/60 mt-6 select-none animate-pulse">
-                      💡 Click any category card to toggle permission and preview transaction block controls
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-5">
+                    <div className="mt-12 flex flex-wrap justify-center gap-[4px] max-w-5xl mx-auto px-4">
                       {categories.map((cat) => {
-                        const IconComponent = cat.icon;
                         const isAllowed = cat.status === "allowed";
+                        const bgImage = categoryImages[cat.id] || "";
                         
                         return (
-                          <button
+                          <motion.button
                             key={cat.id}
                             onClick={() => toggleCategoryStatus(cat.id)}
-                            className={twMerge(
-                              "flex flex-col items-center justify-center p-3 sm:p-5 md:p-6 w-[125px] sm:w-[140px] md:w-[150px] aspect-square rounded-[1.5rem] sm:rounded-[2rem] border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md outline-none",
-                              isAllowed 
-                                ? "border-[#4bcd3e]/40 hover:border-[#4bcd3e]/70 shadow-sm shadow-[#4bcd3e]/5" 
-                                : "border-red-400/40 hover:border-red-400/70 shadow-sm shadow-red-500/5"
-                            )}
+                            className="group relative flex flex-col items-center justify-center p-6 w-[160px] sm:w-[240px] md:w-[290px] aspect-[4/3] bg-[#0f0a21] overflow-hidden transition-all duration-300 outline-none select-none"
                           >
+                            {/* Background Image */}
+                            {bgImage && (
+                              <Image
+                                src={bgImage}
+                                alt={cat.label}
+                                fill
+                                className={twMerge(
+                                  "object-cover transition-transform duration-500 group-hover:scale-105",
+                                  isAllowed ? "opacity-65 group-hover:opacity-55" : "opacity-45 group-hover:opacity-35"
+                                )}
+                                sizes="300px"
+                              />
+                            )}
+
+                            {/* Dark Overlay */}
                             <div className={twMerge(
-                              "relative flex h-14 w-14 items-center justify-center rounded-full border mb-4",
-                              isAllowed 
-                                ? "bg-[#4bcd3e]/5 border-[#4bcd3e]/20 text-[#4bcd3e]" 
-                                : "bg-red-500/5 border-red-500/20 text-red-500"
-                            )}>
-                              <IconComponent className="h-6 w-6" />
-                              <span className={twMerge(
-                                "absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-white shadow-sm border-2 border-white",
-                                isAllowed ? "bg-[#4bcd3e]" : "bg-red-500"
-                              )}>
-                                {isAllowed ? <Check className="h-3 w-3 stroke-[3px]" /> : <X className="h-3 w-3 stroke-[3px]" />}
-                              </span>
+                              "absolute inset-0 transition-colors duration-300",
+                              isAllowed ? "bg-[#0f0a21]/20 group-hover:bg-[#0f0a21]/35" : "bg-[#0f0a21]/50 group-hover:bg-[#0f0a21]/65"
+                            )} />
+
+                            {/* Centered Content (Reference Style) */}
+                            <div className="relative z-10 flex flex-col items-center justify-center text-center w-full transition-all duration-300">
+                              <h3 className="text-xs sm:text-sm md:text-base font-black uppercase tracking-[0.12em] text-white leading-tight">
+                                {cat.label}
+                              </h3>
                             </div>
-                            <span className="text-xs font-black text-[#190b35] text-center leading-tight">{cat.label}</span>
-                            <span className={twMerge("mt-2 text-[9px] font-black uppercase tracking-wider", isAllowed ? "text-[#4bcd3e]" : "text-red-500")}>
-                              {isAllowed ? "Allowed" : "Blocked"}
-                            </span>
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>
-                  </div>
                 </div>
               </section>
 
@@ -988,8 +974,7 @@ function ProductsPageContent() {
             </div>
           </section>
 
-        </motion.div>
-      </AnimatePresence>
+      </motion.div>
     </>
   );
 }
