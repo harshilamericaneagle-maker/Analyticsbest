@@ -43,7 +43,7 @@ export function ProductMockup({
         className="relative overflow-hidden rounded-[2rem] border border-violet/20 bg-white/80 p-4 shadow-[0_28px_80px_rgba(124,58,237,0.18)] backdrop-blur-xl"
       >
         <motion.div className={`absolute inset-0 bg-gradient-to-br ${style.accent} opacity-80`} />
-        <motion.div className="relative mx-auto w-full max-w-md rounded-[1.25rem] border border-white/60 bg-[#190b35] p-3 shadow-2xl">
+        <motion.div className={`relative mx-auto w-full rounded-[1.25rem] border border-white/60 bg-[#190b35] p-3 shadow-2xl ${variant === "donations" ? "max-w-xl md:max-w-2xl" : "max-w-md"}`}>
           <motion.div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
@@ -60,7 +60,14 @@ export function ProductMockup({
             transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
           >
             {imageSrc ? (
-              <Image src={imageSrc} alt="" width={640} height={400} className="h-48 w-full object-cover sm:h-56" />
+              <Image
+                src={imageSrc}
+                alt={variant === "donations" ? "Donation management dashboard with reporting, goal progress, payment methods, and donation analytics" : ""}
+                width={1024}
+                height={623}
+                className="w-full h-auto object-contain rounded-lg"
+                loading="lazy"
+              />
             ) : (
               <MockupScreen variant={variant} />
             )}

@@ -31,7 +31,8 @@ import {
   TrendingUp,
   RefreshCw,
   Server,
-  Scale
+  Scale,
+  LayoutDashboard
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProductsPageHero } from "@/components/products/ProductsPageHero";
@@ -126,10 +127,10 @@ interface Category {
 }
 const initialCategories: Category[] = [
   { id: "bars", label: "Bars & Restaurants", icon: Utensils, status: "allowed" },
-  { id: "gaming", label: "Gaming", icon: Dices, status: "blocked" },
+  { id: "gaming", label: "Gaming", icon: Dices, status: "allowed" },
   { id: "gas", label: "Gas Stations", icon: Fuel, status: "allowed" },
   { id: "grocery", label: "Grocery Stores", icon: ShoppingBag, status: "allowed" },
-  { id: "liquor", label: "Liquor Stores", icon: Wine, status: "blocked" }
+  { id: "liquor", label: "Liquor Stores", icon: Wine, status: "allowed" }
 ];
 
 const categoryImages: Record<string, string> = {
@@ -199,6 +200,62 @@ function ChallengeCard({
   );
 }
 
+function ChallengesSection({ 
+  challenges, 
+  title = "Operational Challenges & Solutions",
+  subtitle = "Explore the most common hurdles for this product and how the BEST ecosystem resolves them.",
+  showVolumeBanner = false
+}: { 
+  challenges: any[]; 
+  title?: string;
+  subtitle?: string;
+  showVolumeBanner?: boolean;
+}) {
+  if (challenges.length === 0) return null;
+  return (
+    <section className="py-16 bg-soft border-b border-[#190b35]/5">
+      <div className="container-px mx-auto max-w-7xl">
+        {showVolumeBanner && (
+          <div className="mb-12 text-center">
+            <div className="inline-block bg-[#190b35] px-8 py-6 rounded-[2rem] shadow-lg border border-violet/20 max-w-3xl w-full">
+              <h3 className="text-white text-lg sm:text-xl md:text-2xl font-black uppercase tracking-widest block leading-tight">
+                OVER $70 MILLION IN TRANSACTIONS PROCESSED
+              </h3>
+            </div>
+          </div>
+        )}
+
+        <div className="border-t border-[#190b35]/[0.08] pt-12">
+          <div className="mb-10 text-center lg:text-left">
+            <h3 className="text-2xl font-black text-[#190b35]">{title}</h3>
+            <p className="text-sm text-[#3d3157]/70 mt-2">{subtitle}</p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {challenges.map((challenge) => (
+              <ChallengeCard 
+                key={challenge.problemId}
+                problemTitle={challenge.problemTitle}
+                problemDesc={challenge.problemDesc}
+                solutionTitle={challenge.solutionTitle}
+                solutionDesc={challenge.solutionDesc}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const categoryDescriptions: Record<string, string> = {
+  bars: "Manage dining and entertainment expenses. Set customized daily limits, track team outings, or block off-hours spending instantly.",
+  gaming: "Enforce strict budget controls at licensed gaming and amusement venues. Monitor transactions in real-time or disable access.",
+  gas: "Optimize fuel card allocations for your fleet. Automatically allow fuel pump merchant codes while restricting in-store purchases.",
+  grocery: "Provide direct allowance allocations for food and household staples. Perfect for employee fringe benefits or family budgets.",
+  liquor: "Enforce compliance standards by restricting purchases of age-restricted goods. Implement instant merchant code locks."
+};
+
 // ── Main Content Component ──
 function ProductsPageContent() {
   const searchParams = useSearchParams();
@@ -233,6 +290,37 @@ function ProductsPageContent() {
     setPrevExpectedTab(expectedTab);
     setActiveTab(expectedTab);
   }
+
+  const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
+  const lastActiveElementRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoomedImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (zoomedImage) {
+      lastActiveElementRef.current = document.activeElement as HTMLElement;
+      document.body.style.overflow = "hidden";
+      setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 50);
+    } else {
+      document.body.style.overflow = "unset";
+      if (lastActiveElementRef.current) {
+        lastActiveElementRef.current.focus();
+        lastActiveElementRef.current = null;
+      }
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [zoomedImage]);
 
   useEffect(() => {
     if (currentTabParam && tabContainerRef.current) {
@@ -419,10 +507,8 @@ function ProductsPageContent() {
                   </div>
                 </div>
               </section>
-
-              {/* MCC Transaction Controls Panel */}
               <section className="py-20 bg-soft border-b border-[#190b35]/5">
-                <div className="container-px mx-auto max-w-5xl">
+                <div className="container-px mx-auto max-w-[1600px] w-full">
                   <div className="text-center space-y-4 max-w-2xl mx-auto mb-12">
                     <h2 className="text-3xl font-black tracking-tight text-balance">
                       Control exactly where <span className="relative inline-block text-violet font-black">you<span className="absolute left-0 bottom-1 w-full h-[6px] bg-violet/15 rounded-full" /></span> use your virtual and physical cards.
@@ -432,47 +518,102 @@ function ProductsPageContent() {
                     </p>
                   </div>
 
-                    <div className="mt-12 flex flex-wrap justify-center gap-[4px] max-w-5xl mx-auto px-4">
-                      {categories.map((cat) => {
-                        const isAllowed = cat.status === "allowed";
-                        const bgImage = categoryImages[cat.id] || "";
-                        
-                        return (
-                          <motion.button
-                            key={cat.id}
-                            onClick={() => toggleCategoryStatus(cat.id)}
-                            className="group relative flex flex-col items-center justify-center p-6 w-[160px] sm:w-[240px] md:w-[290px] aspect-[4/3] bg-[#0f0a21] overflow-hidden transition-all duration-300 outline-none select-none"
-                          >
-                            {/* Background Image */}
-                            {bgImage && (
-                              <Image
-                                src={bgImage}
-                                alt={cat.label}
-                                fill
-                                className={twMerge(
-                                  "object-cover transition-transform duration-500 group-hover:scale-105",
-                                  isAllowed ? "opacity-65 group-hover:opacity-55" : "opacity-45 group-hover:opacity-35"
-                                )}
-                                sizes="300px"
-                              />
-                            )}
+                  {/* 3D Flip Card Styles */}
+                  <style dangerouslySetInnerHTML={{ __html: `
+                    .perspective-card {
+                      perspective: 1000px;
+                    }
+                    .preserve-3d {
+                      transform-style: preserve-3d;
+                      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                    .backface-hidden {
+                      backface-visibility: hidden;
+                      -webkit-backface-visibility: hidden;
+                    }
+                    .rotate-y-180 {
+                      transform: rotateY(180deg);
+                    }
+                    .group:hover .inner-flip {
+                      transform: rotateY(180deg);
+                    }
+                  `}} />
 
-                            {/* Dark Overlay */}
-                            <div className={twMerge(
-                              "absolute inset-0 transition-colors duration-300",
-                              isAllowed ? "bg-[#0f0a21]/20 group-hover:bg-[#0f0a21]/35" : "bg-[#0f0a21]/50 group-hover:bg-[#0f0a21]/65"
-                            )} />
+                  <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 w-full">
+                    {categories.map((cat) => {
+                      const isAllowed = cat.status === "allowed";
+                      const bgImage = categoryImages[cat.id] || "";
+                      
+                      return (
+                        <div
+                          key={cat.id}
+                          onClick={() => toggleCategoryStatus(cat.id)}
+                          className="group relative perspective-card w-full aspect-square lg:aspect-[3/4] select-none cursor-pointer outline-none"
+                        >
+                          <div className="relative w-full h-full preserve-3d inner-flip">
+                            
+                            {/* FRONT FACE */}
+                            <div 
+                              className={twMerge(
+                                "absolute inset-0 w-full h-full backface-hidden overflow-hidden rounded-[2rem] border transition-all duration-300 flex flex-col items-center justify-center p-6",
+                                isAllowed 
+                                  ? "border-violet/10 shadow-[0_8px_30px_rgba(0,0,0,0.15)] bg-[#0d091e]" 
+                                  : "border-white/5 opacity-70 bg-[#0d091e]"
+                              )}
+                            >
+                              {/* Background Image */}
+                              {bgImage && (
+                                <Image
+                                  src={bgImage}
+                                  alt={cat.label}
+                                  fill
+                                  className={twMerge(
+                                    "object-cover transition-all duration-700 group-hover:scale-105",
+                                    isAllowed 
+                                      ? "saturate-[1.10] brightness-[0.7] contrast-100 opacity-60" 
+                                      : "grayscale contrast-125 brightness-[0.25] opacity-40"
+                                  )}
+                                  sizes="300px"
+                                />
+                              )}
 
-                            {/* Centered Content (Reference Style) */}
-                            <div className="relative z-10 flex flex-col items-center justify-center text-center w-full transition-all duration-300">
-                              <h3 className="text-xs sm:text-sm md:text-base font-black uppercase tracking-[0.12em] text-white leading-tight">
-                                {cat.label}
-                              </h3>
+                              {/* Dark Overlay */}
+                              <div className={twMerge(
+                                "absolute inset-0 transition-all duration-300",
+                                isAllowed ? "bg-gradient-to-t from-[#0f0a21]/95 via-[#0f0a21]/20 to-transparent" : "bg-[#0f0a21]/70"
+                              )} />
+
+                              {/* Centered Content */}
+                              <div className="relative z-10 flex flex-col items-center justify-center text-center w-full transition-all duration-300">
+                                <h3 className="text-sm font-black uppercase tracking-[0.14em] text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] px-2">
+                                  {cat.label}
+                                </h3>
+                              </div>
                             </div>
-                          </motion.button>
-                        );
-                      })}
-                    </div>
+
+                            {/* BACK FACE */}
+                            <div 
+                              className={twMerge(
+                                "absolute inset-0 w-full h-full backface-hidden rotate-y-180 overflow-hidden rounded-[2rem] border p-8 flex flex-col items-center justify-center text-center transition-all duration-300",
+                                isAllowed 
+                                  ? "border-violet/20 bg-gradient-to-br from-[#180f3d] to-[#070412] shadow-[0_12px_40px_rgba(124,58,237,0.15)]" 
+                                  : "border-white/5 bg-gradient-to-br from-[#0d091e] to-[#05030d]"
+                              )}
+                            >
+                              <div className="space-y-4">
+                                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-cyan-400">Category</span>
+                                <h4 className="text-base font-black text-white uppercase tracking-wider">{cat.label}</h4>
+                                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed font-normal pt-2 px-2">
+                                  {categoryDescriptions[cat.id] || "Customize spending rules and limits for this merchant code category."}
+                                </p>
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </section>
 
@@ -581,6 +722,7 @@ function ProductsPageContent() {
                   </div>
                 </div>
               </section>
+              <ChallengesSection challenges={challenges} />
             </div>
           )}
 
@@ -638,36 +780,136 @@ function ProductsPageContent() {
                 </div>
               </section>
 
-              {/* Mockup section */}
-              <section className="py-20 bg-white border-b border-[#190b35]/5">
-                <div className="container-px mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-                  <ProductMockup variant="donations" />
-                  <div className="space-y-6">
-                    <h3 className="text-2xl font-black text-[#190b35]">Ecosystem Highlights</h3>
-                    <ul className="grid gap-3">
-                      {[
-                        "High-conversion donation flows and giving pages",
-                        "Donor trust signals and transparent reporting",
-                        "Recurring and campaign-based giving models",
-                        "Settlement and reconciliation visibility for nonprofits and churches"
-                      ].map((item) => (
-                        <li key={item} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 text-sm font-semibold text-[#3d3157]/[0.78] shadow-sm hover:border-violet/24 transition-colors">
-                          <Check className="h-4 w-4 text-[#4bcd3e] shrink-0 stroke-[3px]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-8">
-                      <a
-                        href="https://www.paymydonation.com"
-                        className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
-                      >
-                        View PayMyDonation <ArrowRight className="h-4 w-4" />
-                      </a>
+              {/* Complete Donation Management & Reporting Section */}
+              <section className="py-20 bg-white border-b border-[#190b35]/5 overflow-hidden">
+                <div className="container-px mx-auto max-w-7xl">
+                  {/* Heading & Subtitle */}
+                  <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#190b35] leading-tight">
+                      Complete Donation Management & Reporting
+                    </h2>
+                    <p className="text-body text-[#3d3157]/85">
+                      Manage donations, members, giving categories, goals, refunds, and reporting from one centralized platform. Generate detailed reports and export results to PDF, Excel, or Word.
+                    </p>
+                  </div>
+
+                  {/* Screenshots Grid */}
+                  <div className="space-y-8">
+                    {/* First Row — Priority Reports */}
+                    <div className="grid gap-8 md:grid-cols-2">
+                      {/* Donation Type Summary */}
+                      <div className="flex flex-col rounded-[2rem] border border-violet/14 bg-surface p-6 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300">
+                        <div className="overflow-hidden rounded-xl border border-violet/10 bg-white relative aspect-[1024/522] w-full">
+                          <Image
+                            src="/images/donation-type-summary.png"
+                            alt="Donation type summary report showing donation categories, counts, totals, date filters, and export options"
+                            fill
+                            className="object-contain cursor-zoom-in rounded-lg"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            loading="lazy"
+                            onClick={() => setZoomedImage({ src: "/images/donation-type-summary.png", title: "Donation Type Reporting" })}
+                          />
+                        </div>
+                        <div className="mt-6 space-y-2">
+                          <h4 className="text-lg font-black text-[#190b35]">Donation Type Reporting</h4>
+                          <p className="text-xs leading-relaxed text-[#3d3157]/70">
+                            Analyze donations by category, transaction count, total amount, and reporting period, with convenient PDF, Excel, and Word exports.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Member Report */}
+                      <div className="flex flex-col rounded-[2rem] border border-violet/14 bg-surface p-6 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300">
+                        <div className="overflow-hidden rounded-xl border border-violet/10 bg-white relative aspect-[1024/522] w-full">
+                          <Image
+                            src="/images/member-report.png"
+                            alt="Member donation report showing member contact details, contribution totals, date filters, and export options"
+                            fill
+                            className="object-contain cursor-zoom-in rounded-lg"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            loading="lazy"
+                            onClick={() => setZoomedImage({ src: "/images/member-report.png", title: "Member Giving Reports" })}
+                          />
+                        </div>
+                        <div className="mt-6 space-y-2">
+                          <h4 className="text-lg font-black text-[#190b35]">Member Giving Reports</h4>
+                          <p className="text-xs leading-relaxed text-[#3d3157]/70">
+                            Review member contact information, individual contribution totals, reporting-period activity, and overall giving totals from one organized report.
+                          </p>
+                        </div>
+                      </div>
                     </div>
+
+                    {/* Second Row — Donation Dashboard (Full Width) */}
+                    <div className="flex flex-col rounded-[2rem] border border-violet/14 bg-surface p-6 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 w-full">
+                      <div className="overflow-hidden rounded-xl border border-violet/10 bg-white relative aspect-[1024/623] w-full">
+                        <Image
+                          src="/images/donation-dashboard-full.png"
+                          alt="Donation management dashboard showing donation totals, members, goals, refunds, analytics, and payment methods"
+                          fill
+                          className="object-contain cursor-zoom-in rounded-lg"
+                          sizes="100vw"
+                          loading="lazy"
+                          onClick={() => setZoomedImage({ src: "/images/donation-dashboard-full.png", title: "Centralized Donation Dashboard" })}
+                        />
+                      </div>
+                      <div className="mt-6 space-y-2 max-w-3xl">
+                        <h4 className="text-lg font-black text-[#190b35]">Centralized Donation Dashboard</h4>
+                        <p className="text-xs leading-relaxed text-[#3d3157]/70">
+                          Monitor donation activity, recurring contributions, members, goals, refunds, payment methods, and performance trends from one dashboard.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Supporting Feature Cards */}
+                  <div className="mt-16 grid gap-6 md:grid-cols-3">
+                    {[
+                      {
+                        title: "Detailed Reporting",
+                        copy: "View donation activity by member, category, amount, count, and custom reporting period.",
+                        icon: Sparkles
+                      },
+                      {
+                        title: "Flexible Exports",
+                        copy: "Reporting interfaces designed to support PDF, Excel, and Word exports for administration, accounting, and recordkeeping.",
+                        icon: FileText
+                      },
+                      {
+                        title: "Centralized Visibility",
+                        copy: "Track donations, members, recurring payments, goals, refunds, and payment methods from one management platform.",
+                        icon: LayoutDashboard
+                      }
+                    ].map((card) => {
+                      const IconComponent = card.icon;
+                      return (
+                        <div
+                          key={card.title}
+                          className="flex gap-4 p-6 bg-white rounded-[1.5rem] border border-violet/14 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300"
+                        >
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-600">
+                            <IconComponent className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="text-base font-black text-[#190b35] leading-tight">{card.title}</h4>
+                            <p className="text-xs text-[#3d3157]/70 mt-2 leading-relaxed">
+                              {card.copy}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </section>
+
+              {/* Challenges and solutions */}
+              <ChallengesSection 
+                challenges={challenges} 
+                title="Operational Challenges & Solutions"
+                subtitle="Explore the most common hurdles for this product and how the BEST ecosystem resolves them."
+                showVolumeBanner={true}
+              />
             </div>
           )}
 
@@ -680,12 +922,19 @@ function ProductsPageContent() {
               <section className="relative py-16 sm:py-20 border-b border-[#190b35]/5 bg-white overflow-hidden">
 
                 <div className="container-px relative z-10 mx-auto max-w-7xl">
-                  <div className="space-y-4 max-w-3xl relative z-20">
+                  <div className="space-y-6 max-w-3xl relative z-20">
                     <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Minimalist Virtual Wallets & Push Payouts</h2>
-                    <p className="text-body">Create virtual cards on the fly for immediate use for web or other wallet platforms. Send and receive funds. Link accounts instantly.</p>
+                    <p className="text-lg font-bold text-[#3d3157]/90 leading-snug">Built for gaming, but customizable for any platform.</p>
+                    
+                    <div className="pt-2 space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-black text-violet">Same-Day Payouts</h3>
+                      <p className="text-sm leading-relaxed text-[#3d3157]/75">
+                        Route your funds to your bank account the same day. Instant push-to-card functionality is coming soon.
+                      </p>
+                    </div>
                   </div>
                   
-                  <div className="mt-10 grid gap-5 md:grid-cols-3">
+                  <div className="mt-12 grid gap-5 md:grid-cols-3">
                     {[
                       {
                         title: "Create virtual cards on the fly",
@@ -699,7 +948,7 @@ function ProductsPageContent() {
                       },
                       {
                         title: "Secure and versatile",
-                        copy: "Enjoy a secure, intuitive digital wallet designed with gaming ecosystems in mind but engineered for any broader application.",
+                        copy: "Enjoy a secure, intuitive digital wallet built for gaming but customizable for virtually any platform.",
                         icon: ShieldCheck
                       }
                     ].map((step) => {
@@ -721,6 +970,55 @@ function ProductsPageContent() {
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+              </section>
+
+              {/* Wallet Mobile App Screenshots */}
+              <section className="py-12 bg-white border-b border-[#190b35]/5 overflow-hidden">
+                <div className="container-px mx-auto max-w-5xl text-center">
+                  <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center">
+                    {/* Wallet Overview */}
+                    <div className="w-full max-w-[280px] lg:max-w-none group">
+                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface">
+                        <Image
+                          src="/images/wallet-overview.jpg"
+                          alt="Digital wallet overview showing linked bank account"
+                          width={1024}
+                          height={501}
+                          className="w-full h-auto object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Link Accounts */}
+                    <div className="w-full max-w-[280px] lg:max-w-none group">
+                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface">
+                        <Image
+                          src="/images/wallet-link-accounts.jpg"
+                          alt="Digital wallet link accounts screen"
+                          width={1024}
+                          height={491}
+                          className="w-full h-auto object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Move Money */}
+                    <div className="w-full max-w-[280px] lg:max-w-none sm:col-span-2 lg:col-span-1 sm:justify-self-center lg:justify-self-auto group">
+                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface w-full max-w-[280px] mx-auto">
+                        <Image
+                          src="/images/wallet-move-money.jpg"
+                          alt="Digital wallet move money screen"
+                          width={1024}
+                          height={497}
+                          className="w-full h-auto object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -755,6 +1053,7 @@ function ProductsPageContent() {
                   </div>
                 </div>
               </section>
+              <ChallengesSection challenges={challenges} />
             </div>
           )}
 
@@ -922,37 +1221,8 @@ function ProductsPageContent() {
                   </div>
                 </div>
               </section>
+              <ChallengesSection challenges={challenges} />
             </div>
-          )}
-
-          {/* ========================================================= */}
-          {/* PROBLEMS & SOLUTIONS SECONDS GRID (FOR EACH PRODUCT) */}
-          {/* ========================================================= */}
-          {challenges.length > 0 && (
-            <section className="py-16 bg-soft border-b border-[#190b35]/5">
-              <div className="container-px mx-auto max-w-7xl">
-                <div className="border-t border-[#190b35]/[0.08] pt-12">
-                  <div className="mb-10 text-center lg:text-left">
-                    <h3 className="text-2xl font-black text-[#190b35]">Operational Challenges & Solutions</h3>
-                    <p className="text-sm text-[#3d3157]/70 mt-2">
-                      Explore the most common hurdles for this product and how the BEST ecosystem resolves them.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {challenges.map((challenge) => (
-                      <ChallengeCard 
-                        key={challenge.problemId}
-                        problemTitle={challenge.problemTitle}
-                        problemDesc={challenge.problemDesc}
-                        solutionTitle={challenge.solutionTitle}
-                        solutionDesc={challenge.solutionDesc}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
           )}
 
           {/* ========================================================= */}
@@ -973,6 +1243,43 @@ function ProductsPageContent() {
               </div>
             </div>
           </section>
+
+          {/* Lightbox zoom modal component */}
+          {zoomedImage && (
+            <div 
+              role="dialog"
+              aria-modal="true"
+              aria-label={zoomedImage.title}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#050816]/90 backdrop-blur-md p-4 transition-all duration-300 cursor-zoom-out select-none"
+              onClick={() => setZoomedImage(null)}
+            >
+              <button 
+                ref={closeButtonRef}
+                aria-label="Close image zoom dialog"
+                className="absolute top-4 right-4 text-white hover:text-violet transition-colors outline-none focus:ring-2 focus:ring-violet rounded-md p-1"
+                onClick={() => setZoomedImage(null)}
+              >
+                <X className="h-8 w-8" />
+              </button>
+              <div 
+                className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="bg-[#190b35] rounded-t-2xl px-6 py-3 border-t border-x border-white/10 w-full max-w-4xl text-center">
+                  <span className="text-white font-black text-sm uppercase tracking-wider">{zoomedImage.title}</span>
+                </div>
+                <div className="relative overflow-hidden rounded-b-2xl border-b border-x border-white/10 bg-white p-3 max-w-4xl w-full">
+                  <Image 
+                    src={zoomedImage.src} 
+                    alt={zoomedImage.title} 
+                    width={1024}
+                    height={768}
+                    className="w-full h-auto object-contain max-h-[70vh] rounded-lg" 
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
       </motion.div>
     </>

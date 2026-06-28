@@ -57,22 +57,22 @@ export const productProblemsSolutions: ProductPillar[] = [
         problemId: "don-p1",
         problemTitle: "Multi-Channel Fragmentation",
         problemDesc: "Givers donate via website widgets, text messages, in-person checks, and mobile apps, forcing financial teams to manually reconcile disparate systems.",
-        solutionTitle: "Consolidated Ledger Gateway",
-        solutionDesc: "Aggregates text-to-give, website portals, direct ACH transfers, and physical cash or check envelopes into a single atomic accounting ledger."
+        solutionTitle: "Streamlined Instant Payments",
+        solutionDesc: "Enable donors to contribute instantly through a web URL or mobile-friendly web app using virtually any debit or credit card, with complete account-level reporting."
       },
       {
         problemId: "don-p2",
         problemTitle: "High Donor Abandonment",
         problemDesc: "Long, multi-field donation forms and the lack of modern checkout methods like Apple Pay and Google Pay cause givers to abandon checkouts mid-flow.",
         solutionTitle: "One-Click Premium Checkout",
-        solutionDesc: "Ultra-fast, responsive giving forms with integrated Apple Pay, Google Pay, and securely saved billing profiles to maximize donor conversions."
+        solutionDesc: "Ultra-fast donation forms with built-in PCI security and support for scheduled payments. Donors can set it and forget it, helping increase recurring contributions and overall conversions."
       },
       {
         problemId: "don-p3",
-        problemTitle: "Administrative Tax Burden",
-        problemDesc: "compiling monthly giving portfolios and manually mailing year-end tax receipts takes endless hours of accounting labor and leads to input errors.",
-        solutionTitle: "Automated Tax Compliance",
-        solutionDesc: "Centralized database tracking automatically triggers, formats, and emails compliant annual tax receipts to donors with zero manual steps."
+        problemTitle: "Manual Reconciliation",
+        problemDesc: "Reconciling direct ACH, checks, text giving, and in-person envelopes manually takes endless hours of bookkeeping work.",
+        solutionTitle: "Consolidated Ledger Gateway",
+        solutionDesc: "Aggregates text-to-give, website portals, direct ACH transfers, and physical cash or check envelopes into a single atomic accounting ledger."
       },
       {
         problemId: "don-p4",
@@ -91,8 +91,8 @@ export const productProblemsSolutions: ProductPillar[] = [
         problemId: "wal-p1",
         problemTitle: "Slow Outbound Payouts",
         problemDesc: "Standard ACH transfers take 3 to 5 business days to clear, frustrating users who expect real-time access to their wallet balances.",
-        solutionTitle: "Real-Time Push Payouts",
-        solutionDesc: "Instantly route wallet funds to any linked debit card or checking account utilizing high-speed Visa Direct and Mastercard Send rails."
+        solutionTitle: "Same-Day Payouts",
+        solutionDesc: "Route your funds to your bank account the same day. Instant push-to-card functionality is coming soon."
       },
       {
         problemId: "wal-p2",
@@ -113,7 +113,7 @@ export const productProblemsSolutions: ProductPillar[] = [
         problemTitle: "Friction-Heavy Onboarding",
         problemDesc: "Traditional KYB/KYC verification loops force manual ID reviews, causing massive user drop-offs during the registration flow.",
         solutionTitle: "Automated KYC Guardrails",
-        solutionDesc: "Automatic database validation matching SSN, tax IDs, addresses, and facial biometrics in seconds under bob Frimet's CAMS-designed architecture."
+        solutionDesc: "Automatic database validation matches SSNs, tax IDs, addresses, and facial biometrics in seconds."
       }
     ]
   },
@@ -125,8 +125,8 @@ export const productProblemsSolutions: ProductPillar[] = [
         problemId: "pos-p1",
         problemTitle: "High Cash Theft & Shrinkage",
         problemDesc: "Regulated operators like dispensaries operate cash-heavy registers, leading to employee shrinkage, counting errors, and high cash-in-transit fees.",
-        solutionTitle: "Cashless PIN Debit Solutions",
-        solutionDesc: "Safely process cashless PIN debit cards at the counter, routing funds digitally to minimize cash handling risks and store vulnerability."
+        solutionTitle: "Multiple Payment Acceptance Solutions",
+        solutionDesc: "Safely process cards, electronic payments, wallet payments, or EFT transactions without requiring the acceptance of cash."
       },
       {
         problemId: "pos-p2",
@@ -138,16 +138,16 @@ export const productProblemsSolutions: ProductPillar[] = [
       {
         problemId: "pos-p3",
         problemTitle: "Burdensome Regulated Audits",
-        problemDesc: "Regulated store operators waste days compiling CTR (Currency Transaction Reports) and SAR filings to comply with state and federal auditors.",
-        solutionTitle: "Auto-Triggered Compliance Grids",
-        solutionDesc: "Compliance engines automatically trigger, log, and package audit-ready CTR and SAR activities directly from register transactions."
+        problemDesc: "Regulated operators waste hours compiling CTR, Form 8300, and SAR reports to comply with federal regulatory requirements.",
+        solutionTitle: "Automated Compliance Reporting",
+        solutionDesc: "Compliance logic triggers and creates reports on the fly for Form 8300 and CTR filings, while monitoring transactions for suspicious activity and SAR reporting requirements."
       },
       {
         problemId: "pos-p4",
         problemTitle: "Rigid Proprietary Hardware",
         problemDesc: "Legacy point of sale registers run on closed operating systems, preventing integrations with modern inventory software and ERPs.",
-        solutionTitle: "Cloud-Native API Registers",
-        solutionDesc: "Run checkout register interfaces on any standard tablet or browser, backed by flexible integrations, webhooks, and real-time APIs."
+        solutionTitle: "Customizable API Integrations",
+        solutionDesc: "Integrate customizable APIs with virtually any POS system, tablet, or PC. Flexible webhooks and real-time APIs are built around your operational needs."
       }
     ]
   }
