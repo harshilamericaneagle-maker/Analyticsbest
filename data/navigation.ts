@@ -18,7 +18,7 @@ export const navigation = {
       icon: Sparkles
     },
     {
-      title: "Leadership Team",
+      title: "Leadership",
       href: "/our-story?tab=leadership",
       description: "Executive leadership and compliance-minded program guidance.",
       icon: UserRoundCheck
@@ -28,6 +28,12 @@ export const navigation = {
       href: "/our-story?tab=timeline",
       description: "Explore the evolution of payment technology and the BEST road.",
       icon: Waypoints
+    },
+    {
+      title: "Insights",
+      href: "/who-we-are/insights",
+      description: "Explore industry perspectives, payment innovation, and compliance updates.",
+      icon: ShieldCheck
     }
   ],
   products: [
