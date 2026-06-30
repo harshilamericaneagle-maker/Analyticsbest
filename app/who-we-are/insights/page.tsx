@@ -279,7 +279,6 @@ export default function InsightsPage() {
                     <div className="flex items-center gap-4 text-xs text-[#3d3157]/60 font-semibold">
                       <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {featuredArticle.date}</span>
                       <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featuredArticle.readingTime}</span>
-                      <span className="flex items-center gap-1"><User className="h-3.5 w-3.5" /> {featuredArticle.author}</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
                       {featuredArticle.title}
@@ -380,8 +379,7 @@ export default function InsightsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#3d3157]/60">By {article.author}</span>
+                    <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] flex justify-end">
                       <Link
                         href={`/who-we-are/insights/${article.slug}`}
                         className="inline-flex items-center gap-1 text-xs font-black text-violet hover:text-violet-600"

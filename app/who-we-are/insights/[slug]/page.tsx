@@ -93,7 +93,6 @@ export default function InsightArticlePage({ params }: { params: { slug: string 
             <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-[#3d3157]/60 font-semibold border-b border-[#190b35]/[0.06] pb-6">
               <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4 text-violet/70" /> {article.date}</span>
               <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-violet/70" /> {article.readingTime}</span>
-              <span className="flex items-center gap-1.5"><User className="h-4 w-4 text-violet/70" /> Written by {article.author}</span>
             </div>
           </div>
         </div>
