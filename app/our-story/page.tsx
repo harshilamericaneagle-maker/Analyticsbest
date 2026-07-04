@@ -566,9 +566,9 @@ function OurStoryPageContent() {
           {/* ========================================================= */}
           {activeTab === "leadership" && (
             <div className="container-px mx-auto max-w-7xl py-16 text-[#190b35]">
-              {/* Featured CEO Spotlight - Leading the Vision */}
+              {/* Featured CEO Spotlight - Leadership Built on Experience, Innovation, and Compliance */}
               <div className="mb-24">
-                <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
+                <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-start">
                   
                   {/* Left Column: Bob Frimet Photo Card */}
                   <motion.div 
@@ -576,7 +576,7 @@ function OurStoryPageContent() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.65 }}
-                    className="group relative"
+                    className="group relative lg:sticky lg:top-28"
                   >
                     <div className="absolute -inset-4 rounded-[2.5rem] bg-violet/10 blur-3xl opacity-60 transition group-hover:opacity-85" />
                     
@@ -584,7 +584,7 @@ function OurStoryPageContent() {
                       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted">
                         <Image
                           src="/images/best/bob-photo.png"
-                          alt="Robert 'Bob' Frimet"
+                          alt="Bob Frimet"
                           fill
                           sizes="(max-w-md) 100vw, 400px"
                           className="object-cover transition-transform duration-500 group-hover:scale-102"
@@ -593,61 +593,129 @@ function OurStoryPageContent() {
                         />
                       </div>
                       <div className="mt-5 text-center sm:text-left">
-                        <h3 className="text-2xl font-black">Robert &ldquo;Bob&rdquo; Frimet</h3>
-                        <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">CEO, BEST Financial Technologies</p>
+                        <h3 className="text-2xl font-black">Bob Frimet</h3>
+                        <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">Founder & Financial Technology Leader</p>
                         
                         <div className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
                           <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-violet">
-                            CAMS Certified since 2005
+                            Money Services Business Expert
                           </span>
                         </div>
                       </div>
                     </div>
                   </motion.div>
 
-                  {/* Right Column: Founder Details & Credentials */}
+                  {/* Right Column: Founder Details & Biography */}
                   <motion.div 
                     initial={{ opacity: 0, x: 32 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.65, delay: 0.15 }}
-                    className="space-y-6 text-left"
+                    className="space-y-8 text-left"
                   >
                     <div>
-
-                      <h2 className="heading-section mt-2">Leading the Vision</h2>
-                      <h3 className="text-xl sm:text-2xl font-black text-violet mt-1">Robert &ldquo;Bob&rdquo; Frimet, CEO of BEST Financial Technologies</h3>
-                      <div className="mt-4 space-y-4 text-body text-base leading-7 text-[#3d3157]/80">
+                      <h2 className="heading-section mt-2 leading-tight">
+                        Leadership Built on Experience, Innovation, and Compliance
+                      </h2>
+                      <h3 className="text-lg font-black text-violet mt-3">Founder and Financial Technology Leader</h3>
+                      
+                      <div className="mt-6 space-y-5 text-body text-base leading-7 text-[#3d3157]/80">
                         <p>
-                          Robert &ldquo;Bob&rdquo; Frimet is a recognized leader in financial solutions, with a career dedicated to expanding financial access and advancing secure transaction technology.
+                          Bob Frimet is a recognized leader in financial solutions, with more than 30 years of experience dedicated to expanding access to financial services.
                         </p>
                         <p>
-                          Over the past three decades, Bob has built, owned, and operated more than 100 financial service centers nationwide. His hands-on experience spans consumer financial access products, check cashing, money remittance, prepaid card programs, and other innovative financial solutions.
+                          Throughout his career, Bob has built, owned, and operated more than 100 financial service centers across the United States. His hands-on experience includes consumer financial access products, check cashing, money remittance, prepaid card programs, and other innovative solutions designed to serve unbanked and underbanked communities.
                         </p>
                         <p>
-                          Known for his forward-thinking approach to technology, Bob has designed and deployed integrated kiosk platforms that bring branch-based financial services traditionally—including check cashing, bill payment, and prepaid card issuance—into convenient self-service environments.
+                          Known for his forward-thinking approach to solving complex industry challenges, Bob has designed and deployed integrated kiosk platforms that bring traditionally assisted financial services into convenient self-service environments. These platforms have supported services such as check cashing, bill payment, prepaid card issuance, and other essential financial transactions.
                         </p>
                         <p>
-                          Following COVID-19, Bob spearheaded the development of an innovative cash-in/prepaid debit-card-out kiosk solution designed to reduce physical cash handling, combat fraud, minimize theft, and mitigate operational risk for venue operators.
+                          One of Bob’s latest achievements is founding a cash-to-debit-card conversion kiosk platform, providing consumers and businesses with a faster, more convenient way to convert cash into immediately usable card-based funds.
                         </p>
                         <p>
-                          Today, the platform is widely deployed across major hospitality, entertainment, and sports venues nationwide, helping operators deliver safer, more efficient, and more secure transaction experiences.
-                        </p>
-                        <p>
-                          Building on this success, Bob acquired BEST, a multifaceted fintech company that provides card programs, digital wallet solutions, donation platforms, and payment technologies, continuing to expand access to modern financial services.
+                          Building on this success, Bob acquired BEST, a financial technology company offering card programs, digital wallets, donation platforms, payment technologies, and other enterprise financial solutions. Through BEST, he continues to develop technologies that expand access to modern financial services while supporting operational efficiency, scalability, and compliance.
                         </p>
                       </div>
                     </div>
 
-                    <div className="rounded-[1.5rem] bg-violet/5 border border-violet/14 p-6">
-                      <p className="text-sm font-semibold italic text-violet leading-7">
-                        &ldquo;Compliance-minded architecture is not a constraint on growth; it is the foundation that enables financial technology products to scale sustainably across markets.&rdquo;
+                    {/* Visually Distinct Compliance Quote Block */}
+                    <div className="relative overflow-hidden rounded-[2rem] border-l-4 border-l-violet border border-violet/12 bg-gradient-to-r from-violet/[0.03] to-transparent p-6 sm:p-8 shadow-sm">
+                      <p className="text-base font-semibold italic text-violet leading-8 text-balance">
+                        &ldquo;Compliance-minded architecture is not a constraint on growth. It is the foundation that enables Money Services Businesses to scale sustainably and maintain a true Culture of Compliance.&rdquo;
                       </p>
-                      <p className="mt-3 text-xs font-black uppercase tracking-wider text-[#190b35]">— Bob Frimet, CEO</p>
+                      <p className="mt-4 text-xs font-black uppercase tracking-wider text-[#190b35]">— Bob Frimet, Founder</p>
                     </div>
                   </motion.div>
 
                 </div>
+
+                {/* Key Experience Highlights (Statistic Cards) */}
+                <div className="mt-20">
+                  <div className="text-center mb-10">
+                    <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-violet">
+                      Accomplishments
+                    </span>
+                    <h3 className="text-2xl font-black text-[#190b35] mt-3">Key Experience Highlights</h3>
+                  </div>
+                  <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+                    {[
+                      { val: "30+ Years", title: "Of Financial Services Experience" },
+                      { val: "100+", title: "Financial Service Centers Built and Operated" },
+                      { val: "Nationwide", title: "Industry Experience Across the United States" },
+                      { val: "Innovator", title: "Financial Access and Payment Technology Innovator" },
+                      { val: "Kiosks", title: "Kiosk and Self-Service Platform Expertise" },
+                      { val: "Compliance", title: "Compliance-Driven Technology Leadership" }
+                    ].map((stat, i) => (
+                      <motion.div
+                        key={stat.title}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: i * 0.05 }}
+                        className="rounded-2xl border border-violet/12 bg-white/60 p-6 shadow-[0_4px_20px_rgba(124,58,237,0.01)] text-center flex flex-col justify-center min-h-[140px]"
+                      >
+                        <h4 className="text-3xl font-black text-violet leading-none">{stat.val}</h4>
+                        <p className="text-sm font-semibold text-[#3d3157]/85 mt-3">{stat.title}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Areas of Expertise Grid */}
+                <div className="mt-20">
+                  <div className="text-center mb-10">
+                    <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-violet">
+                      Core Strengths
+                    </span>
+                    <h3 className="text-2xl font-black text-[#190b35] mt-3">Areas of Expertise</h3>
+                  </div>
+                  <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 max-w-6xl mx-auto">
+                    {[
+                      "Prepaid and Instant-Issue Card Programs",
+                      "Digital Wallets",
+                      "Check Cashing Technology",
+                      "Money Remittance",
+                      "Bill Payment Solutions",
+                      "Cash-to-Card Conversion",
+                      "Self-Service Financial Kiosks",
+                      "Donation and Payment Platforms",
+                      "Money Services Business (MSB) Operations",
+                      "Compliance-Focused Financial Architecture"
+                    ].map((exp, i) => (
+                      <motion.div
+                        key={exp}
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.4, delay: i * 0.03 }}
+                        className="rounded-xl border border-violet/12 bg-white/40 p-5 flex items-center justify-center text-center shadow-inner-white hover:border-violet/24 hover:bg-white transition-all duration-300"
+                      >
+                        <p className="text-xs font-bold leading-relaxed text-[#190b35]">{exp}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
               </div>
 
               {/* Executive Team Section */}
