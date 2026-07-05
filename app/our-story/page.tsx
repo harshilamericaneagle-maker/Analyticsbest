@@ -452,8 +452,7 @@ function OurStoryPageContent() {
                         BEST’s financial technology is specifically engineered to support high-volume, high-demand environments. From instant-issue virtual card programs and physical card programs issued at kiosks or over the counter, to custom-built, high-volume POS systems that support high-risk transactions, we have it covered.
                       </p>
                       <p className="mt-4 text-body text-base leading-relaxed text-[#3d3157]/80">
-                        {/* TODO: The copy from client specified SOC 1 Type II here, but we preserved SOC 2 Type II to match existing production content and standard compliance cards. */}
-                        Our platforms are designed to support large-scale locations and tens of thousands of transactions with ease. We maintain PCI Level 4 and SOC 2 Type II compliance standards and meet the stringent requirements of our financial-institution partners and Mastercard. Our donation platforms and e-wallets are designed to comply with applicable regulatory requirements while providing enterprise-scale transaction processing.
+                        Our platforms are designed to support large-scale locations and tens of thousands of transactions with ease. We maintain PCI Level 4 and SOC 1 Type II compliance standards and meet the stringent requirements of our financial-institution partners and Mastercard. Our donation platforms and e-wallets are designed to comply with applicable regulatory requirements while providing enterprise-scale transaction processing.
                       </p>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -470,7 +469,7 @@ function OurStoryPageContent() {
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Regulatory</span>
                         <span className="text-xs font-black text-[#190b35] block mt-1 uppercase tracking-wider">Certification Standards</span>
-                        <p className="text-[11px] text-[#3d3157]/70 mt-2">PCI Level 4 and SOC 2 Type II compliance standards, supported by continuous testing processes designed to meet and exceed program requirements.</p>
+                        <p className="text-[11px] text-[#3d3157]/70 mt-2">PCI Level 4 and SOC 1 Type II compliance standards, supported by continuous testing processes designed to meet and exceed program requirements.</p>
                       </div>
                       <div className="bg-white border border-violet/10 p-6 rounded-2xl shadow-sm">
                         <span className="text-2xl font-black text-violet block">Seamless</span>

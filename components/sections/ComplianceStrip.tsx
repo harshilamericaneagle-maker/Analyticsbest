@@ -3,7 +3,7 @@ import { LockKeyhole, ScanEye, ShieldCheck, Siren, UserCheck } from "lucide-reac
 export function ComplianceStrip() {
   const items = [
     { title: "PCI Level 1 aligned", icon: ShieldCheck },
-    { title: "SOC 2 program support", icon: UserCheck },
+    { title: "SOC 1 program support", icon: UserCheck },
     { title: "HIPAA-ready workflows", icon: LockKeyhole },
     { title: "Fraud monitoring", icon: ScanEye },
     { title: "Exception alerts", icon: Siren }

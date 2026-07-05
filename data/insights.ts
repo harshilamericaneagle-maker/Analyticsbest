@@ -154,7 +154,7 @@ export const complianceSpotlight = [
   },
   {
     title: "Regulatory Licensing & Auditing",
-    description: "Automated SAR and CTR logging ensures direct compliance reporting for regulated environments."
+    description: "Automated CTR logging ensures direct compliance reporting for regulated environments."
   }
 ];
 

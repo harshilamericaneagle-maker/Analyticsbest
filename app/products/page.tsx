@@ -48,7 +48,7 @@ const TABS = [
   { id: "cards", label: "Card Programs", icon: CreditCard, description: "Configurable physical and virtual card issuing." },
   { id: "donations", label: "Donation Platforms", icon: HeartHandshake, description: "Digital giving flows for non-profits & churches." },
   { id: "wallet", label: "DubHub E-Wallet", icon: WalletCards, description: "Minimalist virtual wallets & push payouts." },
-  { id: "reporting", label: "POS & Reporting", icon: BarChart3, description: "Cash reconciliation, retail POS & CTR reporting." }
+  { id: "reporting", label: "POS Platforms", icon: BarChart3, description: "Cash reconciliation, retail POS & CTR reporting." }
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -490,7 +490,7 @@ function ProductsPageContent() {
                           </span>
                           <div>
                             <h4 className="text-sm font-black text-[#190b35]">Highly Configurable Loyalty</h4>
-                            <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
+                            <p className="text-sm font-semibold text-[#3d3157]/[0.78] mt-1 leading-6">
                               Tailor custom benefits, incentive systems, GPR prepaid payouts, and branded company cards.
                             </p>
                           </div>
@@ -502,7 +502,7 @@ function ProductsPageContent() {
                           </span>
                           <div>
                             <h4 className="text-sm font-black text-[#190b35]">CAMS Compliance-Proofing</h4>
-                            <p className="text-xs text-[#3d3157]/70 mt-1 leading-5">
+                            <p className="text-sm font-semibold text-[#3d3157]/[0.78] mt-1 leading-6">
                               Integrates automatically with KYC, regulatory banking, and secure card processor compliance paths.
                             </p>
                           </div>
@@ -514,10 +514,10 @@ function ProductsPageContent() {
                       <h3 className="text-2xl font-black text-[#190b35]">Core Program Highlights</h3>
                       <ul className="grid gap-3">
                         {[
-                          "Branded card strategy & execution launchboards",
+                          "Branded cards and colors to show your identity.",
                           "Single-load & reloadable GPR card incentive configurations",
-                          "Direct processor integration & issuing bank paths",
-                          "Unified transaction analytics & operational dashboarding"
+                          "API flexibility to work with any system",
+                          "Clear reporting and Analytics - real time"
                         ].map((highlight) => (
                           <li key={highlight} className="flex items-center gap-3 rounded-2xl border border-violet/14 bg-white p-4 text-sm font-semibold text-[#3d3157]/[0.78] shadow-sm hover:border-violet/24 transition-colors">
                             <Check className="h-4 w-4 text-[#4bcd3e] shrink-0 stroke-[3px]" />
@@ -527,7 +527,7 @@ function ProductsPageContent() {
                       </ul>
                       <div className="mt-8">
                         <Link href="/contact" suppressHydrationWarning className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}>
-                          Launch Card Program <ArrowRight className="h-4 w-4" />
+                          Let’s Get Started! <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </div>
@@ -965,93 +965,6 @@ function ProductsPageContent() {
                       </p>
                     </div>
                   </div>
-                  
-                  <div className="mt-12 grid gap-5 md:grid-cols-3">
-                    {[
-                      {
-                        title: "Create virtual cards on the fly",
-                        copy: "Instantly generate virtual cards with custom balance limits for immediate transactions and secure online payments.",
-                        icon: CreditCard
-                      },
-                      {
-                        title: "Link accounts with ease",
-                        copy: "Integrate bank accounts and cards to smoothly move balances between consumer and digital wallet accounts.",
-                        icon: RefreshCw
-                      },
-                      {
-                        title: "Secure and versatile",
-                        copy: "Enjoy a secure, intuitive digital wallet built for gaming but customizable for virtually any platform.",
-                        icon: ShieldCheck
-                      }
-                    ].map((step) => {
-                      const IconComponent = step.icon;
-                      return (
-                        <div
-                          key={step.title}
-                          className="flex gap-4 p-6 bg-white rounded-[1.5rem] border border-violet/14 shadow-sm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(6,182,212,0.12)] hover:border-cyan-400/40 transition-all duration-300"
-                        >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600">
-                            <IconComponent className="h-5 w-5" />
-                          </span>
-                          <div>
-                            <h4 className="text-base font-black text-[#190b35] leading-tight">{step.title}</h4>
-                            <p className="text-xs text-[#3d3157]/70 mt-2 leading-relaxed">
-                              {step.copy}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
-
-              {/* Wallet Mobile App Screenshots */}
-              <section className="py-12 bg-white border-b border-[#190b35]/5 overflow-hidden">
-                <div className="container-px mx-auto max-w-5xl text-center">
-                  <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center">
-                    {/* Wallet Overview */}
-                    <div className="w-full max-w-[280px] lg:max-w-none group">
-                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface">
-                        <Image
-                          src="/images/wallet-overview.jpg"
-                          alt="Digital wallet overview showing linked bank account"
-                          width={1024}
-                          height={501}
-                          className="w-full h-auto object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Link Accounts */}
-                    <div className="w-full max-w-[280px] lg:max-w-none group">
-                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface">
-                        <Image
-                          src="/images/wallet-link-accounts.jpg"
-                          alt="Digital wallet link accounts screen"
-                          width={1024}
-                          height={491}
-                          className="w-full h-auto object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Move Money */}
-                    <div className="w-full max-w-[280px] lg:max-w-none sm:col-span-2 lg:col-span-1 sm:justify-self-center lg:justify-self-auto group">
-                      <div className="overflow-hidden rounded-2xl border border-violet/14 shadow-sm hover:shadow-md hover:border-violet/24 transition-all duration-300 bg-surface w-full max-w-[280px] mx-auto">
-                        <Image
-                          src="/images/wallet-move-money.jpg"
-                          alt="Digital wallet move money screen"
-                          width={1024}
-                          height={497}
-                          className="w-full h-auto object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </section>
 
@@ -1064,7 +977,6 @@ function ProductsPageContent() {
                     <ul className="grid gap-3">
                       {[
                         "Create virtual cards on the fly for web or wallet platforms",
-                        "Send and receive funds with a clean mobile wallet experience",
                         "Link accounts instantly for faster onboarding",
                         "Program controls for scale, compliance, and operational confidence"
                       ].map((item) => (

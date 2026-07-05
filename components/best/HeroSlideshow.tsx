@@ -19,7 +19,7 @@ export const HERO_SLIDES = [
   },
   {
     src: "/images/hero-slides/pos-reporting-slide.png",
-    alt: "POS & Reporting Systems — cash reconciliation, retail POS & CTR reporting"
+    alt: "POS Platforms — cash reconciliation, retail POS & CTR reporting"
   }
 ] as const;
 

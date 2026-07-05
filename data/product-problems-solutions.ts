@@ -22,7 +22,7 @@ export const productProblemsSolutions: ProductPillar[] = [
       {
         problemId: "card-p1",
         problemTitle: "Complex Bank Sponsorship",
-        problemDesc: "Finding and launching with a sponsor bank typically takes 12-18 months of intensive compliance vetting, legal negotiations, and capital reserves.",
+        problemDesc: "launching a card program can take up to 6 months with compliance, underwriting and Card Issuer approval.",
         solutionTitle: "Pre-Integrated Sponsorship",
         solutionDesc: "BEST provides pre-wired sponsor bank relationships and program manager pipelines, shrinking compliance cycles and launching your card program in weeks."
       },
@@ -31,7 +31,7 @@ export const productProblemsSolutions: ProductPillar[] = [
         problemTitle: "Brittle Processor APIs",
         problemDesc: "Legacy issuer processors run on ancient networks, forcing developers to build middleware for complex SOAP/XML APIs, leading to regular transaction drops.",
         solutionTitle: "Developer-First REST Core",
-        solutionDesc: "Modern, unified REST APIs and real-time webhooks designed specifically to create, activate, and fund virtual or physical card programs programmatically."
+        solutionDesc: "Modern, unified REST APIs and real-time webhooks designed specifically to create, activate, and fund virtual or physical card programs."
       },
       {
         problemId: "card-p3",
@@ -119,7 +119,7 @@ export const productProblemsSolutions: ProductPillar[] = [
   },
   {
     productId: "pos-reporting",
-    productTitle: "POS & Reporting Systems",
+    productTitle: "POS Platforms",
     challenges: [
       {
         problemId: "pos-p1",
@@ -138,9 +138,9 @@ export const productProblemsSolutions: ProductPillar[] = [
       {
         problemId: "pos-p3",
         problemTitle: "Burdensome Regulated Audits",
-        problemDesc: "Regulated operators waste hours compiling CTR, Form 8300, and SAR reports to comply with federal regulatory requirements.",
+        problemDesc: "Regulated operators waste hours compiling CTR reports to comply with federal regulatory requirements.",
         solutionTitle: "Automated Compliance Reporting",
-        solutionDesc: "Compliance logic triggers and creates reports on the fly for Form 8300 and CTR filings, while monitoring transactions for suspicious activity and SAR reporting requirements."
+        solutionDesc: "Compliance logic triggers and creates CTR reports on the fly to meet federal compliance requirements."
       },
       {
         problemId: "pos-p4",

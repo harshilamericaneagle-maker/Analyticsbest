@@ -56,7 +56,7 @@ export const navigation = {
       icon: WalletCards
     },
     {
-      title: "POS & Reporting Systems",
+      title: "POS Platforms",
       href: "/products?tab=reporting",
       description: "Operational dashboards that connect transactions, insights, and performance.",
       icon: BarChart3

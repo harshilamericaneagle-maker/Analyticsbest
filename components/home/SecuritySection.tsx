@@ -5,7 +5,7 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 const items = [
   { title: "PCI Level 1 posture", description: "Reduce sensitive data exposure with tokenization, hosted capture, and secure processing workflows.", icon: ShieldCheck },
-  { title: "SOC 2 controls", description: "Operate with documented security practices, vendor oversight, and production change discipline.", icon: UserCheck },
+  { title: "SOC 1 controls", description: "Operate with documented security practices, vendor oversight, and production change discipline.", icon: UserCheck },
   { title: "HIPAA-ready workflows", description: "Support healthcare payment experiences with controlled access and privacy-aware operations.", icon: LockKeyhole },
   { title: "Encryption", description: "Protect payment and account data at rest, in transit, and through controlled service boundaries.", icon: KeyRound },
   { title: "Fraud prevention", description: "Use rules, signals, review queues, and alerts to manage risky transactions and merchant activity.", icon: ScanEye },

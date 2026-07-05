@@ -487,34 +487,6 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          {/* ── COMPLIANCE SPOTLIGHT ── */}
-          <div className="mt-20 border-t border-[#190b35]/[0.08] pt-16">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="inline-flex rounded-full bg-[#10b981]/10 border border-[#10b981]/20 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#10b981]">
-                Compliance Spotlight
-              </span>
-              <h3 className="mt-3 text-2xl sm:text-3xl font-black text-[#190b35]">Compliant & Regulated Payment Security</h3>
-              <p className="mt-4 text-sm text-[#3d3157]/75">
-                We reinforce every program with state-of-the-art AML, KYC, and security auditing standard protocols.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {complianceSpotlight.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-violet/12 bg-white/60 p-6 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet/8 border border-violet/16 text-violet mb-4">
-                    <ShieldCheck className="h-5 w-5 text-violet" />
-                  </div>
-                  <h4 className="text-sm font-black text-[#190b35]">{item.title}</h4>
-                  <p className="text-xs leading-5 text-[#3d3157]/70 mt-2">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* ── NEWSLETTER SIGNUP ── */}
           <div className="mt-20 border-t border-[#190b35]/[0.08] pt-16">
             <div className="relative overflow-hidden rounded-[2.5rem] border border-violet/14 bg-white p-8 sm:p-12 shadow-xl shadow-violet/4 text-center max-w-4xl mx-auto">
@@ -581,15 +553,9 @@ export default function InsightsPage() {
             <p className="mt-4 text-sm text-[#3d3157]/75">
               Discuss your custom card program, digital wallet, or regulatory gateway with our executive team.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="mt-8 flex justify-center">
               <Link href="/contact" className={twMerge(premiumButtonLayout, premiumButtonSizes.md)}>
                 Contact Us <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-violet/20 bg-white px-6 text-xs font-black uppercase tracking-wider text-[#190b35] hover:bg-violet/5 active:scale-95 transition-all shadow-sm"
-              >
-                Schedule a Consultation
               </Link>
             </div>
           </div>
