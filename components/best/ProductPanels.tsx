@@ -261,7 +261,7 @@ function ProductPanelCard({ panel }: { panel: (typeof panels)[number] }) {
             <h3 className={`text-2xl font-black leading-tight ${hasVideo ? "text-white" : "text-[#190b35]"}`}>
               {panel.title}
             </h3>
-            <p className={`mt-2 text-sm leading-6 ${hasVideo ? "text-purple-100/80" : "text-[#3d3157]/70"}`}>
+            <p className={`mt-2 text-sm leading-6 ${hasVideo ? "text-white font-bold" : "text-[#3d3157]/70"}`}>
               {panel.description}
             </p>
             <motion.div variants={ctaVariants} className="mt-3">

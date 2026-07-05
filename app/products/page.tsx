@@ -371,6 +371,33 @@ function ProductsPageContent() {
     return () => clearInterval(interval);
   }, [isMilestoneHovered, activeSlideIndex, activeTab]);
 
+  // Proximity observer for 3D Edge-Flipping Marquee
+  useEffect(() => {
+    if (typeof window === "undefined" || activeTab !== "cards") return;
+
+    let active = true;
+    const checkEdgeProximity = () => {
+      if (!active) return;
+      const elements = document.querySelectorAll(".animated-card");
+      elements.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        // Triggers the flip class right as the card gets near the left edge of the screen
+        if (rect.left < 200 && rect.right > 0) {
+          card.classList.add("exit-flip");
+        } else {
+          card.classList.remove("exit-flip");
+        }
+      });
+      requestAnimationFrame(checkEdgeProximity);
+    };
+
+    const animId = requestAnimationFrame(checkEdgeProximity);
+    return () => {
+      active = false;
+      cancelAnimationFrame(animId);
+    };
+  }, [activeTab]);
+
   // Find challenges & solutions for active tab
   const challengesMapping: Record<TabId, string> = {
     cards: "custom-cards",
@@ -516,103 +543,108 @@ function ProductsPageContent() {
                     <p className="text-sm leading-relaxed text-[#3d3157]/70 mt-4">
                       BEST utilizes a merchant MCC code database for our users, so you can allow or block any type of transaction.
                     </p>
+                    <div className="mt-6 flex justify-center">
+                      <span className="inline-block bg-[#190b35] text-white text-xs md:text-sm font-black uppercase tracking-widest px-6 py-3 rounded-full border border-violet/20 shadow-md">
+                        SET THRESHOLDS BY LOCATION AND LIMIT MCC OR BLOCK MCC CODES AND SO MUCH MORE
+                      </span>
+                    </div>
                   </div>
 
-                  {/* 3D Flip Card Styles */}
+                  {/* 3D Edge-Flipping Marquee Styles */}
                   <style dangerouslySetInnerHTML={{ __html: `
-                    .perspective-card {
+                    .perspective-1000 {
                       perspective: 1000px;
                     }
                     .preserve-3d {
                       transform-style: preserve-3d;
-                      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
                     }
-                    .backface-hidden {
-                      backface-visibility: hidden;
-                      -webkit-backface-visibility: hidden;
+                    @keyframes scrollLeft {
+                      0% { transform: translateX(0); }
+                      100% { transform: translateX(-50%); }
                     }
-                    .rotate-y-180 {
-                      transform: rotateY(180deg);
+                    .animate-marquee {
+                      display: flex;
+                      width: max-content;
+                      animation: scrollLeft 15s linear infinite;
                     }
-                    .group:hover .inner-flip {
-                      transform: rotateY(180deg);
+                    .animate-marquee:hover {
+                      animation-play-state: paused;
+                    }
+                    .animated-card {
+                      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease-out;
+                      will-change: transform;
+                    }
+                    .animated-card.exit-flip {
+                      transform: rotateY(-22deg) scale(0.96);
+                      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+                      z-index: 10;
+                    }
+                    .animated-card:hover {
+                      transform: rotateY(-15deg) scale(1.05) !important;
+                      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+                      z-index: 50;
                     }
                   `}} />
 
-                  <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 w-full">
-                    {categories.map((cat) => {
-                      const isAllowed = cat.status === "allowed";
-                      const bgImage = categoryImages[cat.id] || "";
+                  <div className="w-full bg-[#E5D9F2] py-16 overflow-hidden perspective-1000 rounded-[2.5rem] mt-12 shadow-inner">
+                    <div className="animate-marquee gap-6 px-4 preserve-3d">
                       
-                      return (
-                        <div
-                          key={cat.id}
-                          onClick={() => toggleCategoryStatus(cat.id)}
-                          className="group relative perspective-card w-full aspect-square lg:aspect-[3/4] select-none cursor-pointer outline-none"
-                        >
-                          <div className="relative w-full h-full preserve-3d inner-flip">
-                            
-                            {/* FRONT FACE */}
-                            <div 
-                              className={twMerge(
-                                "absolute inset-0 w-full h-full backface-hidden overflow-hidden rounded-[2rem] border transition-all duration-300 flex flex-col items-center justify-center p-6",
-                                isAllowed 
-                                  ? "border-violet/10 shadow-[0_8px_30px_rgba(0,0,0,0.15)] bg-[#0d091e]" 
-                                  : "border-white/5 opacity-70 bg-[#0d091e]"
-                              )}
-                            >
-                              {/* Background Image */}
-                              {bgImage && (
-                                <Image
-                                  src={bgImage}
-                                  alt={cat.label}
-                                  fill
-                                  className={twMerge(
-                                    "object-cover transition-all duration-700 group-hover:scale-105",
-                                    isAllowed 
-                                      ? "saturate-[1.10] brightness-[0.7] contrast-100 opacity-60" 
-                                      : "grayscale contrast-125 brightness-[0.25] opacity-40"
-                                  )}
-                                  sizes="300px"
-                                />
-                              )}
-
-                              {/* Dark Overlay */}
-                              <div className={twMerge(
-                                "absolute inset-0 transition-all duration-300",
-                                isAllowed ? "bg-gradient-to-t from-[#0f0a21]/95 via-[#0f0a21]/20 to-transparent" : "bg-[#0f0a21]/70"
-                              )} />
-
-                              {/* Centered Content */}
-                              <div className="relative z-10 flex flex-col items-center justify-center text-center w-full transition-all duration-300">
-                                <h3 className="text-sm font-black uppercase tracking-[0.14em] text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] px-2">
-                                  {cat.label}
-                                </h3>
-                              </div>
+                      {/* Set 1 */}
+                      {categories.map((cat) => {
+                        const bgImage = categoryImages[cat.id] || "";
+                        return (
+                          <div
+                            key={`set1-${cat.id}`}
+                            className="animated-card relative h-[420px] w-[280px] sm:w-[320px] flex-shrink-0 rounded-[2.5rem] overflow-hidden shadow-lg cursor-pointer preserve-3d"
+                          >
+                            <div className="absolute inset-0 bg-black/40 z-10"></div>
+                            {bgImage && (
+                              <Image
+                                src={bgImage}
+                                alt={cat.label}
+                                fill
+                                className="absolute inset-0 w-full h-full object-cover"
+                                sizes="320px"
+                              />
+                            )}
+                            <div className="absolute inset-0 z-20 flex items-center justify-center p-4">
+                              <h3 className="text-white text-center font-bold tracking-wider text-base drop-shadow-md select-none">
+                                {cat.label.toUpperCase()}
+                              </h3>
                             </div>
-
-                            {/* BACK FACE */}
-                            <div 
-                              className={twMerge(
-                                "absolute inset-0 w-full h-full backface-hidden rotate-y-180 overflow-hidden rounded-[2rem] border p-8 flex flex-col items-center justify-center text-center transition-all duration-300",
-                                isAllowed 
-                                  ? "border-violet/20 bg-gradient-to-br from-[#180f3d] to-[#070412] shadow-[0_12px_40px_rgba(124,58,237,0.15)]" 
-                                  : "border-white/5 bg-gradient-to-br from-[#0d091e] to-[#05030d]"
-                              )}
-                            >
-                              <div className="space-y-4">
-                                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-cyan-400">Category</span>
-                                <h4 className="text-base font-black text-white uppercase tracking-wider">{cat.label}</h4>
-                                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed font-normal pt-2 px-2">
-                                  {categoryDescriptions[cat.id] || "Customize spending rules and limits for this merchant code category."}
-                                </p>
-                              </div>
-                            </div>
-
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+
+                      {/* Set 2 (Clones for looping) */}
+                      {categories.map((cat) => {
+                        const bgImage = categoryImages[cat.id] || "";
+                        return (
+                          <div
+                            key={`set2-${cat.id}`}
+                            className="animated-card relative h-[420px] w-[280px] sm:w-[320px] flex-shrink-0 rounded-[2.5rem] overflow-hidden shadow-lg cursor-pointer preserve-3d"
+                            aria-hidden="true"
+                          >
+                            <div className="absolute inset-0 bg-black/40 z-10"></div>
+                            {bgImage && (
+                              <Image
+                                src={bgImage}
+                                alt={cat.label}
+                                fill
+                                className="absolute inset-0 w-full h-full object-cover"
+                                sizes="320px"
+                              />
+                            )}
+                            <div className="absolute inset-0 z-20 flex items-center justify-center p-4">
+                              <h3 className="text-white text-center font-bold tracking-wider text-base drop-shadow-md select-none">
+                                {cat.label.toUpperCase()}
+                              </h3>
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                    </div>
                   </div>
                 </div>
               </section>
