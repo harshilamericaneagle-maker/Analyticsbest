@@ -5,7 +5,7 @@ export const site = {
     "Custom card programs, digital wallets, donation platforms, POS reporting, and compliance-minded ecosystems.",
   contactLabel: "Let's Connect",
   contactHref: "/contact",
-  contactEmail: "info@bestcardsolutions.com",
+  contactEmail: "info@bestfinancialtechnologies.com",
   responseTime: "Typical response within 1–2 business days",
   address: "Payment technology teams across card, wallet, donation, and reporting programs"
 };

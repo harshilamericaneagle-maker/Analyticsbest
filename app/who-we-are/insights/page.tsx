@@ -2,10 +2,9 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { 
   Search, Video, ShieldAlert, ShieldCheck, ArrowRight, ChevronRight, Plus, Edit, Trash2, 
-  Settings, Send, Check, RotateCw, Calendar, Clock, User, Share2, ExternalLink, X, Play
+  Settings, Send, Check, RotateCw, Calendar, Clock, User, Share2, ExternalLink, X
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HeroEntrance } from "@/components/animations/HeroEntrance";
@@ -27,6 +26,44 @@ const CATEGORIES = [
   "Company Updates",
   "Videos"
 ];
+
+function ComingSoonBanner({
+  className,
+  size = "md"
+}: {
+  className?: string;
+  size?: "sm" | "md" | "lg";
+}) {
+  return (
+    <div
+      className={twMerge(
+        "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0c1230]",
+        className
+      )}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.35),transparent_42%),radial-gradient(circle_at_82%_70%,rgba(34,242,255,0.22),transparent_46%)]" />
+      <div className="absolute inset-0 opacity-[0.12] bg-[linear-gradient(135deg,transparent_40%,rgba(255,255,255,0.35)_50%,transparent_60%)]" />
+      <div className="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
+        <span
+          className={twMerge(
+            "rounded-full border border-white/20 bg-white/10 px-3.5 py-1 font-black uppercase tracking-[0.18em] text-white backdrop-blur-sm",
+            size === "lg" ? "text-xs" : "text-[10px]"
+          )}
+        >
+          Coming Soon
+        </span>
+        <p
+          className={twMerge(
+            "font-semibold text-white/65",
+            size === "lg" ? "text-sm" : "text-[11px]"
+          )}
+        >
+          Publishing shortly
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function InsightsPage() {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
@@ -259,15 +296,9 @@ export default function InsightsPage() {
             <div className="mb-16">
               <h3 className="text-xs font-black uppercase tracking-[0.18em] text-[#3d3157]/60 mb-6">Featured Insight</h3>
               <div className="group relative overflow-hidden rounded-[2.5rem] border border-violet/14 bg-white shadow-xl shadow-violet/4 grid lg:grid-cols-2 gap-8 p-6 sm:p-8">
-                {/* Image */}
-                <div className="relative aspect-[16/10] lg:aspect-auto w-full overflow-hidden rounded-2xl border border-violet/10">
-                  <Image
-                    src={featuredArticle.image}
-                    alt={featuredArticle.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    unoptimized
-                  />
+                {/* Coming Soon banner — title stays on the right */}
+                <div className="relative aspect-[16/10] lg:aspect-auto min-h-[220px] w-full overflow-hidden rounded-2xl border border-violet/10">
+                  <ComingSoonBanner size="lg" />
                   <div className="absolute left-4 top-4 rounded-full bg-violet px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-white">
                     {featuredArticle.category}
                   </div>
@@ -280,7 +311,7 @@ export default function InsightsPage() {
                       <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {featuredArticle.date}</span>
                       <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featuredArticle.readingTime}</span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#190b35] leading-snug">
                       {featuredArticle.title}
                     </h2>
                     <p className="text-sm leading-7 text-[#3d3157]/70 text-balance">
@@ -289,12 +320,9 @@ export default function InsightsPage() {
                   </div>
 
                   <div className="mt-8">
-                    <Link
-                      href={`/who-we-are/insights/${featuredArticle.slug}`}
-                      className={twMerge(premiumButtonLayout, premiumButtonSizes.sm)}
-                    >
-                      Read More <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-violet/20 bg-violet/8 px-4 py-2 text-xs font-black uppercase tracking-wider text-violet">
+                      Coming Soon
+                    </span>
                   </div>
                 </div>
               </div>
@@ -350,15 +378,9 @@ export default function InsightsPage() {
                     className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-violet/12 bg-white p-5 shadow-[0_8px_30px_rgba(124,58,237,0.01)] transition-all duration-300 hover:border-violet/24 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(124,58,237,0.04)]"
                   >
                     <div>
-                      {/* Image */}
+                      {/* Coming Soon banner */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-violet/8">
-                        <Image
-                          src={article.image}
-                          alt={article.title}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          unoptimized
-                        />
+                        <ComingSoonBanner size="sm" />
                         <div className="absolute left-3 top-3 rounded-full bg-violet/90 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
                           {article.category}
                         </div>
@@ -370,7 +392,7 @@ export default function InsightsPage() {
                           <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {article.date}</span>
                           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {article.readingTime}</span>
                         </div>
-                        <h4 className="text-base font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
+                        <h4 className="text-base font-black text-[#190b35] leading-snug">
                           {article.title}
                         </h4>
                         <p className="text-xs leading-5 text-[#3d3157]/70 line-clamp-3">
@@ -380,12 +402,9 @@ export default function InsightsPage() {
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] flex justify-end">
-                      <Link
-                        href={`/who-we-are/insights/${article.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-black text-violet hover:text-violet-600"
-                      >
-                        Read More <ChevronRight className="h-3 w-3" />
-                      </Link>
+                      <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-violet/70">
+                        Coming Soon
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -439,12 +458,11 @@ export default function InsightsPage() {
                 <h3 className="mt-2.5 text-2xl font-black text-[#190b35]">Latest Video Insights</h3>
               </div>
               <button
-                onClick={() => {
-                  setActiveVideoUrl(videos[0]?.videoUrl || "https://www.youtube.com/embed/dQw4w9WgXcQ");
-                }}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-black text-violet hover:text-violet-600"
+                type="button"
+                disabled
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-violet/60 cursor-not-allowed"
               >
-                View All Videos <ChevronRight className="h-4 w-4" />
+                Coming Soon
               </button>
             </div>
 
@@ -452,30 +470,18 @@ export default function InsightsPage() {
               {videos.map((vid) => (
                 <div
                   key={vid.id}
-                  onClick={() => setActiveVideoUrl(vid.videoUrl)}
-                  className="group cursor-pointer rounded-2xl border border-violet/12 bg-white/60 p-4 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:-translate-y-0.5 hover:bg-white"
+                  className="group rounded-2xl border border-violet/12 bg-white/60 p-4 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:-translate-y-0.5 hover:bg-white"
                 >
-                  {/* Thumbnail */}
+                  {/* Coming Soon banner */}
                   <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-violet/8 bg-[#190b35]/20">
-                    <Image
-                      src={vid.thumbnail}
-                      alt={vid.title}
-                      fill
-                      className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                      unoptimized
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-violet shadow-lg group-hover:scale-110 transition-transform">
-                        <Play className="h-5 w-5 fill-current ml-0.5" />
-                      </span>
-                    </div>
+                    <ComingSoonBanner size="sm" />
                     <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-black text-white">
                       {vid.duration}
                     </span>
                   </div>
 
                   <div className="mt-4 space-y-1.5">
-                    <h4 className="text-sm font-black text-[#190b35] line-clamp-1 group-hover:text-violet transition-colors">
+                    <h4 className="text-sm font-black text-[#190b35] line-clamp-1">
                       {vid.title}
                     </h4>
                     <p className="text-xs leading-5 text-[#3d3157]/70 line-clamp-2">
