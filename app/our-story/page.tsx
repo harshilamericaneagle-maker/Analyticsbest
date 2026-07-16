@@ -296,10 +296,26 @@ function InteractiveTimeline() {
 }
 
 // ── Main Page Content ──
+const NAV_OFFSET_PX = 80;
+
+function scrollToTabModule(anchor: HTMLElement | null) {
+  if (!anchor) return;
+  // Measure a non-sticky sentinel — sticky tab bars report their stuck
+  // viewport position via getBoundingClientRect, which cancels out scroll.
+  const targetY =
+    anchor.getBoundingClientRect().top + window.scrollY - NAV_OFFSET_PX;
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: "smooth",
+  });
+}
+
 function OurStoryPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const tabContainerRef = useRef<HTMLDivElement>(null);
+  const tabAnchorRef = useRef<HTMLDivElement>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const skipNextScrollEffectRef = useRef(false);
 
   const currentTabParam = searchParams.get("tab");
   const expectedTab: TabId =
@@ -315,28 +331,38 @@ function OurStoryPageContent() {
     setActiveTab(expectedTab);
   }
 
+  // Deep-link / browser back-forward: scroll to the tab module once the panel settles
   useEffect(() => {
-    if (currentTabParam && tabContainerRef.current) {
-      const timer = setTimeout(() => {
-        const element = tabContainerRef.current;
-        if (!element) return;
-        const rect = element.getBoundingClientRect();
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const targetY = rect.top + scrollTop - 80; // Offset by 80px for the sticky header
-        window.scrollTo({
-          top: targetY,
-          behavior: "smooth"
-        });
-      }, 450);
-      return () => clearTimeout(timer);
+    if (!currentTabParam) return;
+    if (skipNextScrollEffectRef.current) {
+      skipNextScrollEffectRef.current = false;
+      return;
     }
+    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = setTimeout(() => {
+      scrollToTabModule(tabAnchorRef.current);
+    }, 450);
+    return () => {
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    };
   }, [activeTab, currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
+    const isSameTab = tab === activeTab;
+    // Click handler owns scroll; prevent the URL-sync effect from also scrolling
+    skipNextScrollEffectRef.current = true;
     setActiveTab(tab);
     const params = new URLSearchParams(window.location.search);
     params.set("tab", tab);
     router.replace(`/our-story?${params.toString()}`, { scroll: false });
+
+    // Always scroll to the selected module (same-tab clicks re-center too).
+    // Wait for AnimatePresence exit/enter when switching panels.
+    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = setTimeout(() => {
+      scrollToTabModule(tabAnchorRef.current);
+      skipNextScrollEffectRef.current = false;
+    }, isSameTab ? 0 : 450);
   };
 
   return (
@@ -368,8 +394,11 @@ function OurStoryPageContent() {
         </div>
       </section>
 
+      {/* Non-sticky sentinel so scroll targets the module's document position */}
+      <div ref={tabAnchorRef} className="h-0 w-full scroll-mt-20" aria-hidden="true" />
+
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
+      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
           <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
             {TABS.map((tab) => {
