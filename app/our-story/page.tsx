@@ -98,10 +98,8 @@ function LeaderCard({ leader }: { leader: Leader }) {
 
   return (
     <div
-      className="w-full h-[420px] perspective-1000 cursor-pointer select-none"
+      className="w-full h-[390px] perspective-1000 cursor-pointer select-none transition-all duration-300 hover:scale-[1.02]"
       onClick={() => setIsFlipped(!isFlipped)}
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
     >
       <div
         className={twMerge(
@@ -114,20 +112,20 @@ function LeaderCard({ leader }: { leader: Leader }) {
           {/* Card Shine Overlay */}
           <div className="absolute inset-0 bg-gradient-to-tr from-violet/[0.02] to-plasma/[0.02] pointer-events-none" />
           
-          <div className="relative w-full aspect-square max-h-[190px] overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted shadow-inner flex-shrink-0">
+          <div className="relative w-36 h-36 overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted shadow-inner flex-shrink-0 mt-2">
             <Image
               src={leader.avatar}
               alt={leader.name}
               fill
-              sizes="200px"
-              className="object-cover transition-transform duration-500 hover:scale-105"
+              sizes="144px"
+              className="object-cover"
               unoptimized
             />
           </div>
           
           <div className="mt-4 flex-grow flex flex-col justify-center text-center">
-            <h4 className="text-lg font-black text-[#190b35]">{leader.name}</h4>
-            <p className="text-xs text-violet font-black uppercase tracking-wider mt-1">{leader.role}</p>
+            <h4 className="text-lg font-black text-[#190b35] leading-tight">{leader.name}</h4>
+            <p className="text-xs text-violet font-black uppercase tracking-wider mt-1.5">{leader.role}</p>
           </div>
           
           <div className="mt-2 text-[10px] font-black uppercase tracking-widest text-[#3d3157]/40 flex items-center gap-1.5 shrink-0">
