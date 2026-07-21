@@ -58,14 +58,6 @@ export function AnimatedHero() {
           <p className="mt-4 max-w-6xl text-pretty text-lg font-bold text-violet-300">
             Built on Experience. Ready to Scale.
           </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-3">
-            <HeroButton href="/products" variant="solid">
-              Explore Products
-            </HeroButton>
-            <HeroButton href="/contact" variant="glass">
-              Let&apos;s Connect
-            </HeroButton>
-          </div>
         </HeroEntrance>
       </div>
       <SectionWave tone="band-pink" height="h-32 sm:h-40 lg:h-44" className="z-[6]" />

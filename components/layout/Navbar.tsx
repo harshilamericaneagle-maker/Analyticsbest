@@ -10,7 +10,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { navigation } from "@/data/navigation";
 
-type MenuKey = "whoWeAre" | null;
+type MenuKey = "whoWeAre" | "exploreProducts" | null;
 
 type MenuPosition = { top: number; right: number };
 
@@ -27,6 +27,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isProductsActive = pathname.startsWith("/products");
   const isOurStoryActive = pathname.startsWith("/our-story") || pathname.startsWith("/who-we-are") || pathname.startsWith("/about");
   const isContactActive = pathname.startsWith("/contact");
 
@@ -45,7 +46,19 @@ export function Navbar() {
             <BrandLogo size={50} showLabel />
           </Link>
 
-          <div className="hidden items-center gap-1 overflow-visible lg:flex">
+          <div className="hidden items-center gap-1.5 overflow-visible lg:flex">
+            <NavDropdown
+              label="Explore Products"
+              href="/products"
+              menuKey="exploreProducts"
+              activeMenu={activeMenu}
+              setActiveMenu={setActiveMenu}
+              items={navigation.products}
+              ctaHref="/products"
+              ctaText="All products"
+              isActive={isProductsActive}
+              highlighted={true}
+            />
             <NavDropdown
               label="Who We Are"
               href="/our-story"
@@ -93,7 +106,8 @@ function NavDropdown({
   items,
   ctaHref,
   ctaText,
-  isActive
+  isActive,
+  highlighted = false
 }: {
   label: string;
   href: string;
@@ -104,6 +118,7 @@ function NavDropdown({
   ctaHref: string;
   ctaText: string;
   isActive: boolean;
+  highlighted?: boolean;
 }) {
   const anchorRef = useRef<HTMLDivElement>(null);
   const [menuPos, setMenuPos] = useState<MenuPosition | null>(null);
@@ -142,10 +157,14 @@ function NavDropdown({
     <div ref={anchorRef} className="relative" onMouseEnter={openMenu} onMouseLeave={close}>
       <Link
         href={href}
-        className={`nav-link focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-bold transition ${
-          isActive
-            ? "nav-link-active text-violet"
-            : "text-[#190b35]/75 hover:bg-violet/8 hover:text-[#190b35]"
+        className={`focus-ring inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
+          highlighted
+            ? isActive
+              ? "text-white bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_4px_12px_rgba(155,92,255,0.25)]"
+              : "text-violet bg-violet/8 border border-violet/14 hover:bg-violet/12 hover:text-violet"
+            : isActive
+              ? "nav-link-active text-violet"
+              : "text-[#190b35]/75 hover:bg-violet/8 hover:text-[#190b35]"
         }`}
       >
         {label}

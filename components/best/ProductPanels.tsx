@@ -50,7 +50,7 @@ const panels = [
   },
   {
     title: "Comprehensive Point of Sale Solutions",
-    description: "POS solutions for cannabis, retail, MSB's and Currency Transaction Reporting.",
+    description: "POS solutions for retail, MSB's and Currency Transaction Reporting.",
     href: "/products?tab=reporting",
     accent: "from-brand-700 via-violet to-plasma",
     visual: "reporting" as const,

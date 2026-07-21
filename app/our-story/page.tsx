@@ -179,8 +179,8 @@ function InteractiveTimeline() {
 
   const journeyMilestones = [
     {
-      year: "1992",
-      title: "LAUNCHED IN 1992",
+      year: "1982",
+      title: "LAUNCHED IN 1982",
       copy: "building personal computers for commercial customers.",
       color: "#3b82f6", // blue
       icon: (
@@ -718,12 +718,12 @@ function OurStoryPageContent() {
                         />
                       </div>
                       <div className="mt-5 text-center sm:text-left">
-                        <h3 className="text-2xl font-black">Bob Frimet</h3>
-                        <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">Founder & Financial Technology Leader</p>
+                        <h3 className="text-2xl font-black">Bob Frimet, CAMS</h3>
+                        <p className="text-xs font-black uppercase tracking-[0.16em] text-violet mt-1">CEO</p>
                         
                         <div className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
                           <span className="rounded-full bg-violet/8 border border-violet/14 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-violet">
-                            Money Services Business Expert
+                            35+ Years in Financial Services
                           </span>
                         </div>
                       </div>
@@ -742,7 +742,6 @@ function OurStoryPageContent() {
                       <h2 className="heading-section mt-2 leading-tight">
                         Leadership Built on Experience, Innovation, and Compliance
                       </h2>
-                      <h3 className="text-lg font-black text-violet mt-3">Founder and Financial Technology Leader</h3>
                       
                       <div className="mt-6 space-y-5 text-body text-base leading-7 text-[#3d3157]/80">
                         <p>

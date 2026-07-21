@@ -46,7 +46,7 @@ export const productSections: ProductSection[] = [
     eyebrow: "POS Platforms",
     title: "Compliance-ready reporting and operational intelligence.",
     description:
-      "Connect in-store activity to dashboards, CTR workflows, reconciliation views, and exception queues for cannabis, C-stores, and regulated operators.",
+      "Connect in-store activity to dashboards, CTR workflows, reconciliation views, and exception queues for retail, C-stores, and regulated operators.",
     href: "/products?tab=reporting",
     cta: "Explore POS Platforms",
     scene: "pos"

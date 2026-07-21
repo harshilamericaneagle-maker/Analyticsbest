@@ -1018,16 +1018,16 @@ function ProductsPageContent() {
                       </p>
                     </div>
 
-                    {/* Cannabis Retail POS Support */}
+                    {/* Retail POS Support */}
                     <div className="rounded-[1.5rem] border border-violet/14 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(99,102,241,0.12)] hover:border-indigo-400/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600">
                           <Layers className="h-5 w-5" />
                         </span>
-                        <h3 className="text-lg font-black text-[#190b35]">Cannabis Retail POS Support</h3>
+                        <h3 className="text-lg font-black text-[#190b35]">Retail POS Support</h3>
                       </div>
                       <p className="mt-4 text-xs leading-6 text-[#3d3157]/70">
-                        Robust frameworks for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep dispensaries compliant at the checkout line.
+                        Robust frameworks for cash-reconciliation, state compliance pipelines, and customized POS endpoint integrations. Optimized to keep retailers compliant at the checkout line.
                       </p>
                     </div>
 
