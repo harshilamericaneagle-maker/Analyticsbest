@@ -32,45 +32,142 @@ type Leader = {
   role: string;
   avatar: string;
   description: string;
+  bullets: string[];
 };
 
 const leaders: Leader[] = [
   {
     initials: "JW",
-    name: "John W.",
+    name: "John Wong",
     role: "Director of Operations",
     avatar: "/images/best/avatar-john.png",
-    description: "Programs & Operations"
-  },
-  {
-    initials: "LA",
-    name: "Lou A.",
-    role: "Treasury Consultant",
-    avatar: "/images/best/avatar-lou.png",
-    description: "Banking & Treasury"
+    description: "Programs & Operations",
+    bullets: [
+      "Product & Operations Executive with 11 years experience",
+      "Expert in Product Strategy, Payments & Digital Transformation",
+      "Specialist in Payment Processing, Operations & Customer Success",
+      "MBA from Northwestern Kellogg | Cornell Engineering Graduate"
+    ]
   },
   {
     initials: "SR",
-    name: "Shreya R.",
-    role: "Product Manager",
+    name: "Shreya Raval",
+    role: "Senior Project Manager",
     avatar: "/images/best/avatar-shreya.png",
-    description: "Product & Delivery"
+    description: "Product & Delivery",
+    bullets: [
+      "Senior Project Manager with 10+ Years in Payment Technology",
+      "Payment Network & API Integrations Specialization",
+      "Expert in Prepaid Card Programs and Payment Processing",
+      "Drives Cross-Functional Teams from Design to Production",
+      "Specialist in Quality Assurance, Testing & Regulatory Coordination"
+    ]
   },
   {
     initials: "JK",
-    name: "Joel K.",
-    role: "CISO/CTO, Interim CCO",
+    name: "Joel Kosloski, CAMS",
+    role: "Compliance Advisor",
     avatar: "/images/best/avatar-joel.png",
-    description: "Security & Technology"
+    description: "Security & Technology",
+    bullets: [
+      "Technology Executive with 25+ Years in Global Financial Services",
+      "Former CIO, CTO & CISO for Leading Payments and Digital Asset Firms",
+      "Expert in Cybersecurity, Governance & Enterprise Risk",
+      "Specialist in Cloud, AI, Platform Modernization & Compliance"
+    ]
   },
   {
     initials: "LH",
-    name: "Luzelena H.",
-    role: "Business Development Officer",
+    name: "Luzelena Hinacapie",
+    role: "Business Development Lead",
     avatar: "/images/best/avatar-luzelena.png",
-    description: "Business Development"
+    description: "Business Development",
+    bullets: [
+      "30+ Years of Executive Leadership in FinTech",
+      "Customer Acquisition & Retention",
+      "Business Development Leader",
+      "International FinTech with Emphasis in Latin America",
+      "Relationship-Driven Executive"
+    ]
   }
 ];
+
+// ── Leader Card Flip Component ──
+function LeaderCard({ leader }: { leader: Leader }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  return (
+    <div
+      className="w-full h-[420px] perspective-1000 cursor-pointer select-none"
+      onClick={() => setIsFlipped(!isFlipped)}
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
+    >
+      <div
+        className={twMerge(
+          "relative w-full h-full duration-700 preserve-3d transition-transform",
+          isFlipped ? "rotate-y-180" : ""
+        )}
+      >
+        {/* Front Side */}
+        <div className="absolute inset-0 w-full h-full backface-hidden rounded-[2rem] border border-violet/12 bg-white/70 p-6 shadow-[0_8px_30px_rgb(124,58,237,0.02)] backdrop-blur-sm flex flex-col items-center justify-between overflow-hidden">
+          {/* Card Shine Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-violet/[0.02] to-plasma/[0.02] pointer-events-none" />
+          
+          <div className="relative w-full aspect-square max-h-[190px] overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted shadow-inner flex-shrink-0">
+            <Image
+              src={leader.avatar}
+              alt={leader.name}
+              fill
+              sizes="200px"
+              className="object-cover transition-transform duration-500 hover:scale-105"
+              unoptimized
+            />
+          </div>
+          
+          <div className="mt-4 flex-grow flex flex-col justify-center text-center">
+            <h4 className="text-lg font-black text-[#190b35]">{leader.name}</h4>
+            <p className="text-xs text-violet font-black uppercase tracking-wider mt-1">{leader.role}</p>
+          </div>
+          
+          <div className="mt-2 text-[10px] font-black uppercase tracking-widest text-[#3d3157]/40 flex items-center gap-1.5 shrink-0">
+            <span>Tap for Info</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-violet animate-pulse" />
+          </div>
+        </div>
+
+        {/* Back Side */}
+        <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-[2rem] border border-violet/20 bg-gradient-to-br from-[#190b35] to-[#2c1555] p-6 shadow-2xl flex flex-col justify-between overflow-hidden text-white text-left">
+          {/* Decorative glowing background elements */}
+          <div className="absolute -top-10 -right-10 w-28 h-28 bg-plasma/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-violet/10 rounded-full blur-xl pointer-events-none" />
+          
+          <div className="flex flex-col h-full justify-between">
+            <div className="shrink-0 pb-3 border-b border-white/10">
+              <h4 className="text-base font-black text-white">{leader.name}</h4>
+              <p className="text-[11px] text-plasma font-semibold mt-0.5 uppercase tracking-wider">{leader.role}</p>
+            </div>
+            
+            <div className="flex-grow flex items-center py-2 overflow-y-auto scrollbar-none">
+              <ul className="space-y-2 text-[11px] text-white/90 leading-relaxed font-semibold">
+                {leader.bullets.map((bullet, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-plasma shrink-0 mt-1">✦</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="text-[10px] font-black uppercase tracking-widest text-white/30 text-center shrink-0 pt-2 border-t border-white/5">
+              Tap to Flip back
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // ── Timeline Scroll Component ──
 function InteractiveTimeline() {
@@ -755,27 +852,9 @@ function OurStoryPageContent() {
                   </p>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 max-w-6xl mx-auto">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
                   {leaders.map((leader) => (
-                    <div
-                      key={leader.name}
-                      className="relative group rounded-[2rem] border border-violet/12 bg-white/60 p-8 shadow-[0_8px_30px_rgb(124,58,237,0.02)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:bg-white hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(124,58,237,0.06)] flex flex-col items-center text-center"
-                    >
-                      <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-violet/14 bg-soft-muted text-violet overflow-hidden shadow-inner">
-                        <Image
-                          src={leader.avatar}
-                          alt={leader.name}
-                          fill
-                          sizes="96px"
-                          className="object-cover"
-                          unoptimized
-                        />
-                      </div>
-                      <div className="mt-5">
-                        <h4 className="text-lg font-black">{leader.name}</h4>
-                        <p className="text-xs text-violet font-semibold mt-0.5">{leader.role}</p>
-                      </div>
-                    </div>
+                    <LeaderCard key={leader.name} leader={leader} />
                   ))}
                 </div>
               </div>
