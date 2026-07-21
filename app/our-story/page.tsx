@@ -112,13 +112,13 @@ function LeaderCard({ leader }: { leader: Leader }) {
           {/* Card Shine Overlay */}
           <div className="absolute inset-0 bg-gradient-to-tr from-violet/[0.02] to-plasma/[0.02] pointer-events-none" />
           
-          <div className="relative w-36 h-36 overflow-hidden rounded-2xl border border-violet/14 bg-soft-muted shadow-inner flex-shrink-0 mt-2">
+          <div className="relative w-36 h-36 overflow-hidden rounded-full border-2 border-violet/14 bg-transparent flex-shrink-0 mt-2 shadow-sm">
             <Image
               src={leader.avatar}
               alt={leader.name}
               fill
               sizes="144px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 hover:scale-105"
               unoptimized
             />
           </div>
