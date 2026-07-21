@@ -457,31 +457,34 @@ export default function InsightsPage() {
                 </span>
                 <h3 className="mt-2.5 text-2xl font-black text-[#190b35]">Latest Video Insights</h3>
               </div>
-              <button
-                type="button"
-                disabled
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-violet/60 cursor-not-allowed"
-              >
-                Coming Soon
-              </button>
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {videos.map((vid) => (
                 <div
                   key={vid.id}
-                  className="group rounded-2xl border border-violet/12 bg-white/60 p-4 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:-translate-y-0.5 hover:bg-white"
+                  onClick={() => setActiveVideoUrl(vid.videoUrl)}
+                  className="group rounded-2xl border border-violet/12 bg-white/60 p-4 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:-translate-y-0.5 hover:bg-white cursor-pointer"
                 >
-                  {/* Coming Soon banner */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-violet/8 bg-[#190b35]/20">
-                    <ComingSoonBanner size="sm" />
-                    <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-black text-white">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-violet/8 bg-[#190b35]/10">
+                    <img
+                      src={vid.thumbnail}
+                      alt={vid.title}
+                      className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-violet/90 text-white shadow-lg backdrop-blur-sm transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                        <Video className="h-5 w-5 fill-white text-white" />
+                      </span>
+                    </div>
+                    <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-black text-white z-10">
                       {vid.duration}
                     </span>
                   </div>
 
                   <div className="mt-4 space-y-1.5">
-                    <h4 className="text-sm font-black text-[#190b35] line-clamp-1">
+                    <h4 className="text-sm font-black text-[#190b35] line-clamp-1 group-hover:text-violet transition-colors">
                       {vid.title}
                     </h4>
                     <p className="text-xs leading-5 text-[#3d3157]/70 line-clamp-2">
@@ -913,6 +916,46 @@ export default function InsightsPage() {
               <div className="border-t border-white/10 p-6 bg-slate-950 text-center">
                 <p className="text-[10px] text-white/40">BEST Financial Technologies CMS (Interactive Demo Panel)</p>
               </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Video Lightbox Modal */}
+      <AnimatePresence>
+        {activeVideoUrl && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[500] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          >
+            {/* Backdrop Click Close */}
+            <div className="absolute inset-0" onClick={() => setActiveVideoUrl(null)} />
+            
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", duration: 0.5 }}
+              className="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden bg-black border border-white/10 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveVideoUrl(null)}
+                className="absolute right-4 top-4 z-[510] flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white border border-white/10 hover:bg-black/80 hover:scale-105 active:scale-95 transition-all"
+                aria-label="Close video"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              
+              <iframe
+                src={`${activeVideoUrl}?autoplay=1`}
+                title="Video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
             </motion.div>
           </motion.div>
         )}

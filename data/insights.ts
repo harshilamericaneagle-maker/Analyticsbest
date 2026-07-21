@@ -114,28 +114,20 @@ export const initialArticles: Article[] = [
 
 export const initialVideos: Video[] = [
   {
-    id: "vid-1",
-    title: "BEST Custom Card Platform Demonstration",
-    duration: "4:15",
-    description: "A walkthrough of our custom card issuance API, displaying real-time funding and spending control configuration.",
-    thumbnail: "/images/hero-slides/custom-card-programs.png",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    id: "vid-dubhub",
+    title: "DubHub E-Wallet Solution",
+    duration: "2:07",
+    description: "An overview of the DubHub white-label digital e-wallet system, featuring same-day bank transfers and client-controlled payment flows.",
+    thumbnail: "https://img.youtube.com/vi/Oe5tlFTWRuk/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/embed/Oe5tlFTWRuk"
   },
   {
-    id: "vid-2",
-    title: "DubHub E-Wallet Customer Experience Tour",
-    duration: "3:40",
-    description: "See how players link accounts, request virtual cards, and receive same-day push payouts in their mobile wallets.",
-    thumbnail: "/images/hero-slides/dubhub-wallet.png",
-    videoUrl: "https://www.youtube.com/embed/9XASFA2Q9L0"
-  },
-  {
-    id: "vid-3",
-    title: "Building Compliant Gaming Payment Networks",
-    duration: "8:50",
-    description: "CTO Joel Kosloski discusses CAMS-designed compliance guardrails, KYC matching, and database verification.",
-    thumbnail: "/images/hero-slides/pos-reporting-slide.png",
-    videoUrl: "https://www.youtube.com/embed/2g811Eo7K8U"
+    id: "vid-best",
+    title: "BEST Financial Technologies",
+    duration: "1:51",
+    description: "A comprehensive showcase of the BEST payment ecosystem, transaction ledgering, compliance controls, and custom card APIs.",
+    thumbnail: "https://img.youtube.com/vi/jFx0xOMdeSg/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/embed/jFx0xOMdeSg"
   }
 ];
 
