@@ -259,17 +259,10 @@ const categoryDescriptions: Record<string, string> = {
 function scrollToTabModule(anchor: HTMLElement | null) {
   if (!anchor) return;
   
-  // Native scrollIntoView works reliably on mobile touch browsers with scroll-margin-top
-  try {
-    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch {
-    // Fallback
-  }
-
   const rect = anchor.getBoundingClientRect();
-  const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   const navOffset = typeof window !== "undefined" && window.innerWidth < 768 ? 72 : 80;
-  const targetY = Math.max(0, rect.top + scrollTop - navOffset);
+  const targetY = Math.max(0, rect.top + currentScrollY - navOffset);
 
   window.scrollTo({
     top: targetY,
@@ -277,19 +270,11 @@ function scrollToTabModule(anchor: HTMLElement | null) {
   });
 
   requestAnimationFrame(() => {
-    try {
-      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   });
 
   setTimeout(() => {
-    try {
-      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   }, 100);
 }
 

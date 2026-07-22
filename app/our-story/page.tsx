@@ -393,17 +393,10 @@ function InteractiveTimeline() {
 function scrollToTabModule(anchor: HTMLElement | null) {
   if (!anchor) return;
   
-  // Native scrollIntoView works reliably on mobile touch browsers with scroll-margin-top
-  try {
-    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch {
-    // Fallback
-  }
-
   const rect = anchor.getBoundingClientRect();
-  const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   const navOffset = typeof window !== "undefined" && window.innerWidth < 768 ? 72 : 80;
-  const targetY = Math.max(0, rect.top + scrollTop - navOffset);
+  const targetY = Math.max(0, rect.top + currentScrollY - navOffset);
 
   window.scrollTo({
     top: targetY,
@@ -411,19 +404,11 @@ function scrollToTabModule(anchor: HTMLElement | null) {
   });
 
   requestAnimationFrame(() => {
-    try {
-      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   });
 
   setTimeout(() => {
-    try {
-      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   }, 100);
 }
 
@@ -550,15 +535,13 @@ function OurStoryPageContent() {
       </div>
 
       {/* ── Animated Tab Content Panel ── */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, filter: "blur(12px)", y: 12 }}
-          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          exit={{ opacity: 0, filter: "blur(12px)", y: -12 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="relative text-[#190b35]"
-        >
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
+        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="relative text-[#190b35]"
+      >
           {/* ========================================================= */}
           {/* TAB CONTENT: OUR STORY */}
           {/* ========================================================= */}
@@ -921,7 +904,6 @@ function OurStoryPageContent() {
             </div>
           )}
         </motion.div>
-      </AnimatePresence>
     </>
   );
 }
