@@ -256,15 +256,45 @@ const categoryDescriptions: Record<string, string> = {
   liquor: "Enforce compliance standards by restricting purchases of age-restricted goods. Implement instant merchant code locks."
 };
 
-const NAV_OFFSET_PX = 80;
+function getElementAbsoluteTop(element: HTMLElement | null): number {
+  if (!element) return 0;
+  let top = 0;
+  let current: HTMLElement | null = element;
+  while (current && !isNaN(current.offsetTop)) {
+    top += current.offsetTop;
+    current = current.offsetParent as HTMLElement | null;
+  }
+  return top;
+}
 
 function scrollToTabModule(anchor: HTMLElement | null) {
   if (!anchor) return;
-  const targetY = anchor.getBoundingClientRect().top + window.scrollY - NAV_OFFSET_PX;
+  const navOffset = typeof window !== "undefined" && window.innerWidth < 768 ? 64 : 80;
+  const absTop = getElementAbsoluteTop(anchor);
+  const targetY = Math.max(0, absTop - navOffset);
+
+  // Perform smooth scroll immediately
   window.scrollTo({
-    top: Math.max(0, targetY),
+    top: targetY,
     behavior: "smooth"
   });
+
+  // Re-anchor after layout frame updates
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: targetY,
+        behavior: "smooth"
+      });
+    });
+  });
+
+  setTimeout(() => {
+    window.scrollTo({
+      top: targetY,
+      behavior: "smooth"
+    });
+  }, 120);
 }
 
 // ── Main Content Component ──
