@@ -441,7 +441,7 @@ export default function InsightsPage() {
                     href={featuredSolution.link}
                     className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-violet to-aqua px-6 text-xs font-black uppercase tracking-wider text-white shadow-lg hover:brightness-110 active:scale-95 transition-all"
                   >
-                    Let&apos;s Explore <ArrowRight className="h-4 w-4 ml-1.5" />
+                    Configure Now <ArrowRight className="h-4 w-4 ml-1.5" />
                   </Link>
                 </div>
               </div>
