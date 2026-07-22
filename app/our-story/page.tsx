@@ -765,7 +765,7 @@ function OurStoryPageContent() {
                       <p className="text-base font-semibold italic text-violet leading-8 text-balance">
                         &ldquo;Compliance-minded architecture is not a constraint on growth. It is the foundation that enables Money Services Businesses to scale sustainably and maintain a true Culture of Compliance.&rdquo;
                       </p>
-                      <p className="mt-4 text-xs font-black uppercase tracking-wider text-[#190b35]">— Bob Frimet, Founder</p>
+                      <p className="mt-4 text-xs font-black uppercase tracking-wider text-[#190b35]">— Bob Frimet, CEO</p>
                     </div>
                   </motion.div>
 

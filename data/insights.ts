@@ -56,17 +56,6 @@ export const initialArticles: Article[] = [
     author: "John W."
   },
   {
-    slug: "pci-dss-compliance-checklist",
-    category: "Compliance",
-    title: "Complying with the Updated PCI DSS 4.0 Requirements",
-    excerpt: "A comprehensive checklist for fintech operators to meet the stricter monitoring, logging, and security validation rules in PCI DSS v4.0.",
-    content: "The payment industry is undergoing a major transition to PCI DSS v4.0. The updated standard replaces version 3.2.1 and introduces stricter controls to address evolving security threats. Fintech operators must adapt quickly to maintain compliance and avoid costly penalties.\n\nKey updates in PCI DSS 4.0 focus on dynamic security assessments, continuous monitoring, and robust access controls. Multifactor authentication (MFA) is now required for all access to cardholder data environments, and automated log analysis must be implemented to flag suspicious activities instantly. Furthermore, businesses must perform regular penetration testing and vulnerability scans to safeguard data pipelines.\n\nMaintaining these standards manually is a daunting challenge. By integrating hosted payment pages and tokens from compliant gateways, platforms can reduce their compliance scope significantly. BEST is dedicated to keeping its systems fully compliant with PCI DSS v4.0, protecting our partners and their users.",
-    date: "June 05, 2026",
-    readingTime: "8 min read",
-    image: "/images/best/products-card.jpeg",
-    author: "Joel K."
-  },
-  {
     slug: "donation-conversion-trust-flows",
     category: "Company Updates",
     title: "Optimizing Donation Checkout Conversion: A Trusted Flow Approach",
@@ -98,17 +87,6 @@ export const initialArticles: Article[] = [
     readingTime: "3 min read",
     image: "/images/fintech-hero-bg.png",
     author: "harshil.americaneagle@gmail.com"
-  },
-  {
-    slug: "reducing-fraud-3d-secure-2",
-    category: "Compliance",
-    title: "Reducing Card-Not-Present Fraud with 3D Secure 2.2",
-    excerpt: "How the latest 3DS protocols balance frictionless user checkout experiences with state-of-the-art fraud liability shifts.",
-    content: "Card-Not-Present (CNP) fraud remains a primary concern for e-commerce platforms. 3D Secure (3DS) has long been the standard protocol to authenticate cardholders, but early versions introduced significant checkout friction.\n\nWith the release of 3DS 2.2, merchants can authenticate transactions in the background using data sharing, avoiding friction for low-risk purchases. This 'frictionless flow' uses device biometrics, IP validation, and purchase history data to verify the cardholder silently. When a transaction is deemed high-risk, a quick challenge (like a fingerprint scan or SMS code) is triggered.\n\nMost importantly, successful 3DS authentication shifts fraud liability from the merchant to the card issuer. Integrating 3DS 2.2 into checkout platforms is a powerful way to reduce chargebacks. BEST integrates advanced 3DS authentication into all hosted checkout solutions to secure transactions.",
-    date: "May 08, 2026",
-    readingTime: "5 min read",
-    image: "/images/best/contact-card.jpeg",
-    author: "Joel K."
   }
 ];
 
@@ -128,6 +106,14 @@ export const initialVideos: Video[] = [
     description: "A comprehensive showcase of the BEST payment ecosystem, transaction ledgering, compliance controls, and custom card APIs.",
     thumbnail: "https://img.youtube.com/vi/jFx0xOMdeSg/maxresdefault.jpg",
     videoUrl: "https://www.youtube.com/embed/jFx0xOMdeSg"
+  },
+  {
+    id: "vid-zcHpiqKaZxc",
+    title: "BEST Financial Technology Platform Overview",
+    duration: "2:15",
+    description: "Discover how BEST Financial Technologies builds end-to-end card programs, digital wallets, POS systems, and compliant payment solutions.",
+    thumbnail: "https://img.youtube.com/vi/zcHpiqKaZxc/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/embed/zcHpiqKaZxc"
   }
 ];
 
