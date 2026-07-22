@@ -256,12 +256,25 @@ const categoryDescriptions: Record<string, string> = {
   liquor: "Enforce compliance standards by restricting purchases of age-restricted goods. Implement instant merchant code locks."
 };
 
+const NAV_OFFSET_PX = 80;
+
+function scrollToTabModule(anchor: HTMLElement | null) {
+  if (!anchor) return;
+  const targetY = anchor.getBoundingClientRect().top + window.scrollY - NAV_OFFSET_PX;
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: "smooth"
+  });
+}
+
 // ── Main Content Component ──
 function ProductsPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
   const tabContainerRef = useRef<HTMLDivElement>(null);
+  const tabAnchorRef = useRef<HTMLDivElement>(null);
+  const skipNextScrollEffectRef = useRef(false);
 
   // Determine initial active tab
   const getInitialTab = (): TabId => {
@@ -323,23 +336,19 @@ function ProductsPageContent() {
   }, [zoomedImage]);
 
   useEffect(() => {
-    if (currentTabParam && tabContainerRef.current) {
-      const timer = setTimeout(() => {
-        const element = tabContainerRef.current;
-        if (!element) return;
-        const rect = element.getBoundingClientRect();
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const targetY = rect.top + scrollTop - 80; // Offset by 80px for the sticky header
-        window.scrollTo({
-          top: targetY,
-          behavior: "smooth"
-        });
-      }, 450);
-      return () => clearTimeout(timer);
+    if (!currentTabParam) return;
+    if (skipNextScrollEffectRef.current) {
+      skipNextScrollEffectRef.current = false;
+      return;
     }
+    const timer = setTimeout(() => {
+      scrollToTabModule(tabAnchorRef.current);
+    }, 300);
+    return () => clearTimeout(timer);
   }, [activeTab, currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
+    skipNextScrollEffectRef.current = true;
     // Instantly update state for 0ms lag UI feedback
     setActiveTab(tab);
 
@@ -347,6 +356,9 @@ function ProductsPageContent() {
     const params = new URLSearchParams(window.location.search);
     params.set("tab", tab);
     router.replace(`/products?${params.toString()}`, { scroll: false });
+
+    // Instantly scroll smoothly to the non-sticky sentinel anchor at top of product module
+    scrollToTabModule(tabAnchorRef.current);
   };
 
   // State for Cards Tab MCC widget
@@ -414,6 +426,9 @@ function ProductsPageContent() {
   return (
     <>
       <ProductsPageHero />
+
+      {/* Non-sticky sentinel so scroll targets the module's document position */}
+      <div ref={tabAnchorRef} className="h-0 w-full scroll-mt-20" aria-hidden="true" />
 
       {/* ── Sticky Tab Switched Navigation ── */}
       <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">

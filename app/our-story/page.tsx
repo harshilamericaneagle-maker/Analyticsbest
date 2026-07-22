@@ -443,7 +443,6 @@ function OurStoryPageContent() {
   }, [activeTab, currentTabParam]);
 
   const handleTabChange = (tab: TabId) => {
-    const isSameTab = tab === activeTab;
     // Click handler owns scroll; prevent the URL-sync effect from also scrolling
     skipNextScrollEffectRef.current = true;
     setActiveTab(tab);
@@ -451,13 +450,8 @@ function OurStoryPageContent() {
     params.set("tab", tab);
     router.replace(`/our-story?${params.toString()}`, { scroll: false });
 
-    // Always scroll to the selected module (same-tab clicks re-center too).
-    // Wait for AnimatePresence exit/enter when switching panels.
-    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
-    scrollTimerRef.current = setTimeout(() => {
-      scrollToTabModule(tabAnchorRef.current);
-      skipNextScrollEffectRef.current = false;
-    }, isSameTab ? 0 : 450);
+    // Instantly scroll smoothly to the tab module anchor
+    scrollToTabModule(tabAnchorRef.current);
   };
 
   return (
