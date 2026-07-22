@@ -494,9 +494,9 @@ function OurStoryPageContent() {
       <div ref={tabAnchorRef} className="h-0 w-full scroll-mt-20" aria-hidden="true" />
 
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
+      <div className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-3 sm:py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
-          <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-[#190b35]/[0.03] border border-violet/10 rounded-3xl sm:rounded-full w-full max-w-4xl mx-auto">
             {TABS.map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -506,7 +506,7 @@ function OurStoryPageContent() {
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
                   className={twMerge(
-                    "relative flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none whitespace-nowrap select-none",
+                    "relative flex flex-1 sm:flex-initial items-center justify-center gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none select-none text-center min-w-fit",
                     isActive 
                       ? "text-white" 
                       : "text-[#3d3157]/65 hover:text-violet hover:bg-violet/[0.04]"
