@@ -230,7 +230,7 @@ function ProgressTrack({
 
 function MobileYearStrip({ activeIndex, onSelect }: { activeIndex: number; onSelect: (i: number) => void }) {
   return (
-    <div className="sticky top-[4.5rem] z-20 w-full max-w-full mb-8 overflow-x-auto pb-2 lg:hidden scrollbar-none">
+    <div className="sticky top-[4.5rem] z-20 -mx-5 mb-8 overflow-x-auto px-5 pb-2 lg:hidden">
       <div className="flex min-w-max gap-2 rounded-2xl border border-white/10 bg-[#0a1228]/90 p-2 backdrop-blur-xl">
         {journey.map((item, index) => {
           const isActive = index === activeIndex;

@@ -416,9 +416,9 @@ function ProductsPageContent() {
       <ProductsPageHero />
 
       {/* ── Sticky Tab Switched Navigation ── */}
-      <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/80 backdrop-blur-xl border-b border-violet/10 py-2 sm:py-3 shadow-sm shadow-violet/5 max-w-full overflow-hidden">
+      <div ref={tabContainerRef} className="sticky top-20 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-violet/10 py-4 shadow-sm shadow-violet/5">
         <div className="container-px mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-[#190b35]/[0.03] border border-violet/10 rounded-2xl max-w-full w-fit mx-auto">
+          <div className="flex overflow-x-auto gap-1.5 p-1 bg-[#190b35]/[0.03] border border-violet/10 rounded-full justify-start md:justify-center scrollbar-none w-fit mx-auto">
             {TABS.map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -428,7 +428,7 @@ function ProductsPageContent() {
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
                   className={twMerge(
-                    "relative flex items-center justify-center gap-1.5 sm:gap-2.5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none select-none whitespace-nowrap text-center shrink-0",
+                    "relative flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 outline-none whitespace-nowrap select-none",
                     isActive 
                       ? "text-white" 
                       : "text-[#3d3157]/65 hover:text-violet hover:bg-violet/[0.04]"
@@ -437,16 +437,16 @@ function ProductsPageContent() {
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_6px_20px_rgba(155,92,255,0.35)] pointer-events-none"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet via-[#ab7bfd] to-plasma shadow-[0_6px_20px_rgba(155,92,255,0.35)] pointer-events-none"
                       transition={{ type: "spring", stiffness: 350, damping: 28 }}
                     />
                   )}
                   <motion.span
                     animate={isActive ? { scale: [1, 1.15, 1], rotate: [0, -6, 6, 0] } : { scale: 1, rotate: 0 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="relative z-10 flex items-center justify-center shrink-0"
+                    className="relative z-10 flex items-center justify-center"
                   >
-                    <TabIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <TabIcon className="h-4 w-4" />
                   </motion.span>
                   <span className="relative z-10">{tab.label}</span>
                 </button>
