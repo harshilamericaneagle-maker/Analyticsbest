@@ -390,45 +390,41 @@ function InteractiveTimeline() {
   );
 }
 
-function getElementAbsoluteTop(element: HTMLElement | null): number {
-  if (!element) return 0;
-  let top = 0;
-  let current: HTMLElement | null = element;
-  while (current && !isNaN(current.offsetTop)) {
-    top += current.offsetTop;
-    current = current.offsetParent as HTMLElement | null;
-  }
-  return top;
-}
-
 function scrollToTabModule(anchor: HTMLElement | null) {
   if (!anchor) return;
-  const navOffset = typeof window !== "undefined" && window.innerWidth < 768 ? 64 : 80;
-  const absTop = getElementAbsoluteTop(anchor);
-  const targetY = Math.max(0, absTop - navOffset);
+  
+  // Native scrollIntoView works reliably on mobile touch browsers with scroll-margin-top
+  try {
+    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch {
+    // Fallback
+  }
 
-  // Perform smooth scroll immediately
+  const rect = anchor.getBoundingClientRect();
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  const navOffset = typeof window !== "undefined" && window.innerWidth < 768 ? 72 : 80;
+  const targetY = Math.max(0, rect.top + scrollTop - navOffset);
+
   window.scrollTo({
     top: targetY,
     behavior: "smooth"
   });
 
-  // Re-anchor after layout frame updates
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      window.scrollTo({
-        top: targetY,
-        behavior: "smooth"
-      });
-    });
+    try {
+      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
   });
 
   setTimeout(() => {
-    window.scrollTo({
-      top: targetY,
-      behavior: "smooth"
-    });
-  }, 120);
+    try {
+      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  }, 100);
 }
 
 function OurStoryPageContent() {
