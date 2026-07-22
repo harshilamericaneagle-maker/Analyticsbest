@@ -330,7 +330,7 @@ export default function InsightsPage() {
           )}
 
           {/* ── CATEGORY FILTERS ── */}
-          <div className="border-b border-[#190b35]/[0.08] pb-4 mb-10 overflow-x-auto flex gap-2 scrollbar-none">
+          <div className="border-b border-[#190b35]/[0.08] pb-4 mb-10 w-full max-w-full overflow-x-auto flex gap-2 scrollbar-none">
             {CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat;
               return (
