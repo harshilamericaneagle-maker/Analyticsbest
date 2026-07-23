@@ -467,11 +467,11 @@ export default function InsightsPage() {
                 >
                   <div>
                     {/* Thumbnail representation */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#f4f0ff]">
+                    <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#f4f0ff]">
                       <img
                         src={res.thumbnail}
                         alt={res.title}
-                        className="object-contain w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"
+                        className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                       <div 
