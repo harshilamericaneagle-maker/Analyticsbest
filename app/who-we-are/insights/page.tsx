@@ -4,12 +4,13 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { 
   Search, Video, ShieldAlert, ShieldCheck, ArrowRight, ChevronRight, Plus, Edit, Trash2, 
-  Settings, Send, Check, RotateCw, Calendar, Clock, User, Share2, ExternalLink, X
+  Settings, Send, Check, RotateCw, Calendar, Clock, User, Share2, ExternalLink, X,
+  Play, FileText, Presentation
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HeroEntrance } from "@/components/animations/HeroEntrance";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
-import { initialArticles, initialVideos, complianceSpotlight, solutionsRotation, Article, Video as VideoType } from "@/data/insights";
+import { initialArticles, initialVideos, complianceSpotlight, solutionsRotation, Article, Video as VideoType, featuredResources, Resource } from "@/data/insights";
 import { site } from "@/data/site";
 import { twMerge } from "tailwind-merge";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
@@ -448,6 +449,83 @@ export default function InsightsPage() {
             </div>
           )}
 
+          {/* ── FEATURED RESOURCES ── */}
+          <div className="mt-20">
+            <div className="mb-8">
+              <span className="rounded-full bg-violet/8 border border-violet/16 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-violet">
+                Featured Resources
+              </span>
+              <h3 className="mt-2.5 text-2xl font-black text-[#190b35]">Corporate Decks & Pitch Materials</h3>
+              <p className="text-xs text-[#3d3157]/60 mt-1">Download original slides, executive PDFs, or view the presentation video online.</p>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2">
+              {featuredResources.map((res) => (
+                <div
+                  key={res.id}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-violet/12 bg-white p-6 shadow-[0_8px_30px_rgba(124,58,237,0.01)] transition-all duration-300 hover:border-violet/24 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(124,58,237,0.04)]"
+                >
+                  <div>
+                    {/* Thumbnail representation */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#190b35]/10">
+                      <img
+                        src={res.thumbnail}
+                        alt={res.title}
+                        className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div 
+                        onClick={() => setActiveVideoUrl(res.videoUrl)}
+                        className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                      >
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-violet/90 text-white shadow-lg backdrop-blur-sm transform scale-90 group-hover:scale-100 transition-transform duration-300 hover:bg-violet hover:scale-110">
+                          <Play className="h-6 w-6 fill-white text-white ml-0.5" />
+                        </span>
+                      </div>
+                      <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
+                        Slide Deck
+                      </span>
+                    </div>
+
+                    {/* Content */}
+                    <div className="mt-5 space-y-2">
+                      <h4 className="text-base font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
+                        {res.title}
+                      </h4>
+                      <p className="text-xs leading-5 text-[#3d3157]/70">
+                        {res.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Actions / Downloads */}
+                  <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] grid grid-cols-3 gap-2">
+                    <button
+                      onClick={() => setActiveVideoUrl(res.videoUrl)}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-violet/5 hover:bg-violet/10 text-violet text-[10px] font-black uppercase tracking-wider transition-all"
+                    >
+                      <Play className="h-3 w-3 fill-violet text-violet" /> Watch Online
+                    </button>
+                    <a
+                      href={res.pdfUrl}
+                      download
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-violet/5 hover:bg-violet/10 text-violet text-[10px] font-black uppercase tracking-wider transition-all"
+                    >
+                      <FileText className="h-3 w-3" /> PDF Format
+                    </a>
+                    <a
+                      href={res.pptxUrl}
+                      download
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-violet/5 hover:bg-violet/10 text-violet text-[10px] font-black uppercase tracking-wider transition-all"
+                    >
+                      <Presentation className="h-3 w-3" /> PPTX Format
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* ── VIDEO LIBRARY ── */}
           <div className="mt-20">
             <div className="flex items-center justify-between mb-8">
@@ -571,40 +649,6 @@ export default function InsightsPage() {
 
         </div>
       </section>
-
-      {/* ── VIDEO LIGHTBOX MODAL ── */}
-      <AnimatePresence>
-        {activeVideoUrl && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[500] flex items-center justify-center bg-black/80 p-4"
-          >
-            <div className="absolute inset-0" onClick={() => setActiveVideoUrl(null)} />
-            <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
-              className="relative w-full max-w-4xl aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl"
-            >
-              <button
-                onClick={() => setActiveVideoUrl(null)}
-                className="absolute right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <iframe
-                src={activeVideoUrl}
-                title="Video Player"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* ── CMS INTERACTIVE DASHBOARD MODAL/DRAWER ── */}
       <AnimatePresence>
@@ -949,13 +993,22 @@ export default function InsightsPage() {
                 <X className="h-5 w-5" />
               </button>
               
-              <iframe
-                src={`${activeVideoUrl}?autoplay=1`}
-                title="Video player"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
+              {activeVideoUrl.endsWith(".mp4") ? (
+                <video
+                  src={activeVideoUrl}
+                  controls
+                  autoPlay
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <iframe
+                  src={`${activeVideoUrl}?autoplay=1`}
+                  title="Video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              )}
             </motion.div>
           </motion.div>
         )}
