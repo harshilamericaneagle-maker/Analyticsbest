@@ -17,6 +17,12 @@ import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium
 
 const CATEGORIES = [
   "All",
+  "Executive Insights",
+  "Innovation",
+  "Payments Strategy",
+  "Digital Transformation",
+  "Data Analytics",
+  "Security",
   "Industry News",
   "Payments",
   "Card Programs",
@@ -237,13 +243,12 @@ export default function InsightsPage() {
     });
   }, [articles, selectedCategory, searchQuery]);
 
-  // Featured article finder
+  // Featured article finder (only if explicitly set as featured)
   const featuredArticle = useMemo(() => {
-    const featured = articles.find((a) => a.featured);
-    return featured || articles[0];
+    return articles.find((a) => a.featured) || null;
   }, [articles]);
 
-  // Latest articles (excluding featured)
+  // Latest articles (includes all articles in list order under Latest Perspectives)
   const latestArticles = useMemo(() => {
     if (!featuredArticle) return filteredArticles;
     return filteredArticles.filter((a) => a.slug !== featuredArticle.slug);
@@ -296,37 +301,49 @@ export default function InsightsPage() {
           {featuredArticle && !searchQuery && selectedCategory === "All" && (
             <div className="mb-16">
               <h3 className="text-xs font-black uppercase tracking-[0.18em] text-[#3d3157]/60 mb-6">Featured Insight</h3>
-              <div className="group relative overflow-hidden rounded-[2.5rem] border border-violet/14 bg-white shadow-xl shadow-violet/4 grid lg:grid-cols-2 gap-8 p-6 sm:p-8">
-                {/* Coming Soon banner — title stays on the right */}
-                <div className="relative aspect-[16/10] lg:aspect-auto min-h-[220px] w-full overflow-hidden rounded-2xl border border-violet/10">
-                  <ComingSoonBanner size="lg" />
-                  <div className="absolute left-4 top-4 rounded-full bg-violet px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-white">
-                    {featuredArticle.category}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-col justify-between py-2">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4 text-xs text-[#3d3157]/60 font-semibold">
-                      <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {featuredArticle.date}</span>
-                      <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featuredArticle.readingTime}</span>
+              <Link href={`/who-we-are/insights/${featuredArticle.slug}`} className="block group">
+                <div className="relative overflow-hidden rounded-[2.5rem] border border-violet/14 bg-white shadow-xl shadow-violet/4 grid lg:grid-cols-2 gap-8 p-6 sm:p-8 transition-all duration-300 hover:border-violet/30 hover:shadow-2xl">
+                  {/* Image / Banner */}
+                  <div className="relative aspect-[16/10] lg:aspect-auto min-h-[220px] w-full overflow-hidden rounded-2xl border border-violet/10">
+                    {featuredArticle.image && (featuredArticle.pdfUrl || featuredArticle.image.includes("/images/best/")) ? (
+                      <img src={featuredArticle.image} alt={featuredArticle.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <ComingSoonBanner size="lg" />
+                    )}
+                    <div className="absolute left-4 top-4 rounded-full bg-violet px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-white z-10">
+                      {featuredArticle.category}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#190b35] leading-snug">
-                      {featuredArticle.title}
-                    </h2>
-                    <p className="text-sm leading-7 text-[#3d3157]/70 text-balance">
-                      {featuredArticle.excerpt}
-                    </p>
                   </div>
 
-                  <div className="mt-8">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-violet/20 bg-violet/8 px-4 py-2 text-xs font-black uppercase tracking-wider text-violet">
-                      Coming Soon
-                    </span>
+                  {/* Content */}
+                  <div className="flex flex-col justify-between py-2">
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4 text-xs text-[#3d3157]/60 font-semibold">
+                        <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {featuredArticle.date}</span>
+                        <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featuredArticle.readingTime}</span>
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
+                        {featuredArticle.title}
+                      </h2>
+                      <p className="text-sm leading-7 text-[#3d3157]/70 text-balance">
+                        {featuredArticle.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-8">
+                      {featuredArticle.pdfUrl || (featuredArticle.image && featuredArticle.image.includes("/images/best/")) ? (
+                        <span className="inline-flex items-center gap-2 rounded-full bg-violet px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow hover:bg-violet-600 transition">
+                          Read Article <ArrowRight className="h-4 w-4" />
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 rounded-full border border-violet/20 bg-violet/8 px-4 py-2 text-xs font-black uppercase tracking-wider text-violet">
+                          Coming Soon
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             </div>
           )}
 
@@ -373,42 +390,59 @@ export default function InsightsPage() {
               </div>
             ) : (
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {latestArticles.slice(0, visibleCount).map((article) => (
-                  <div
-                    key={article.slug}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-violet/12 bg-white p-5 shadow-[0_8px_30px_rgba(124,58,237,0.01)] transition-all duration-300 hover:border-violet/24 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(124,58,237,0.04)]"
-                  >
-                    <div>
-                      {/* Coming Soon banner */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-violet/8">
-                        <ComingSoonBanner size="sm" />
-                        <div className="absolute left-3 top-3 rounded-full bg-violet/90 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
-                          {article.category}
+                {latestArticles.slice(0, visibleCount).map((article) => {
+                  const isPublished = !!article.pdfUrl || (article.image && article.image.includes("/images/best/"));
+                  const CardWrapper = isPublished ? Link : "div";
+                  const wrapperProps = isPublished ? { href: `/who-we-are/insights/${article.slug}` } : {};
+
+                  return (
+                    <CardWrapper
+                      key={article.slug}
+                      {...(wrapperProps as any)}
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-violet/12 bg-white p-5 shadow-[0_8px_30px_rgba(124,58,237,0.01)] transition-all duration-300 hover:border-violet/24 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(124,58,237,0.04)]"
+                    >
+                      <div>
+                        {/* Image / Coming Soon banner */}
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-violet/8">
+                          {isPublished ? (
+                            <img src={article.image} alt={article.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <ComingSoonBanner size="sm" />
+                          )}
+                          <div className="absolute left-3 top-3 rounded-full bg-violet/90 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white z-10">
+                            {article.category}
+                          </div>
+                        </div>
+
+                        {/* Info & Meta */}
+                        <div className="mt-5 space-y-3">
+                          <div className="flex items-center gap-3 text-[10px] text-[#3d3157]/50 font-bold">
+                            <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {article.date}</span>
+                            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {article.readingTime}</span>
+                          </div>
+                          <h4 className="text-base font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
+                            {article.title}
+                          </h4>
+                          <p className="text-xs leading-5 text-[#3d3157]/70 line-clamp-3">
+                            {article.excerpt}
+                          </p>
                         </div>
                       </div>
 
-                      {/* Info & Meta */}
-                      <div className="mt-5 space-y-3">
-                        <div className="flex items-center gap-3 text-[10px] text-[#3d3157]/50 font-bold">
-                          <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {article.date}</span>
-                          <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {article.readingTime}</span>
-                        </div>
-                        <h4 className="text-base font-black text-[#190b35] leading-snug">
-                          {article.title}
-                        </h4>
-                        <p className="text-xs leading-5 text-[#3d3157]/70 line-clamp-3">
-                          {article.excerpt}
-                        </p>
+                      <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] flex justify-end">
+                        {isPublished ? (
+                          <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-violet group-hover:translate-x-1 transition-transform">
+                            Read Article <ArrowRight className="h-3 w-3" />
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-violet/70">
+                            Coming Soon
+                          </span>
+                        )}
                       </div>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-[#190b35]/[0.05] flex justify-end">
-                      <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-violet/70">
-                        Coming Soon
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                    </CardWrapper>
+                  );
+                })}
               </div>
             )}
 
