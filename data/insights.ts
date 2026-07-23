@@ -33,8 +33,8 @@ export interface Resource {
 export const featuredResources: Resource[] = [
   {
     id: "resource-overview",
-    title: "BEST Corporate Overview Deck",
-    description: "An elegant, comprehensive presentation outlining the core payment ecosystem, product verticals (DubHub E-Wallet, Card Programs, Same-Day Settlement), and compliance guardrails.",
+    title: "BEST Financial Technologies: Company Overview",
+    description: "Explore BEST's payment infrastructure, leadership, capabilities, and strategic vision for delivering secure, scalable fintech solutions.",
     thumbnail: "/images/resources/deck_overview_thumbnail.jpg",
     pptxUrl: "/resources/BEST_Overview_Deck.pptx",
     pdfUrl: "/resources/BEST_Overview_Deck.pdf",
@@ -42,8 +42,8 @@ export const featuredResources: Resource[] = [
   },
   {
     id: "resource-fintech",
-    title: "BEST Financial Technologies Final Pitch Deck",
-    description: "A deep dive into our core APIs, compliance frameworks, processing pipelines, and transaction ledgers engineered for enterprise scale.",
+    title: "Georgia Skill Games Program",
+    description: "Learn about BEST's Georgia Skill Games program, payment solutions, operational capabilities, and technology supporting regulated gaming businesses.",
     thumbnail: "/images/resources/deck_fintech_thumbnail.jpg",
     pptxUrl: "/resources/BEST_Financial_Technologies_Deck.pptx",
     pdfUrl: "/resources/BEST_Financial_Technologies_Deck.pdf",
