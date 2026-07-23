@@ -467,11 +467,11 @@ export default function InsightsPage() {
                 >
                   <div>
                     {/* Thumbnail representation */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#190b35]/10">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#f4f0ff]">
                       <img
                         src={res.thumbnail}
                         alt={res.title}
-                        className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                        className="object-contain w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                       <div 
@@ -482,7 +482,7 @@ export default function InsightsPage() {
                           <Play className="h-6 w-6 fill-white text-white ml-0.5" />
                         </span>
                       </div>
-                      <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
+                      <span className="absolute top-3 right-3 rounded-full bg-black/60 backdrop-blur-md px-3 py-0.5 text-[9px] font-black uppercase tracking-wider text-white z-10 pointer-events-none">
                         Slide Deck
                       </span>
                     </div>
