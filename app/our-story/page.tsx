@@ -40,7 +40,7 @@ const leaders: Leader[] = [
     initials: "JW",
     name: "John Wong",
     role: "Director of Operations",
-    avatar: "/images/best/avatar-john.png",
+    avatar: "/images/best/avatar-john.png?v=3",
     description: "Programs & Operations",
     bullets: [
       "Product & Operations Executive with 11 years experience",
@@ -53,7 +53,7 @@ const leaders: Leader[] = [
     initials: "SR",
     name: "Shreya Raval",
     role: "Senior Project Manager",
-    avatar: "/images/best/avatar-shreya.png",
+    avatar: "/images/best/avatar-shreya.png?v=3",
     description: "Product & Delivery",
     bullets: [
       "Senior Project Manager with 10+ Years in Payment Technology",
@@ -67,7 +67,7 @@ const leaders: Leader[] = [
     initials: "JK",
     name: "Joel Kosloski, CAMS",
     role: "Compliance Advisor",
-    avatar: "/images/best/avatar-joel.png",
+    avatar: "/images/best/avatar-joel.png?v=3",
     description: "Security & Technology",
     bullets: [
       "Technology Executive with 25+ Years in Global Financial Services",
@@ -80,7 +80,7 @@ const leaders: Leader[] = [
     initials: "LH",
     name: "Luzelena Hinacapie",
     role: "Business Development Lead",
-    avatar: "/images/best/avatar-luzelena.png",
+    avatar: "/images/best/avatar-luzelena.png?v=3",
     description: "Business Development",
     bullets: [
       "30+ Years of Executive Leadership in FinTech",
@@ -95,6 +95,7 @@ const leaders: Leader[] = [
 // ── Leader Card Flip Component ──
 function LeaderCard({ leader }: { leader: Leader }) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   return (
     <div
@@ -112,15 +113,20 @@ function LeaderCard({ leader }: { leader: Leader }) {
           {/* Card Shine Overlay */}
           <div className="absolute inset-0 bg-gradient-to-tr from-violet/[0.02] to-plasma/[0.02] pointer-events-none" />
           
-          <div className="relative w-36 h-36 overflow-hidden rounded-full border-2 border-violet/14 bg-transparent flex-shrink-0 mt-2 shadow-sm">
-            <Image
-              src={leader.avatar}
-              alt={leader.name}
-              fill
-              sizes="144px"
-              className="object-cover transition-transform duration-500 hover:scale-105"
-              unoptimized
-            />
+          <div className="relative w-36 h-36 overflow-hidden rounded-full border-2 border-violet/14 bg-violet/5 flex-shrink-0 mt-2 shadow-sm flex items-center justify-center">
+            {!imgError ? (
+              <img
+                src={leader.avatar}
+                alt={leader.name}
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                loading="eager"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet to-purple-700 text-white text-2xl font-black">
+                {leader.initials}
+              </div>
+            )}
           </div>
           
           <div className="mt-4 flex-grow flex flex-col justify-center text-center">

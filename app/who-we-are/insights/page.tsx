@@ -526,6 +526,11 @@ export default function InsightsPage() {
                       <h4 className="text-base font-black text-[#190b35] leading-snug group-hover:text-violet transition-colors">
                         {res.title}
                       </h4>
+                      {res.subtitle && (
+                        <p className="text-xs font-bold text-violet uppercase tracking-wider">
+                          {res.subtitle}
+                        </p>
+                      )}
                       <p className="text-xs leading-5 text-[#3d3157]/70">
                         {res.description}
                       </p>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { 
   ArrowLeft, Calendar, Clock, User, Share2, Linkedin, Mail, Link2, Check, ArrowRight,
-  ShieldCheck, HelpCircle, FileText, Download, Sparkles, Quote, BookOpen, ChevronRight, Bookmark, Shield, TrendingUp, Cpu, Heart
+  ShieldCheck, HelpCircle, FileText, Download, Sparkles, Quote, BookOpen, ChevronRight, Bookmark, Shield, TrendingUp, Cpu, Heart,
+  CreditCard, DollarSign
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { initialArticles, Article, solutionsRotation } from "@/data/insights";
@@ -99,7 +100,7 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
   // Compute pillars for this article
   const displayPillars = useMemo(() => {
     if (article?.pillars && article.pillars.length > 0) {
-      const icons = [Shield, TrendingUp, Cpu, Heart];
+      const icons = [CreditCard, ShieldCheck, DollarSign, TrendingUp];
       return article.pillars.map((p, idx) => ({
         icon: icons[idx % icons.length],
         title: p.title,

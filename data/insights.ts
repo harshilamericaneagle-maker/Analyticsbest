@@ -31,6 +31,7 @@ export interface Video {
 export interface Resource {
   id: string;
   title: string;
+  subtitle?: string;
   description: string;
   thumbnail: string;
   pptxUrl: string;
@@ -41,8 +42,9 @@ export interface Resource {
 export const featuredResources: Resource[] = [
   {
     id: "resource-overview",
-    title: "BEST Financial Technologies: Company Overview",
-    description: "Explore BEST's payment infrastructure, leadership, capabilities, and strategic vision for delivering secure, scalable fintech solutions.",
+    title: "BEST Overview",
+    subtitle: "A Journey With Vision",
+    description: "An explanatory deck describing the company's offerings, journey and team.",
     thumbnail: "/images/resources/deck_overview_thumbnail.jpg",
     pptxUrl: "/resources/BEST_Overview_Deck.pptx",
     pdfUrl: "/resources/BEST_Overview_Deck.pdf",
@@ -50,8 +52,9 @@ export const featuredResources: Resource[] = [
   },
   {
     id: "resource-fintech",
-    title: "Georgia Skill Games Program",
-    description: "Learn about BEST's Georgia Skill Games program, payment solutions, operational capabilities, and technology supporting regulated gaming businesses.",
+    title: "Skill Game Programs",
+    subtitle: "Don't trust your Skill Game Programs to Chance",
+    description: "A deck explaining how BEST is engaging the Skill Games Market with robust single load and reloadable card Programs designed for the Skill Game Market meeting regulatory requirements.",
     thumbnail: "/images/resources/deck_fintech_thumbnail.jpg",
     pptxUrl: "/resources/BEST_Financial_Technologies_Deck.pptx",
     pdfUrl: "/resources/BEST_Financial_Technologies_Deck.pdf",
@@ -67,27 +70,19 @@ export const initialArticles: Article[] = [
     excerpt: "BetBox Kiosk delivers a fast, secure, and intuitive self-service betting experience that empowers players and drives more value for operators.",
     content: `Executive Summary
 
-Retail sports betting is entering a new era driven by self-service technology, digital payments, and connected customer experiences. Modern betting kiosks simplify account creation, identity verification, wagering, and payouts while helping operators improve efficiency, reduce wait times, and deliver secure, compliant gaming experiences.
+Retail sports betting is entering a new era driven by self-service technology, digital payments, and connected customer experiences. Modern kiosks simplify account creation, identity verification, and payment collection,  while helping operators improve efficiency, reduce wait times, and deliver secure customer experiences.
 
 The Evolution of Retail Sports Betting
 
-For years, sports betting relied heavily on staffed counters and manual processes. Today's customers expect the same fast, intuitive experience they receive from banking, retail, and self-service technologies. Modern kiosks allow players to browse markets, create accounts, place wagers, and manage transactions with minimal assistance, improving convenience for customers and scalability for operators.
+For years, sports betting relied heavily on staffed counters and manual processes. Today's customers expect the same fast, intuitive experience they receive from banking, retail, and self-service technologies. Modern kiosks allow players  insert cash and purchase an instant issue reloadable Mastercard with no assistance, improving convenience for customers and scalability for operators.
 
 Why Self-Service Matters
 
-Self-service technology reduces transaction times, expands venue capacity, lowers operational costs, and provides consistent customer experiences. Rather than replacing employees, kiosks allow staff to focus on customer engagement while routine transactions are automated.
-
-Creating a Better Player Experience
-
-A successful betting platform prioritizes usability. Clear navigation, responsive touch interfaces, secure onboarding, multiple payment options, fast confirmations, and synchronized experiences across kiosk, web, and mobile channels encourage both first-time and experienced bettors to participate with confidence.
-
-Security and Responsible Gaming
-
-Security remains essential within regulated gaming environments. Identity verification, encryption, secure authentication, audit trails, and responsible gaming controls help protect players while supporting regulatory compliance. Trust is created when security operates seamlessly without creating unnecessary friction.
+Self-service technology reduces transaction times, lowers operational costs, and provides consistent customer experiences. Rather than replacing employees, kiosks allow staff to focus on customer engagement while routine transactions are automated.
 
 Connected Betting Ecosystems
 
-Today's kiosks integrate with payment systems, customer accounts, reporting dashboards, loyalty programs, and mobile applications. These connected ecosystems provide operators with real-time visibility into transactions, customer activity, and operational performance while delivering consistent experiences across every channel.
+Today's kiosks provide operators with real-time visibility into transactions, customer activity, and operational performance while delivering consistent experiences across every channel.
 
 Business Benefits for Venues
 
@@ -97,29 +92,20 @@ Looking Ahead
 
 The future of retail sports betting will be shaped by artificial intelligence, predictive analytics, biometric identity verification, cashless payments, personalized promotions, and omnichannel customer experiences. Organizations that invest in scalable, secure technology today will be positioned to adapt quickly as customer expectations continue to evolve.
 
-Executive Takeaways
-
-• Self-service kiosks are reshaping retail sports betting.
-• Customer experience is becoming a competitive differentiator.
-• Security and compliance remain foundational.
-• Connected ecosystems improve operational visibility.
-• Automation increases efficiency while supporting growth.
-• Innovation should balance convenience, trust, and responsible gaming.
-
 About BetBox Kiosk
 
-BetBox Kiosk is designed to deliver a modern self-service sports betting experience through intuitive technology, secure payment workflows, connected digital platforms, and scalable infrastructure. By combining innovation with operational efficiency, BetBox Kiosk helps operators provide fast, secure, and engaging wagering experiences for today's players.`,
+BetBox Kiosk is designed to deliver a modern self-service  experience through intuitive technology, secure payment workflows, connected digital platforms, and scalable infrastructure. By combining innovation with operational efficiency, BetBox Kiosk helps operators provide fast, secure, and engaging wagering facilitation through the purchase of a Mastercard for instant sport betting use.`,
     date: "July 2026",
     readingTime: "12 min read",
-    image: "/images/best/betbox-kiosk-launch.jpg",
+    image: "/images/best/betbox-kiosk-launch.jpg?v=3",
     author: "BEST Executive Team",
     featured: true,
     pdfUrl: "/resources/BetBox_Kiosk_Launch_Executive_Insight.pdf",
     quote: "More action. More engagement. More revenue. The future of retail sports betting starts here.",
     pillars: [
-      { title: "Biometric Sign-Up", desc: "Fast, secure, and frictionless account creation." },
+      { title: "Single use/reloadable cards", desc: "Issue non-reloadable or reloadable, physical or virtual cards" },
       { title: "Secure & Compliant", desc: "Advanced identity verification and responsible gaming tools." },
-      { title: "Cash In. Cash Out.", desc: "Easy cash transactions with quick payouts where permitted." },
+      { title: "Cash In Card Out.", desc: "Seamless conversion from cash to instant issue card" },
       { title: "Real-Time Insights", desc: "Powerful reporting and analytics to optimize performance." }
     ]
   },
@@ -259,70 +245,6 @@ BEST Financial Technologies delivers secure, scalable payment solutions that hel
     ]
   },
   {
-    slug: "beyond-the-transaction-payment-data-decision-making",
-    category: "Data Analytics",
-    title: "Beyond the Transaction: How Payment Data Is Transforming Business Decision-Making",
-    excerpt: "From customer insights to operational efficiency, payment data is helping businesses make smarter decisions, drive growth, and stay ahead in a data-driven world.",
-    content: `Executive Summary
-
-Every payment generates valuable business intelligence. Organizations that analyze transaction data can better understand customer behavior, optimize operations, forecast revenue, and make smarter strategic decisions. Payment data has become one of the most valuable assets available to modern executives.
-
-Why Payment Data Matters
-
-Transaction records provide far more than financial totals. They reveal purchasing trends, customer preferences, seasonal demand, geographic performance, payment method adoption, and operational bottlenecks. Businesses that leverage these insights gain a measurable competitive advantage.
-
-From Data to Business Intelligence
-
-Modern analytics platforms transform raw payment information into dashboards, KPIs, and executive reports. Leaders can monitor revenue growth, conversion rates, payment failures, refund trends, and customer retention while identifying opportunities for continuous improvement.
-
-Understanding Customer Behavior
-
-Payment analytics help organizations understand how customers buy, when they buy, preferred payment methods, repeat purchasing patterns, and abandoned transactions. These insights improve marketing strategies, customer experience, and product planning.
-
-Operational Performance
-
-Payment reporting supports faster reconciliation, improved cash-flow visibility, reduced manual effort, and better collaboration between finance, operations, and leadership teams. Automation improves reporting accuracy while reducing administrative workload.
-
-Predictive Analytics and AI
-
-Artificial intelligence enhances forecasting by identifying emerging trends, predicting customer demand, detecting anomalies, and supporting proactive decision-making. Predictive analytics enables organizations to respond before problems affect business performance.
-
-Executive Dashboards
-
-Executives benefit from real-time visibility into KPIs including transaction volume, approval rates, payment success, fraud trends, average transaction value, customer lifetime value, and revenue growth. Centralized dashboards improve strategic decision-making across the organization.
-
-Executive Checklist
-
-• Define meaningful payment KPIs.
-• Integrate payment systems with BI platforms.
-• Automate reporting where possible.
-• Review dashboards regularly.
-• Protect sensitive payment data.
-• Use AI to identify trends and opportunities.
-• Share insights across departments.
-
-Key Takeaways
-
-• Organizations that transform payment data into actionable insights improve operational efficiency, strengthen customer relationships, support executive planning, and drive sustainable business growth.
-• Data-informed decisions consistently outperform assumptions.
-
-About BEST Financial Technologies
-
-BEST Financial Technologies helps organizations unlock the value of payment data through modern payment platforms, analytics, automation, and secure business intelligence solutions.`,
-    date: "July 2026",
-    readingTime: "12 min read",
-    image: "/images/best/beyond-the-transaction.jpg",
-    author: "BEST Executive Team",
-    pdfUrl: "/resources/BEST_Executive_Insights_Article_3.pdf",
-    quote: "Every payment tells a story. The right data turns it into a strategy.",
-    pillars: [
-      { title: "Data Intelligence", desc: "Turn raw transaction data into meaningful business insights." },
-      { title: "Smarter Decisions", desc: "Make confident, data-driven executive choices in real time." },
-      { title: "Operational Excellence", desc: "Optimize processes, speed reconciliation, and reduce costs." },
-      { title: "Sustainable Growth", desc: "Drive recurring revenue and build lasting enterprise value." }
-    ]
-  },
-  {
     slug: "the-connected-business-integrated-payment-ecosystems",
     category: "Payments Strategy",
     title: "The Connected Business: Why Integrated Payment Ecosystems Are Becoming the New Standard",
@@ -383,74 +305,6 @@ BEST Financial Technologies helps businesses design secure, scalable, and connec
       { title: "Smarter Insights", desc: "Leverage data across the ecosystem to unlock actionable intelligence." },
       { title: "Operational Efficiency", desc: "Automate processes, reduce friction, and improve productivity." },
       { title: "Sustainable Growth", desc: "Deliver more value, build loyalty, and future-proof your business." }
-    ]
-  },
-  {
-    slug: "five-technologies-shaping-future-of-payments",
-    category: "Innovation",
-    title: "Looking Ahead: Five Technologies That Will Shape the Future of Payments",
-    excerpt: "The future of payments is being built today. Emerging technologies are transforming how businesses move money, manage risk, and deliver exceptional customer experiences.",
-    content: `Executive Summary
-
-Payment technology is evolving faster than ever before. Artificial intelligence, cloud computing, real-time payments, digital identity, and mobile-first experiences are transforming how businesses accept, manage, and secure transactions. Organizations that strategically adopt these innovations will be better positioned for long-term growth.
-
-Innovation Is Becoming a Business Requirement
-
-Technology is no longer simply an operational investment. Modern organizations must continuously evaluate emerging innovations that improve efficiency, strengthen customer experiences, reduce risk, and support scalable growth. Payment strategy has become a key component of digital transformation.
-
-Technology 1: Artificial Intelligence and Machine Learning
-
-AI enhances fraud detection, automates reconciliation, predicts customer behavior, optimizes payment routing, improves customer service, and supports executive decision-making through advanced analytics. Machine learning continuously improves these capabilities over time.
-
-Technology 2: Cloud-Native Infrastructure
-
-Cloud platforms provide scalability, resilience, faster deployments, simplified integrations, disaster recovery, and lower infrastructure costs. They allow organizations to innovate more rapidly while supporting global payment operations.
-
-Technology 3: Real-Time Payments and Open Banking
-
-Real-time payment networks enable instant fund transfers while Open Banking allows secure API-based data sharing between financial institutions and authorized applications. Together they create faster, more transparent financial services.
-
-Technology 4: Mobile-First Experiences
-
-Consumers increasingly expect seamless payment experiences through smartphones, digital wallets, contactless payments, QR codes, and biometric authentication. Mobile-first design improves convenience, customer satisfaction, and engagement.
-
-Technology 5: Digital Identity and Intelligent Security
-
-Advanced authentication technologies such as biometrics, behavioral analytics, multi-factor authentication, and device intelligence help reduce fraud while maintaining frictionless user experiences. Identity verification will continue evolving alongside payment innovation.
-
-Bringing Everything Together
-
-The greatest value comes from combining these technologies into a connected payment ecosystem. AI, cloud computing, analytics, identity verification, and real-time payments work together to improve operational efficiency, customer trust, and business resilience.
-
-Executive Checklist
-
-• Assess payment modernization priorities.
-• Evaluate AI opportunities.
-• Expand cloud capabilities.
-• Prepare for real-time payments.
-• Strengthen identity verification.
-• Continue investing in cybersecurity.
-• Measure business outcomes from innovation.
-
-Key Takeaways
-
-• Innovation is reshaping the future of payments.
-• Organizations that invest strategically in emerging technologies while maintaining security, compliance, and customer trust will be better prepared for tomorrow's digital economy.
-
-About BEST Financial Technologies
-
-BEST Financial Technologies helps organizations embrace modern payment innovation through secure, scalable, and intelligent payment solutions designed for long-term business success.`,
-    date: "July 2026",
-    readingTime: "12 min read",
-    image: "/images/best/five-technologies-future-of-payments.jpg",
-    author: "BEST Executive Team",
-    pdfUrl: "/resources/BEST_Executive_Insights_Article_5.pdf",
-    quote: "The future of payments isn't just about new technology—it's about creating smarter, safer, and more connected experiences for everyone.",
-    pillars: [
-      { title: "Drive Innovation", desc: "Adopt future-ready technologies that create competitive advantage." },
-      { title: "Improve Efficiency", desc: "Automate processes, reduce costs, and scale with confidence." },
-      { title: "Deliver Excellence", desc: "Enhance customer experiences across every touchpoint." },
-      { title: "Fuel Growth", desc: "Unlock new revenue streams and future-proof your business." }
     ]
   }
 ];
