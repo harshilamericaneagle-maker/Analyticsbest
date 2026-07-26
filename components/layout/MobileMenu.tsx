@@ -7,6 +7,7 @@ import { navigation } from "@/data/navigation";
 import { site } from "@/data/site";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
 import { twMerge } from "tailwind-merge";
+import { trackContactClick } from "@/lib/analytics";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -56,7 +57,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               </p>
               <Link
                 href="/contact"
-                onClick={onClose}
+                onClick={() => {
+                  trackContactClick("mobile_menu");
+                  onClose();
+                }}
                 className={twMerge(
                   premiumButtonLayout,
                   premiumButtonSizes.md,

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   Search, Video, ShieldAlert, ShieldCheck, ArrowRight, ChevronRight, Plus, Edit, Trash2, 
   Settings, Send, Check, RotateCw, Calendar, Clock, User, Share2, ExternalLink, X,
@@ -306,7 +307,7 @@ export default function InsightsPage() {
                   {/* Image / Banner */}
                   <div className="relative aspect-[16/10] lg:aspect-auto min-h-[220px] w-full overflow-hidden rounded-2xl border border-violet/10">
                     {featuredArticle.image && (featuredArticle.pdfUrl || featuredArticle.image.includes("/images/best/")) ? (
-                      <img src={featuredArticle.image} alt={featuredArticle.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={featuredArticle.image} alt={featuredArticle.title} fill unoptimized className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <ComingSoonBanner size="lg" />
                     )}
@@ -405,7 +406,7 @@ export default function InsightsPage() {
                         {/* Image / Coming Soon banner */}
                         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-violet/8">
                           {isPublished ? (
-                            <img src={article.image} alt={article.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                            <Image src={article.image} alt={article.title} fill unoptimized className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
                           ) : (
                             <ComingSoonBanner size="sm" />
                           )}
@@ -502,11 +503,12 @@ export default function InsightsPage() {
                   <div>
                     {/* Thumbnail representation */}
                     <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#f4f0ff]">
-                      <img
+                      <Image
                         src={res.thumbnail}
                         alt={res.title}
+                        fill
+                        unoptimized
                         className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"
-                        loading="lazy"
                       />
                       <div 
                         onClick={() => setActiveVideoUrl(res.videoUrl)}
@@ -584,11 +586,12 @@ export default function InsightsPage() {
                   className="group rounded-2xl border border-violet/12 bg-white/60 p-4 shadow-[0_8px_30px_rgb(124,58,237,0.01)] backdrop-blur-sm transition-all duration-300 hover:border-violet/24 hover:-translate-y-0.5 hover:bg-white cursor-pointer"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-violet/8 bg-[#190b35]/10">
-                    <img
+                    <Image
                       src={vid.thumbnail}
                       alt={vid.title}
+                      fill
+                      unoptimized
                       className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-violet/90 text-white shadow-lg backdrop-blur-sm transform scale-90 group-hover:scale-100 transition-transform duration-300">

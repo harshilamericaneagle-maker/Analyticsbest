@@ -9,6 +9,7 @@ import { MegaMenu } from "@/components/layout/MegaMenu";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { navigation } from "@/data/navigation";
+import { trackContactClick } from "@/lib/analytics";
 
 type MenuKey = "whoWeAre" | "exploreProducts" | null;
 
@@ -72,6 +73,7 @@ export function Navbar() {
             />
             <Link
               href="/contact"
+              onClick={() => trackContactClick("navbar")}
               className={`nav-link focus-ring rounded-full px-5 py-2.5 text-sm font-bold text-[#190b35]/80 hover:bg-violet/8 hover:text-violet ${
                 isContactActive ? "nav-link-active text-violet" : ""
               }`}

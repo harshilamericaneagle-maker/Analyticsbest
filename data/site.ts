@@ -1,6 +1,6 @@
 export const site = {
   name: "BEST Financial Technologies",
-  url: "https://www.bestcardsolutions.com",
+  url: "https://bestfinancialtechnologies.com",
   description:
     "Custom card programs, digital wallets, donation platforms, POS reporting, and compliance-minded ecosystems.",
   contactLabel: "Let's Connect",

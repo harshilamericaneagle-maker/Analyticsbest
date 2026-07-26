@@ -115,12 +115,15 @@ function LeaderCard({ leader }: { leader: Leader }) {
           
           <div className="relative w-36 h-36 overflow-hidden rounded-full border-2 border-violet/14 bg-violet/5 flex-shrink-0 mt-2 shadow-sm flex items-center justify-center">
             {!imgError ? (
-              <img
+              <Image
                 src={leader.avatar}
                 alt={leader.name}
+                width={144}
+                height={144}
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                loading="eager"
+                unoptimized
+                priority
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet to-purple-700 text-white text-2xl font-black">

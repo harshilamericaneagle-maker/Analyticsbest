@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { trackFormSubmission } from "@/lib/analytics";
 
 export function ContactHeroMiniForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -18,6 +19,7 @@ export function ContactHeroMiniForm() {
     if (response.ok) {
       form.reset();
       setStatus("sent");
+      trackFormSubmission("contact_hero_mini_form", true);
       return;
     }
 

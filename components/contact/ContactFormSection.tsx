@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { site } from "@/data/site";
+import { trackEmailClick } from "@/lib/analytics";
 
 export function ContactFormSection() {
   return (
@@ -30,7 +31,11 @@ export function ContactFormSection() {
           </p>
           <p className="mt-3 text-sm font-semibold text-[#3d3157]/65">
             You can also email us at{" "}
-            <a href={`mailto:${site.contactEmail}`} className="font-bold text-violet hover:text-[#6d28d9]">
+            <a
+              href={`mailto:${site.contactEmail}`}
+              onClick={() => trackEmailClick("contact_form_section")}
+              className="font-bold text-violet hover:text-[#6d28d9]"
+            >
               {site.contactEmail}
             </a>
           </p>

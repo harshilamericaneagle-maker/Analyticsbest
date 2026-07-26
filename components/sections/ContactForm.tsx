@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { EASE_PREMIUM } from "@/components/animations/motion-tokens";
+import { trackFormSubmission } from "@/lib/analytics";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -20,6 +21,7 @@ export function ContactForm() {
     if (response.ok) {
       form.reset();
       setStatus("sent");
+      trackFormSubmission("contact_form", true);
       return;
     }
 

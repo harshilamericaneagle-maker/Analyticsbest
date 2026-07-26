@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { twMerge } from "tailwind-merge";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { trackFormSubmission } from "@/lib/analytics";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -57,6 +58,7 @@ export default function ContactPage() {
       const data = await res.json();
       if (res.ok && data.ok) {
         setStatus("success");
+        trackFormSubmission("contact_page_form", true);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");

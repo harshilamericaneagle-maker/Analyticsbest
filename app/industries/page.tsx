@@ -4,8 +4,16 @@ import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Industries",
-  description: "Payment solutions for fintechs, SaaS platforms, nonprofits, government, healthcare, and retail businesses."
+  title: "Industry Solutions | Payment Technology Across Sectors",
+  description: "Specialized payment infrastructure for fintechs, SaaS platforms, nonprofits, government entities, healthcare organizations, and retail businesses.",
+  alternates: {
+    canonical: "https://bestfinancialtechnologies.com/industries"
+  },
+  openGraph: {
+    title: "Industry Solutions | BEST Financial Technologies",
+    description: "Specialized payment infrastructure for fintechs, SaaS platforms, nonprofits, government entities, healthcare organizations, and retail businesses.",
+    url: "https://bestfinancialtechnologies.com/industries"
+  }
 };
 
 export default function IndustriesPage() {

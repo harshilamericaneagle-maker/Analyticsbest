@@ -13,6 +13,7 @@ import { initialArticles, Article, solutionsRotation } from "@/data/insights";
 import { HeroSweepBackground } from "@/components/best/HeroSweepBackground";
 import { twMerge } from "tailwind-merge";
 import { premiumButtonLayout, premiumButtonSizes } from "@/components/ui/premium-button";
+import { trackDownload } from "@/lib/analytics";
 
 // Strategic Pillars Data
 const STRATEGIC_PILLARS = [
@@ -41,18 +42,9 @@ const STRATEGIC_PILLARS = [
 export default function InsightArticlePage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
   const [copied, setCopied] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("");
-  const [shareUrl, setShareUrl] = useState("");
-
   const resolvedParams = typeof (params as any)?.then === "function" ? use(params as Promise<{ slug: string }>) : (params as { slug: string });
   const slug = resolvedParams.slug;
-
-  // Hydration fix for share URL
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setShareUrl(window.location.href);
-    }
-  }, []);
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
   // Reading progress bar calculation
   useEffect(() => {
@@ -179,6 +171,7 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
                 <a
                   href={article.pdfUrl}
                   download
+                  onClick={() => trackDownload(article.title, article.pdfUrl)}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-purple-600 px-4 py-1.5 text-xs font-bold text-white shadow-lg shadow-violet/25 hover:brightness-110 active:scale-95 transition-all"
                 >
                   <Download className="h-3.5 w-3.5" /> Download PDF Article
@@ -366,6 +359,7 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
                     <a
                       href={article.pdfUrl}
                       download
+                      onClick={() => trackDownload(article.title, article.pdfUrl)}
                       className="inline-flex items-center gap-2 rounded-full bg-violet px-6 py-3 text-xs font-black uppercase tracking-wider text-white shadow-lg hover:bg-violet-600 active:scale-95 transition-all"
                     >
                       <Download className="h-4 w-4" /> Download Official PDF Report
@@ -429,7 +423,7 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
                 </h4>
                 <div className="flex flex-col gap-2.5">
                   <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#3d3157]/80 hover:bg-violet/5 hover:text-violet transition-colors"
@@ -437,7 +431,7 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
                     <Linkedin className="h-4 w-4 text-blue-600" /> LinkedIn
                   </a>
                   <a
-                    href={`mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(shareUrl)}`}
+                    href={`mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(currentUrl)}`}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#3d3157]/80 hover:bg-violet/5 hover:text-violet transition-colors"
                   >
                     <Mail className="h-4 w-4 text-violet" /> Email Article

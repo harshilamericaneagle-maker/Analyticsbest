@@ -8,8 +8,16 @@ import { TestimonialSection } from "@/components/sections/TestimonialSection";
 import { InsightsPreview } from "@/components/sections/InsightsPreview";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about BEST Financial Technologies and its approach to modern payment infrastructure."
+  title: "About Us | Payment Infrastructure Specialists",
+  description: "Learn how BEST Financial Technologies unifies acceptance, payouts, digital wallets, donation platforms, and POS reporting into modern payment infrastructure.",
+  alternates: {
+    canonical: "https://bestfinancialtechnologies.com/about"
+  },
+  openGraph: {
+    title: "About Us | BEST Financial Technologies",
+    description: "Learn how BEST Financial Technologies unifies acceptance, payouts, digital wallets, donation platforms, and POS reporting.",
+    url: "https://bestfinancialtechnologies.com/about"
+  }
 };
 
 export default function AboutPage() {

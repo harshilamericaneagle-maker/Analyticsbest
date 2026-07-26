@@ -6,8 +6,16 @@ import { ContactCTA } from "@/components/sections/ContactCTA";
 import { solutions } from "@/data/solutions";
 
 export const metadata: Metadata = {
-  title: "Solutions",
-  description: "Explore embedded payments, ACH, card processing, PayFac, issuing, Text2Pay, hosted pages, and bill mailing."
+  title: "Payment Solutions | Embedded Payments, Card Issuing & ACH",
+  description: "Explore embedded payments, ACH, card issuing, payment facilitation, card processing, text-to-pay, hosted payment pages, and bill printing.",
+  alternates: {
+    canonical: "https://bestfinancialtechnologies.com/solutions"
+  },
+  openGraph: {
+    title: "Payment Solutions | BEST Financial Technologies",
+    description: "Explore embedded payments, ACH, card issuing, payment facilitation, card processing, text-to-pay, hosted payment pages, and bill printing.",
+    url: "https://bestfinancialtechnologies.com/solutions"
+  }
 };
 
 export default function SolutionsPage() {
