@@ -53,7 +53,7 @@ const leaders: Leader[] = [
     initials: "SR",
     name: "Shreya Raval",
     role: "Senior Project Manager",
-    avatar: "/images/best/avatar-shreya.png?v=3",
+    avatar: "/images/best/avatar-shreya.png?v=4",
     description: "Product & Delivery",
     bullets: [
       "Senior Project Manager with 10+ Years in Payment Technology",
