@@ -305,13 +305,13 @@ export default function InsightsPage() {
               <Link href={`/who-we-are/insights/${featuredArticle.slug}`} className="block group">
                 <div className="relative overflow-hidden rounded-[2.5rem] border border-violet/14 bg-white shadow-xl shadow-violet/4 grid lg:grid-cols-2 gap-8 p-6 sm:p-8 transition-all duration-300 hover:border-violet/30 hover:shadow-2xl">
                   {/* Image / Banner */}
-                  <div className="relative aspect-[16/10] lg:aspect-auto min-h-[220px] w-full overflow-hidden rounded-2xl border border-violet/10 bg-[#060a1c]">
+                  <div className="relative aspect-[16/9] w-full my-auto overflow-hidden rounded-2xl border border-violet/10 shadow-md bg-slate-900">
                     {featuredArticle.image && (featuredArticle.pdfUrl || featuredArticle.image.includes("/images/best/")) ? (
-                      <Image src={featuredArticle.image} alt={featuredArticle.title} fill unoptimized className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={featuredArticle.image} alt={featuredArticle.title} fill unoptimized priority className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <ComingSoonBanner size="lg" />
                     )}
-                    <div className="absolute left-4 top-4 rounded-full bg-violet px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-white z-10">
+                    <div className="absolute left-4 top-4 rounded-full bg-violet px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-white z-10 shadow-md">
                       {featuredArticle.category}
                     </div>
                   </div>
@@ -404,9 +404,9 @@ export default function InsightsPage() {
                     >
                       <div>
                         {/* Image / Coming Soon banner */}
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-violet/8 bg-[#060a1c]">
+                        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-violet/8 bg-slate-900">
                           {isPublished ? (
-                            <Image src={article.image} alt={article.title} fill unoptimized className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500" />
+                            <Image src={article.image} alt={article.title} fill unoptimized className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
                           ) : (
                             <ComingSoonBanner size="sm" />
                           )}

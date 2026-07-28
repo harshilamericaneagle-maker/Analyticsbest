@@ -234,12 +234,12 @@ export default function InsightArticlePage({ params }: { params: Promise<{ slug:
 
           {/* HERO POSTER IMAGE CONTAINER */}
           <div className="relative -mt-24 mb-16 overflow-hidden rounded-[2.5rem] border border-violet/20 bg-white p-3 shadow-2xl shadow-violet/10">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] bg-[#060a1c]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem]">
               <Image
                 src={article.image}
                 alt={article.title}
                 fill
-                className="object-contain"
+                className="object-cover w-full h-full"
                 unoptimized
                 priority
               />
