@@ -9,6 +9,7 @@
     "lint": "eslint . --max-warnings=0"
   },
   "dependencies": {
+    "@google-analytics/data": "^6.1.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@vercel/analytics": "^2.0.1",
@@ -20,6 +21,7 @@
     "next": "^16.2.6",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "recharts": "^3.10.1",
     "sharp": "^0.34.5",
     "tailwind-merge": "^2.5.4",
     "three": "^0.184.0"

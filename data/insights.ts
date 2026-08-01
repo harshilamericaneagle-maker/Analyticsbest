@@ -99,7 +99,7 @@ BetBox Kiosk is designed to deliver a modern self-service  experience through in
     readingTime: "12 min read",
     image: "/images/best/betbox-kiosk-launch.jpg?v=3",
     author: "BEST Executive Team",
-    featured: true,
+    featured: false,
     pdfUrl: "/resources/BetBox_Kiosk_Launch_Executive_Insight.pdf",
     quote: "More action. More engagement. More revenue. The future of retail sports betting starts here.",
     pillars: [
